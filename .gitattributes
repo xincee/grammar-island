@@ -1,0 +1,12 @@
+* text=auto
+*.command text eol=lf
+*.sh text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.sql text eol=lf
+*.png binary
+*.m4a binary
+*.mp4 binary

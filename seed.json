@@ -1,0 +1,134 @@
+[
+  [
+    "一般现在时",
+    "Simple Present",
+    "想说每天都做的事，可以用一般现在时。I read. 我读书。She reads. 她读书。说到他、她、它或一个人的名字时，表示动作的词通常要加 s 或 es。",
+    "She reads every night.",
+    "She ___ to school every day.",
+    "goes",
+    "go",
+    "going",
+    "谁每天去上学？她。说“我去”用 I go，说“她去”用 She goes。go 后加 es。"
+  ],
+  [
+    "现在进行时",
+    "Present Continuous",
+    "用 am、is 或 are 加动词的 ing 形式，表示正在发生的动作。",
+    "They are playing outside.",
+    "Look! Tom ___ now.",
+    "is swimming",
+    "swims",
+    "swim",
+    "Look 和 now 提示动作正在进行，Tom 搭配 is。"
+  ],
+  [
+    "一般过去时",
+    "Simple Past",
+    "过去已经结束的动作要用过去式。规则动词通常加 ed，不规则动词需要单独记忆。",
+    "I visited my aunt yesterday.",
+    "We ___ a movie last night.",
+    "saw",
+    "see",
+    "seen",
+    "last night 表示过去，see 的过去式为 saw。"
+  ],
+  [
+    "一般将来时",
+    "Simple Future",
+    "用 will 加动词原形表达对未来的预测。",
+    "It will rain tomorrow.",
+    "I think she will ___ tomorrow.",
+    "come",
+    "comes",
+    "came",
+    "will 后用动词原形 come。"
+  ],
+  [
+    "现在完成时",
+    "Present Perfect",
+    "用 have 或 has 加过去分词，描述过去发生且影响现在的事。",
+    "I have lost my keys.",
+    "He has already ___ lunch.",
+    "eaten",
+    "ate",
+    "eat",
+    "has 后需要过去分词，eat 的过去分词是 eaten。"
+  ],
+  [
+    "可数名词复数",
+    "Plural Nouns",
+    "多个可数事物用复数，常见形式是在词尾加 s。",
+    "I have two cats.",
+    "I have three ___.",
+    "books",
+    "book",
+    "a book",
+    "three 后用可数名词复数。"
+  ],
+  [
+    "不定冠词",
+    "Indefinite Articles",
+    "单数可数名词前，按紧接的发音选择 a 或 an。元音音素前用 an。",
+    "This is an apple.",
+    "He waited for ___ hour.",
+    "an",
+    "a",
+    "two",
+    "hour 的 h 不发音，以元音音素开头。"
+  ],
+  [
+    "形容词比较级",
+    "Comparatives",
+    "比较两者时，短形容词通常加 er，再用 than 引出比较对象。",
+    "Amy is taller than Ben.",
+    "My bag is ___ than yours.",
+    "smaller",
+    "small",
+    "smallest",
+    "than 提示使用比较级 smaller。"
+  ],
+  [
+    "过去进行时",
+    "Past Continuous",
+    "用 was 或 were 加动词的 ing 形式描述过去某一时刻正在发生的事。",
+    "I was cooking at six.",
+    "They ___ when I arrived.",
+    "were sleeping",
+    "is sleeping",
+    "sleep",
+    "主语 They 对应 were，表示当时正在睡觉。"
+  ],
+  [
+    "被动语态",
+    "Passive Voice",
+    "主语承受动作时，用 be 加过去分词。根据时间和主语选择 be 的形式。",
+    "The room is cleaned daily.",
+    "The bridge ___ in 1990.",
+    "was built",
+    "builds",
+    "is building",
+    "桥是被建造的，过去的时间搭配 was built。"
+  ],
+  [
+    "第一条件句",
+    "First Conditional",
+    "表示未来可能实现的条件时，if 从句用一般现在时，主句常用 will 加动词原形。",
+    "If it rains, I will stay home.",
+    "If he ___ early, we will leave together.",
+    "arrives",
+    "will arrive",
+    "arrived",
+    "if 引导的条件从句用一般现在时，he 搭配 arrives。"
+  ],
+  [
+    "定语从句",
+    "Relative Clauses",
+    "修饰人的定语从句中，关系代词作主语时可用 who。",
+    "I know a girl who sings well.",
+    "The man ___ lives here is a doctor.",
+    "who",
+    "which",
+    "where",
+    "先行词为人，关系词作主语，用 who。"
+  ]
+]

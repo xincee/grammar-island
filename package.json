@@ -1,0 +1,19 @@
+{
+  "name": "grammar-island",
+  "private": true,
+  "version": "0.36.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node schema-test.mjs && node payment-test.mjs && node refund-test.mjs && node recovery.mjs && node snapshot-test.mjs && node portfolio-test.mjs && node crew-test.mjs && node arena-test.mjs && node integration.mjs && node migration.cjs && node curriculum-test.cjs && node test.cjs && node voyage.cjs && node director-ui.cjs && node ink-test.cjs && node ink-ui.cjs && node mail-ui.cjs && node sync-ui.cjs && node shadow-ui.cjs && node refund-ui.cjs && node portfolio-ui.cjs && node crew-ui.cjs && node arena-ui.cjs && node cove-test.cjs && node cove-ui.cjs && node ops-ui.cjs && node browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "dependencies": {
+    "alipay-sdk": "4.14.0",
+    "qrcode": "1.5.4"
+  }
+}

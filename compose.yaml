@@ -1,0 +1,25 @@
+services:
+  island:
+    build:
+      context: .
+      target: ${BUILD_TARGET:-service}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    ports:
+      - "127.0.0.1:${LOCAL_PORT:-4188}:4188"
+    volumes:
+      - island-db:/srv/data
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+      TEST_PAY: ${TEST_PAY:-0}
+      MODEL_ENDPOINTS: ${MODEL_ENDPOINTS:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4188/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+volumes:
+  island-db:

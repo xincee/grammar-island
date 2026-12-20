@@ -1,0 +1,117 @@
+.arena-pass,
+.safe-slab {
+  display: flex;
+  border-radius: 18px;
+  padding: 16px 14px;
+  align-items: center;
+  gap: 12px;
+  background: #e5f7f2;
+  color: #114f52;
+}
+.arena-icon {
+  width: 29%;
+  flex: none;
+}
+.arena-icon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.arena-pass b,
+.safe-slab b {
+  display: block;
+  font-size: 19px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.arena-pass small,
+.safe-slab small {
+  font-size: 14px;
+  color: #34666b;
+}
+.safe-slab {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.safe-slab p,
+.safe-caption {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.66;
+  color: #375d66;
+}
+.safe-field {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 650;
+  min-width: 0;
+}
+.safe-field input,
+.safe-field select {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+.arena-hours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+#arena-settings {
+  display: grid;
+  gap: 12px;
+}
+.season-result {
+  font-size: 14px;
+  font-weight: 650;
+  color: #22655d;
+  padding: 10px 13px;
+  line-height: 1.55;
+  background: #e6f8f1;
+  border-radius: 13px;
+}
+.season-ledger {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid #d9eae7;
+  background: #fff;
+}
+.season-head {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+.season-head b {
+  font-size: 27px;
+  color: #076555;
+}
+.season-head span,
+.season-ledger small,
+.season-ledger p {
+  color: #335a68;
+}
+.season-ledger p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+.season-track {
+  display: flex;
+  overflow: hidden;
+  border-radius: 7px;
+  height: 10px;
+  background: #e5eef0;
+}
+.season-track i {
+  background: #169f8a;
+}
+.season-track i:nth-child(2) {
+  background: #dda63a;
+}
+.season-track i:last-child {
+  background: #89b1cf;
+}
