@@ -14,7 +14,7 @@ guide = Path("先从这里开始.html")
 files = [Path(x) for x in (
     "AndroidManifest.xml legacy-v04.sql schema.sql seed.json package.json package-lock.json "
     "Dockerfile compose.yaml verify-container.sh .dockerignore .gitignore .gitattributes README.md TESTS.md "
-    "build.sh verify.py 角色动作预览.html 启动语法岛.command package-release.py"
+    "build.sh verify.py render-neural.py 角色动作预览.html 启动语法岛.command package-release.py"
 ).split()]
 files.append(guide)
 files.extend(version / filename for filename in

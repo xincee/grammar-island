@@ -2,16 +2,22 @@
 
 让孩子先看到一句话改变了什么，再认识句子里的主语、宾语和代词。把 *She gives him the map.* 换成 *He gives her the map.*，看地图落在谁手里。到了俊毅的家园，再用一句英语把贝壳从红桌上移到蓝桌下。
 
-[下载 V0.36 完整内测包](https://github.com/xincee/grammar-island/releases/download/v0.36.0/GrammarIsland-0.36-tested.zip) · [Android APK](https://github.com/xincee/grammar-island/releases/download/v0.36.0/GrammarIsland.apk) · [测试范围](TESTS.md) · [版本说明](https://github.com/xincee/grammar-island/releases/tag/v0.36.0)
+[下载 V0.37 完整内测包](https://github.com/xincee/grammar-island/releases/download/v0.37.0/GrammarIsland-0.37-tested.zip) · [Android APK](https://github.com/xincee/grammar-island/releases/download/v0.37.0/GrammarIsland.apk) · [测试范围](TESTS.md) · [版本说明](https://github.com/xincee/grammar-island/releases/tag/v0.37.0)
 
 <p>
-  <img src="docs/screens/forest.png" width="23%" alt="森林湾入口和俊毅">
+  <img src="docs/screens/laomi-home.png" width="23%" alt="森林湾入口和俊毅">
   <img src="docs/screens/director.png" width="23%" alt="选择代词，改变递地图的方向">
   <img src="docs/screens/cove-lesson.png" width="23%" alt="移动贝壳后，比较指令与描述句">
   <img src="docs/screens/cove-night.png" width="23%" alt="俊毅长大后的月夜家园">
 </p>
 
-## V0.36 封闭测试版
+## 老米老师与英文跟读
+
+首页四位老师下方新增海獭老米老师的跟读屋。丹妮老师出听力题和反馈，老米老师示范英文。录音权限和清除规则沿用原有设置。144 段分龄例句、51 段剧情台词与教学视频中独立的英文示范使用本机生成的 Kokoro 美式英语音轨。视频中的中文旁白仍由系统合成，动态问答的语音仍取决于设备。[试听老米老师](https://github.com/xincee/grammar-island/releases/download/v0.37.0/Laomi.mp3) · [跟读屋截图](docs/screens/laomi-shadow.png)
+
+重新生成英文示范需 Python 3.12、kokoro-onnx 0.6.1、numpy、ffmpeg 和本地模型。运行 `python3 render-neural.py /模型目录/kokoro-v1.0.int8.onnx /模型目录/voices-v1.0.bin`，再在 macOS 上运行 `node render-lessons.cjs`。老的 render-audio.cjs 和 director-audio.cjs 非校验模式会写入旧的系统朗读音频，请勿用它们重新生成。声音为 af_heart 合成音，仅用于内测，商用发行前还需核查授权与发音。
+
+## V0.37 封闭测试版
 
 - **离线试玩**　解压完整包，打开「先从这里开始.html」。从 Git 克隆后也可以直接打开 [assets/index.html](assets/index.html)。
 - **一人学习**　分龄课程、零基础辨析、间隔复习、句子导演、自己写台词、跟读与家园布置。
@@ -36,7 +42,7 @@ Mac 双击「启动语法岛.command」。第一次启动会随机生成 local-a
 
 ## Android
 
-v0.36/GrammarIsland.apk 使用与 V0.2 相同的本地测试签名。先备份测试设备，覆盖安装，不要先卸载。Android 8.0 以上，建议更新系统 WebView。在线功能需要部署可被手机访问的 HTTPS 后端，在「登录同步」填写可信的服务根地址，例如 https://study.example.org 。手机上的 127.0.0.1 指向手机自身。当前本机预览地址不直接供手机访问。
+v0.37/GrammarIsland.apk 使用与 V0.2 相同的本地测试签名。先备份测试设备，覆盖安装，不要先卸载。Android 8.0 以上，建议更新系统 WebView。在线功能需要部署可被手机访问的 HTTPS 后端，在「登录同步」填写可信的服务根地址，例如 https://study.example.org 。手机上的 127.0.0.1 指向手机自身。当前本机预览地址不直接供手机访问。
 
 在 macOS 配置 JDK 17 的 JAVA_HOME、Android 35 的 ANDROID_JAR（android.jar 文件）和 BUILD_TOOLS（包含 aapt2、zipalign、lib 的目录）。执行 bash build.sh，随后 python3 verify.py。源码包不带 tools 及签名文件，新环境会生成不同的测试密钥，新签名不能覆盖旧安装。正式签名切换前须另外验证资料迁移。
 
@@ -71,18 +77,18 @@ zone 可为 local、cn、global。海外同时要求后台允许和成年用户�
 set -e
 unset MODEL_ENDPOINTS ALIPAY_SANDBOX_CONFIG
 npm ci --ignore-scripts --no-audit --no-fund
-mkdir -p v0.36
-bash build.sh >v0.36/build.log 2>&1
-python3 verify.py >>v0.36/build.log
-npm test >v0.36/test.log 2>&1
-bash verify-container.sh >v0.36/container.log 2>&1
+mkdir -p v0.37
+bash build.sh >v0.37/build.log 2>&1
+python3 verify.py >>v0.37/build.log
+npm test >v0.37/test.log 2>&1
+bash verify-container.sh >v0.37/container.log 2>&1
 ```
 
-打包时先建立空白的 `v0.36/clean.log`，运行 `python3 package-release.py`。把生成的 ZIP 解压到新目录，执行 `python3 verify.py`、`npm ci --ignore-scripts --no-audit --no-fund` 和 `npm test`，将真实复测日志写回原目录的 `v0.36/clean.log`，再打包一次。各阶段有失败时停止交付并检查日志。三个下载文件放在同一目录后，运行 `shasum -a 256 -c SHA256SUMS` 核对 APK 和 ZIP。
+打包时先建立空白的 `v0.37/clean.log`，运行 `python3 package-release.py`。把生成的 ZIP 解压到新目录，执行 `python3 verify.py`、`npm ci --ignore-scripts --no-audit --no-fund` 和 `npm test`，将真实复测日志写回原目录的 `v0.37/clean.log`，再打包一次。各阶段有失败时停止交付并检查日志。三个下载文件放在同一目录后，运行 `shasum -a 256 -c SHA256SUMS` 核对 APK 和 ZIP。
 
 ## 备份、恢复和回退
 
-V0.36 使用数据库版本 8。服务检测到可升级的旧版库时，会先在数据目录的 backups 子目录生成并检查旧版副本。它与主库共用磁盘，请另外保留独立备份。工具输出按类别汇总的 JSON。stable 是账号、档案、绑定、班级、作业与账目统计，review 列出待付款、待核对退款、模型请求和账目差异。差异需要人工核对，工具不会发起交易。
+V0.37 使用数据库版本 8。服务检测到可升级的旧版库时，会先在数据目录的 backups 子目录生成并检查旧版副本。它与主库共用磁盘，请另外保留独立备份。工具输出按类别汇总的 JSON。stable 是账号、档案、绑定、班级、作业与账目统计，review 列出待付款、待核对退款、模型请求和账目差异。差异需要人工核对，工具不会发起交易。
 
 系统管理员可在「管理工作台 → 恢复演练」手动核对当前库。独立进程在临时目录恢复，执行完整性、关联、档案与前后汇总检查后删除副本，只保存最近的汇总和审计事件。同一实例每分钟最多发起一次，超时或失败请检查磁盘和权限。请另行检查保管中的备份文件。
 

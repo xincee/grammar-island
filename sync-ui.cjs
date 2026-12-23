@@ -51,7 +51,7 @@ async function start() {
     second = await lab()
   const b = await chromium.launch({ channel: 'chrome' })
   try {
-    mkdirSync('v0.36', { recursive: true })
+    mkdirSync('v0.37', { recursive: true })
     async function open(file = false) {
       const p = await b.newPage({ viewport: { width: 390, height: 844 } })
       p.setDefaultTimeout(30000)
@@ -229,7 +229,7 @@ async function start() {
     })
     assert.match(await a.innerText('dialog .sync-state'), /联网后自动同步/)
     assert(await a.evaluate(() => dlg.scrollWidth <= dlg.clientWidth))
-    await a.screenshot({ path: 'v0.36/offline.png' })
+    await a.screenshot({ path: 'v0.37/offline.png' })
     await a.getByText('仅退出本机并保留进度', { exact: true }).click()
     await a.context().setOffline(false)
     await a.goto(first)

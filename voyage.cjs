@@ -42,7 +42,7 @@ const { chromium } = require('playwright'),
         assert(!(await p.evaluate((k) => u.radio?.[k], k)))
         if (!k && i === 1) {
           assert((await p.innerText('dialog')).includes('俊毅以为船还没开'))
-          await p.screenshot({ path: 'v0.36/radio.png' })
+          await p.screenshot({ path: 'v0.37/radio.png' })
         }
         await tap('换句话说')
       }
@@ -74,7 +74,7 @@ const { chromium } = require('playwright'),
     await p.locator('.locked').first().click()
     assert(!(await p.locator('dialog').isVisible()))
     await p.waitForTimeout(2600)
-    await p.screenshot({ path: 'v0.36/map.png' })
+    await p.screenshot({ path: 'v0.37/map.png' })
     let click = (t) => p.getByText(t, { exact: true }).first().click()
     for (let i = 0; i < 4; i++) {
       if (i === 0) await p.locator('.active').click()

@@ -50,7 +50,7 @@ const { chromium } = require('playwright'),
     await click('错题本')
     await p.getByText('当时选了 go', { exact: true }).waitFor()
     await p.getByText('正确答案 · goes', { exact: true }).waitFor()
-    await p.screenshot({ path: 'v0.36/mistakes.png' })
+    await p.screenshot({ path: 'v0.37/mistakes.png' })
     await click('一般现在时 · 重新挑战')
     await click('rides')
     assert.equal(await motion('dialog .hearts'), 'heartArt')
@@ -60,7 +60,7 @@ const { chromium } = require('playwright'),
         a.currentTime = 700
       }
     })
-    await p.screenshot({ path: 'v0.36/reward.png' })
+    await p.screenshot({ path: 'v0.37/reward.png' })
     await click('返回')
     await p.reload()
     await p.waitForSelector('.teachers')
@@ -131,7 +131,7 @@ const { chromium } = require('playwright'),
             getComputedStyle(document.querySelector('.listen-tools button')).backgroundColor ===
             'rgb(9, 102, 94)',
         )
-        await p.screenshot({ path: 'v0.36/listen.png' })
+        await p.screenshot({ path: 'v0.37/listen.png' })
         await p.evaluate(() => {
           const a = dlg.querySelector('audio')
           a.muted = true
@@ -194,7 +194,7 @@ const { chromium } = require('playwright'),
       await p.locator('.feeding .fishArt').evaluate((el) => getComputedStyle(el).opacity),
       '1',
     )
-    await p.locator('.pet').screenshot({ path: 'v0.36/feeding.png' })
+    await p.locator('.pet').screenshot({ path: 'v0.37/feeding.png' })
     await p.evaluate(() => {
       for (const a of document.querySelector('.feeding').getAnimations({ subtree: true }))
         a.currentTime = 3000

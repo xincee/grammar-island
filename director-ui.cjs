@@ -4,7 +4,7 @@ const fs = require('node:fs'),
 const path = require('node:path'),
   { pathToFileURL } = require('node:url')
 const studio = require('./assets/screenplay.js')
-const build = 'v0.36'
+const build = 'v0.37'
 fs.mkdirSync(build, { recursive: true })
 let combinations = 0,
   valid = 0

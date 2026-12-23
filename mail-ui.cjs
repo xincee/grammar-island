@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url')
 const { join } = require('node:path')
 const mail = require('./assets/mail.js')
 const tasks = require('./assets/letter-prompts.js')
-const version = 'v0.36'
+const version = 'v0.37'
 const first = '2026-12-31',
   day = (n) => new Date(Date.parse(first) + 86400000 * n).toISOString().slice(0, 10)
 function check() {

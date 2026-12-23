@@ -50,7 +50,7 @@ const { chromium } = require('playwright'),
       await p.waitForFunction(() => account && u && document.querySelector('.hub') && !dlg.open)
       await p.waitForFunction(() => !!record().base)
     }
-    fs.mkdirSync('v0.36', { recursive: true })
+    fs.mkdirSync('v0.37', { recursive: true })
     const api = async (op, token, body = {}) => {
       const r = await fetch(origin + '/api', {
         method: 'POST',
@@ -92,7 +92,7 @@ const { chromium } = require('playwright'),
     for (const w of [320, 390, 936]) {
       await admin.setViewportSize({ width: w, height: 844 })
       assert(await admin.evaluate(() => dlg.scrollWidth <= dlg.clientWidth + 2))
-      if (w === 390) await admin.screenshot({ path: 'v0.36/restore.png' })
+      if (w === 390) await admin.screenshot({ path: 'v0.37/restore.png' })
     }
     await refresh()
     await admin.getByText('恢复前后数量一致').waitFor()

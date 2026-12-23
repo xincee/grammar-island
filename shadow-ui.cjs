@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const { pathToFileURL } = require('node:url')
 const { join } = require('node:path')
-const build = 'v0.36'
+const build = 'v0.37'
 ;(async () => {
   fs.mkdirSync(build, { recursive: true })
   const b = await chromium.launch({ channel: 'chrome', args: ['--use-fake-device-for-media-stream'] })
@@ -49,7 +49,7 @@ const build = 'v0.36'
     const status = (state) => p.waitForFunction((s) => shadowTake?.state === s, state)
     await p.locator('.option').first().click()
     await click('开始闯关')
-    await click('跟丹妮老师读这句')
+    await click('跟老米老师读这句')
     await click('听慢速')
     await status('reference')
     assert.equal(await p.evaluate(() => shadowTake.reference.playbackRate), 0.75)

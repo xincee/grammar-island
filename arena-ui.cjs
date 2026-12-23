@@ -50,7 +50,7 @@ const { chromium } = require('playwright'),
       await p.waitForFunction(() => account && u && document.querySelector('.hub') && !dlg.open)
       await p.waitForFunction(() => !!record().base)
     }
-    fs.mkdirSync('v0.36', { recursive: true })
+    fs.mkdirSync('v0.37', { recursive: true })
     const kid = await open(),
       guardian = await open()
     const ready = (p, text) => p.getByText(text, { exact: true }).first().waitFor()
@@ -90,12 +90,12 @@ const { chromium } = require('playwright'),
     await guardian.getByText(/每天 3 局/).waitFor()
     await width(guardian)
     await guardian.waitForFunction(() => document.querySelector('#toast').hidden)
-    await guardian.screenshot({ path: 'v0.36/arena-family.png' })
+    await guardian.screenshot({ path: 'v0.37/arena-family.png' })
     await click(kid, '匹配规则')
     await ready(kid, '开始匹配')
     await width(kid)
     await kid.setViewportSize({ width: 390, height: 844 })
-    await kid.screenshot({ path: 'v0.36/arena-season.png' })
+    await kid.screenshot({ path: 'v0.37/arena-season.png' })
     await kid.keyboard.press('Escape')
     const second = await open()
     await auth(second, 'kidqa2', true)
@@ -138,7 +138,7 @@ const { chromium } = require('playwright'),
     await click(second, '我的赛季记录')
     await second.locator('.season-ledger').first().waitFor()
     await width(second)
-    await second.screenshot({ path: 'v0.36/arena-history.png' })
+    await second.screenshot({ path: 'v0.37/arena-history.png' })
     console.log(
       'PASS minor closed access, guardian opt-in, in-match stop, re-enable, opaque blocking and unscored alternate drill',
     )
@@ -150,7 +150,7 @@ const { chromium } = require('playwright'),
     await admin.fill('[name=minorLimit]', '1')
     await admin.fill('[name=pairCap]', '2')
     await width(admin)
-    await admin.screenshot({ path: 'v0.36/arena-admin.png' })
+    await admin.screenshot({ path: 'v0.37/arena-admin.png' })
     await click(admin, '保存匹配规则')
     await ready(admin, '管理工作台')
     await click(admin, '匹配与赛季')

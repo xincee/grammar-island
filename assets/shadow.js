@@ -128,12 +128,12 @@ function shadowLesson(topic, back = false) {
   const src = 'a' + (u.age || 0) + '_' + topic + '.m4a'
   if (!voiceTracks[src]) return notice('这节课还没有跟读音频')
   box(
-    '丹妮的跟读屋',
-    guide(1) +
+    '老米老师的跟读屋',
+    miGuide() +
       '<div class="shadow-text" lang="en">' +
       esc(example(topic)) +
       '</div>' +
-      '<div class="shadow-voice"><b>丹妮示范<em>' +
+      '<div class="shadow-voice"><b>老米示范<em>' +
       (voiceTracks[src].levels.length / 25).toFixed(1) +
       ' 秒</em></b>' +
       waveBars(voiceTracks[src].levels) +

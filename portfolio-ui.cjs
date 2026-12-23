@@ -50,7 +50,7 @@ const { chromium } = require('playwright'),
       await p.waitForFunction(() => account && u && document.querySelector('.hub') && !dlg.open)
       await p.waitForFunction(() => !!record().base)
     }
-    fs.mkdirSync('v0.36', { recursive: true })
+    fs.mkdirSync('v0.37', { recursive: true })
     const kid = await open(),
       guardian = await open()
     const ready = (p, text) => p.getByText(text, { exact: true }).first().waitFor()
@@ -116,7 +116,7 @@ const { chromium } = require('playwright'),
     await ready(kid, '学习周报')
     await ready(kid, '学习概况')
     await kid.waitForTimeout(2500)
-    await kid.screenshot({ path: 'v0.36/views.png' })
+    await kid.screenshot({ path: 'v0.37/views.png' })
     await click(kid, '谁能看我的记录')
     await click(kid, '恢复分享学习概况')
     await ready(kid, '停止分享学习概况')
@@ -124,7 +124,7 @@ const { chromium } = require('playwright'),
     await ready(guardian, '查看学习周报')
     await click(kid, '返回我的档案')
     await kid.waitForTimeout(2600)
-    await kid.screenshot({ path: 'v0.36/portfolio.png' })
+    await kid.screenshot({ path: 'v0.37/portfolio.png' })
     await click(kid, '导出个人学习档案')
     await kid.fill('input[name=password]', 'demo-password')
     const profile = await download(kid)

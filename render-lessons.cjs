@@ -4,9 +4,10 @@ const fs = require('node:fs'),
   { promisify } = require('node:util'),
   exec = promisify(require('node:child_process').execFile),
   { chromium } = require('playwright')
+const basic = require('vm').runInNewContext(fs.readFileSync('assets/app.js','utf8').split('const scenes = ')[1].split('\nconst example')[0])
 const root = process.cwd(),
   files = [
-    { id: 0, level: 'A1', v: require('./seed.json')[0] },
+    ...require('./seed.json').map((v,id)=>({id,level:id<4?'A1':id<8?'A2':'B1',v:v.map((x,j)=>j===3?basic[id][1]:x)})),
     ...require('./assets/curriculum.js'),
   ].filter(
     (x) =>
@@ -126,17 +127,17 @@ async function produce(p, x) {
         { j, heading, caption, level: x.level, title, total: parts.length },
       )
       await p.screenshot({ path: dir + '/slide.png' })
-      const english = path.join(root, 'assets/a1_' + x.id + '.m4a')
+      const english = path.join(root, process.env.VOICE_DIR || 'assets', 'a1_' + x.id + '.m4a')
       let audio = 'speech' + j + '.aiff'
-      if (isEnglish && fs.existsSync(english) && fs.statSync(english).size > 3000) audio = english
+      if (isEnglish) audio = english
       else
         await exec(
           'say',
           [
             '-v',
-            isEnglish ? 'Samantha' : 'Tingting',
+            'Tingting',
             '-r',
-            isEnglish ? '143' : '155',
+            '155',
             '-o',
             audio,
             text,

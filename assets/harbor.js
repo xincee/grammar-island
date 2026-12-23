@@ -93,6 +93,7 @@ function islandHome() {
     revision() +
     '<div class="teaching-team">' +
     teachers() +
+    '<button class="mi-studio" onclick="miPractice()">'+miArt+'<span><b>老米老师 · 跟读屋</b><small>听一句，跟一句，回放对比</small></span>'+icon('next')+'</button>' +
     '</div>' +
     voyage() +
     '<section class="study-queue"><div class="sub learner-caption">' +

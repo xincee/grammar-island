@@ -1,3 +1,35 @@
+const miArt = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" class="actor laomi" role="img" aria-label="戴着海蓝耳机的海獭老米老师">
+<circle cx="80" cy="80" r="79" fill="#ffe8b1"/>
+<g fill="#fffaf0"><path d="M15 54l3 7 7 3-7 3-3 7-3-7-7-3 7-3zm116-32 3 6 6 3-6 2-3 7-3-7-6-2 6-3Z"/><circle cx="31" cy="30" r="3"/></g>
+<g stroke="#303d50" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M33 140Q39 104 79 102Q117 102 128 140Q83 175 33 140Z" fill="#1b9d9e"/>
+<path d="M53 144Q77 155 107 144" fill="none" stroke="#faffec" stroke-width="6"/>
+<path d="M47 111Q77 125 108 111L89 130L100 140L77 134L70 130Z" fill="#fa7357"/>
+<path d="M23 81C17-11 139-11 137 81L126 81C125 3 35 4 34 81Z" fill="#3a9eae"/>
+<g fill="#aa613c"><circle cx="35" cy="54" r="15"/><circle cx="125" cy="54" r="15"/></g>
+<path fill="#c47c4e" d="M29 82C29 51 48 33 70 32L66 23Q76 22 82 29L91 23L90 32Q131 38 131 82C138 134 22 134 29 82Z"/>
+<path fill="#ffdfa7" stroke="none" d="M34 85Q34 44 64 54Q80 63 96 54Q126 45 126 85C126 130 34 130 34 85"/>
+<g class="eyes" fill="#263649" stroke="none"><ellipse cx="58" cy="76" rx="6" ry="8"/><ellipse cx="102" cy="76" rx="6" ry="8"/><g fill="white"><circle cx="56" cy="73" r="2.4"/><circle cx="100" cy="73" r="2.4"/></g></g>
+<path d="M51 63l7-2m44 0 7 2" stroke="#874329" fill="none"/>
+<g fill="#ff9981" stroke="none"><ellipse cx="49" cy="89" rx="9" ry="5"/><ellipse cx="111" cy="89" rx="9" ry="5"/></g>
+<ellipse cx="80" cy="95" rx="23" ry="16" fill="#fff6de" stroke="none"/>
+<ellipse class="voice" cx="80" cy="99" rx="7" ry="6" fill="#d95852"/>
+<path d="M74 84Q80 81 86 84Q80 94 74 84" fill="#27394c"/>
+<path d="M80 89V94Q74 100 69 95M80 94Q86 100 91 95M57 94L41 91M58 99L42 102M103 94L119 91M102 99L118 102" fill="none" stroke-width="2.4"/>
+<g fill="#246f8c"><rect x="14" y="60" width="21" height="41" rx="10"/><rect x="125" y="60" width="21" height="41" rx="10"/></g>
+<path d="M21 71V87M139 71V87" stroke="#7ce5d7" stroke-width="6"/>
+<g transform="rotate(23 124 123)"><rect x="117" y="115" width="14" height="34" rx="6" fill="#31556e"/><rect x="111" y="94" width="26" height="30" rx="12" fill="#7cded7"/><path d="M112 106H126M112 113H126" stroke-width="2.5"/><path d="M114 121H134" stroke="#fff3bc" stroke-width="4"/></g>
+<path d="M105 142Q99 131 111 129Q113 122 123 128Q135 136 121 145Q110 152 105 142Z" fill="#c37e50"/>
+</g></svg>`
+function miGuide(pair=false){
+ return '<div class="flex mentor mi-instructor">'+miArt+'<div><b>老米老师 · 英语示范</b><small>'+(pair?'丹妮老师出题，我来读给你听。':'先听整句，再跟着我的节奏读。')+'</small></div></div>'
+}
+function miPractice(){
+ const pool=bank.filter(x=>voiceTracks['a'+(u.age||0)+'_'+x.id+'.m4a'])
+ const todo=pool.filter(x=>u.plan?.includes(x.id))
+ const pick=todo.length?todo:pool
+ shadowLesson(pick[Math.floor(Math.random()*pick.length)].id)
+}
 function listeningPlayer(topic) {
   return (
     '<audio aria-label="例句音频" controls preload="metadata" src="a' +
@@ -13,7 +45,7 @@ let mouthFrame = 0
 const stillVoice = matchMedia('(prefers-reduced-motion: reduce)')
 function clearVoice() {
   cancelAnimationFrame(mouthFrame)
-  const actor = dlg.querySelector('.mentor .tutor1')
+  const actor = dlg.querySelector('.mentor .laomi')
   if (actor) {
     actor.classList.remove('speaking')
     actor.style.removeProperty('--opening')
@@ -31,7 +63,7 @@ function stopListening() {
 }
 function animateVoice(audio) {
   clearVoice()
-  const actor = dlg.querySelector('.mentor .tutor1')
+  const actor = dlg.querySelector('.mentor .laomi')
   const track = voiceTracks[audio.getAttribute('src')]?.levels
   if (!actor || !track) return
   function update() {
@@ -177,7 +209,7 @@ async function dictate(previous) {
   const sentence = example(x.topic)
   box(
     '专项听写 · ' + session.used.length + ' / ' + session.total,
-    guide(1) +
+    miGuide(true) +
       info(get(x.topic).level + ' · ' + x.title) +
       listeningPlayer(x.topic) +
       '<label>写下听到的英文句子<textarea id="dictation" lang="en" rows="2" maxlength="400" autocomplete="off" spellcheck="false" autocorrect="off"></textarea></label>' +

@@ -50,7 +50,7 @@ const { chromium } = require('playwright'),
       await p.waitForFunction(() => account && u && document.querySelector('.hub') && !dlg.open)
       await p.waitForFunction(() => !!record().base)
     }
-    fs.mkdirSync('v0.36', { recursive: true })
+    fs.mkdirSync('v0.37', { recursive: true })
     const admin = await open(),
       buyer = await open()
     await auth(admin, 'admin')
@@ -94,7 +94,7 @@ const { chromium } = require('playwright'),
     await admin.setViewportSize({ width: 320, height: 680 })
     await admin.waitForTimeout(2600)
     assert(await admin.evaluate(() => dlg.scrollWidth <= dlg.clientWidth))
-    await admin.screenshot({ path: 'v0.36/refund.png' })
+    await admin.screenshot({ path: 'v0.37/refund.png' })
     await click(admin, '审核申请')
     assert(await admin.evaluate(() => dlg.scrollWidth <= dlg.clientWidth))
     await click(admin, '通过并全额退款')

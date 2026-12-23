@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs'),
   { pathToFileURL } = require('node:url'),
   { chromium } = require('playwright')
-const build = 'v0.36'
+const build = 'v0.37'
 fs.mkdirSync(build, { recursive: true })
 ;(async () => {
   const b = await chromium.launch({ channel: 'chrome' })

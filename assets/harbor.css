@@ -784,3 +784,13 @@ svg.coast-art {
     transition: none !important;
   }
 }
+
+.mi-studio,.mi-instructor{display:flex;align-items:center;gap:13px;padding:10px 14px;background:#fff5dc;color:#5e4026;border-radius:18px;text-align:left;width:100%}
+.mi-studio{border:1px solid #f9e6b9;box-shadow:0 3px #eedcba}
+.mi-studio:hover{background:#ffedbe}
+.mi-studio span{flex:1}
+.mi-studio b,.mi-instructor b{display:block;font-size:16px;line-height:1.45}
+.mi-studio small,.mi-instructor small{display:block;margin-top:3px;color:#75532f;font-size:13px;line-height:1.5}
+.mi-studio .laomi,.mi-instructor .laomi{width:62px;flex-shrink:0}
+.mi-instructor .laomi{width:72px}
+@media(max-width:360px){.mi-instructor,.mi-studio{gap:8px;padding:8px}.mi-instructor .laomi,.mi-studio .laomi{width:52px}.mi-studio b,.mi-instructor b{font-size:14px}}

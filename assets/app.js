@@ -374,7 +374,7 @@ function learn(id) {
   let { v } = get(id)
   box(
     v[0],
-    `${guide(0)}<strong>01 学一学 · ${esc(v[1])}</strong>${[0, 100].includes(id) ? btn('先弄懂主语、主格和宾格', 'resumeIntro(' + id + ')', 'soft') : ''}<p>${esc(v[2])}</p>${btn('看不懂术语？查语法词典', 'glossary(' + id + ')', 'link')}<blockquote>${esc(example(id))}</blockquote>${id < 1000 ? '<audio controls preload="none" aria-label="例句朗读" src="a' + (u.age || 0) + '_' + id + '.m4a"></audio>' + btn('跟丹妮老师读这句', 'shadowLesson(' + id + ',true)', 'soft') : ''}${id < 1000 ? '<video controls playsinline preload="metadata" src="' + id + '.mp4"></video>' : ''}${btn('学会了，去练习' + icon('arrow'), 'quiz(' + id + ')', 'primary')}`,
+    `${guide(0)}<strong>01 学一学 · ${esc(v[1])}</strong>${[0, 100].includes(id) ? btn('先弄懂主语、主格和宾格', 'resumeIntro(' + id + ')', 'soft') : ''}<p>${esc(v[2])}</p>${btn('看不懂术语？查语法词典', 'glossary(' + id + ')', 'link')}<blockquote>${esc(example(id))}</blockquote>${id < 1000 ? '<audio controls preload="none" aria-label="例句朗读" src="a' + (u.age || 0) + '_' + id + '.m4a"></audio>' + btn('跟老米老师读这句', 'shadowLesson(' + id + ',true)', 'soft') : ''}${id < 1000 ? '<video controls playsinline preload="metadata" src="' + id + '.mp4"></video>' : ''}${btn('学会了，去练习' + icon('arrow'), 'quiz(' + id + ')', 'primary')}`,
   )
 }
 function quiz(id, pk = false) {
@@ -619,7 +619,7 @@ function listen() {
     key = ids[Math.floor(Math.random() * 3)]
   box(
     '听句子，选出你听到的内容',
-    guide(1) +
+    miGuide(true) +
       listeningPlayer(key) +
       ids.map((id) => btn(esc(example(id)), 'heard(' + id + ',' + key + ')', 'option')).join(''),
   )
@@ -638,7 +638,7 @@ function heard(id, k) {
       u.listened +
       ' 句' +
       btn('再听一句', 'listen()', 'primary') +
-      btn('跟丹妮老师读这句', 'shadowLesson(' + k + ')', 'soft') +
+      btn('跟老米老师读这句', 'shadowLesson(' + k + ')', 'soft') +
       btn('学习相关语法', 'learn(' + k + ')'),
   )
 }
