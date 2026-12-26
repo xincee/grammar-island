@@ -1,0 +1,114 @@
+:root{color-scheme:light;--deep:#143f4b;--teal:#09685e;--ink:#3c5b66;--mint:#dcf6ed;--light:#eff8f4;--sand:#fff9ec;--line:#cee5dd;--gold:#ffc759}
+*{box-sizing:border-box}
+html{background:var(--light);font:16px/1.7 "Avenir Next","PingFang SC","Noto Sans SC","Microsoft Yahei",sans-serif;color:var(--deep)}
+body,h1,h2,h3,p,ol,dl,dd{margin:0}
+button,summary{cursor:pointer;font:inherit;font-weight:650;color:inherit;min-height:46px}
+button{padding:10px 16px;border:none;background:transparent;border-radius:14px;line-height:1.5;touch-action:manipulation}
+button:hover{background:var(--mint)}
+button:disabled{cursor:progress;opacity:.68}
+:focus-visible{outline:3px solid #126c9f;outline-offset:3px}
+.container{width:min(1110px,92%);margin-inline:auto}
+header,.brand,.tools,.head,li{display:flex;align-items:center;gap:14px}
+header{min-height:82px;justify-content:space-between}
+.brand{font-size:20px;gap:10px}
+.brand svg{width:44px}
+.brand span{font-size:16px;line-height:1.3;padding-left:14px;border-left:1px solid #afcebf;margin-left:4px}
+.tools{gap:10px}
+.tools button{color:var(--teal);border:1px solid #a9d6c8;background:white}
+.tools button:hover{background:var(--mint)}
+#leave{background:transparent;border-color:transparent;color:#804332}
+#leave:hover,#finish{background:#ffebe2;color:#793c2a}
+.intro{isolation:isolate;position:relative;overflow:hidden;border-radius:30px;background:#105964;color:white}
+.mast{padding:34px 6% 34px 4%;width:65%;background:#105964;border-radius:0 18% 18% 0/0 100% 100% 0}
+.sea{position:absolute;z-index:-1;right:0;top:0;height:100%;width:43%;overflow:hidden}
+.banner-view{position:absolute;inset:0;width:100%;height:100%}
+.boat{width:44%;position:absolute;right:7%;bottom:2%}
+.boat .actor{width:80%;position:absolute;bottom:26%;right:7%}
+.boat .boat-hull{width:100%;display:block;position:relative}
+.mast span{color:#a4efe4;font-weight:650;font-size:14px;letter-spacing:.04em}
+h1{font-size:clamp(29px,3.6vw,42px);line-height:1.38;margin:7px 0}
+.mast p{color:#e4fffd;text-wrap:balance}
+#notice{min-height:58px;display:flex;align-items:center;font-size:14px;font-weight:600;padding:8px 4px;color:var(--ink)}
+#notice[data-error=yes]{color:#8b4028}
+.desk{display:grid;grid-template-columns:minmax(200px,25%) 1fr;gap:3%}
+aside{padding-top:14px}
+aside h2{font-size:15px;margin:0 0 10px 14px;color:var(--ink)}
+nav{display:grid;gap:5px}
+nav button{text-align:left;display:flex;gap:12px;align-items:center;min-height:60px}
+nav button b{font-size:13px;background:white;color:var(--teal);display:grid;place-items:center;border-radius:50%;height:30px;width:30px;flex:none}
+nav button[aria-current=true]{color:white;background:var(--teal)}
+nav button[aria-current=true] b{color:var(--deep);background:var(--gold)}
+article{background:white;border-radius:26px;padding:28px 32px;box-shadow:0 4px 0 #d7e9e1;min-width:0}
+.head{justify-content:space-between}
+h2{font-size:clamp(23px,2.25vw,30px);line-height:1.38;margin-bottom:7px}
+#tag{font-size:14px;color:var(--teal);font-weight:700;margin-bottom:5px}
+#goal,li p,footer{color:var(--ink);font-size:15px}
+.cast{width:78px;flex:none;align-self:flex-start}
+.cast svg{width:100%;display:block}
+[hidden]{display:none!important}
+dl{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sand);border-radius:17px;padding:17px 0;margin:24px 0 6px}
+dl>div{padding:2px 18px;text-align:center}
+dl>div+div{border-left:1px solid #e7dcc6}
+dt{color:#6c5332;font-size:14px}
+dd{font-weight:750;font-size:clamp(17px,1.7vw,22px);color:#533611;margin-top:3px}
+ol{list-style:none;padding:0}
+li{padding:19px 0;justify-content:space-between;gap:20px}
+li+li{border-top:1px solid var(--line)}
+li h3{font-size:17px;line-height:1.55;margin-bottom:3px}
+li button{flex:none;min-width:142px;background:var(--mint);color:var(--teal)}
+li:first-child button{color:#51330b;background:var(--gold)}
+li button:hover{color:white;background:var(--teal)}
+li:last-child{padding-bottom:6px}
+details{background:white;border:1px solid var(--line);border-radius:20px;margin-top:32px;padding:12px 22px}
+summary{padding-block:10px}
+#all-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px;margin:6px 0 14px}
+#all-roles button{background:var(--light);text-align:left}
+#all-roles button:hover{background:var(--mint)}
+#all-roles span{display:block;font-weight:500;color:var(--ink);font-size:14px}
+footer{padding:26px 0 44px;font-size:14px}
+footer p{margin-top:5px;max-width:810px}
+dialog{color:var(--deep);width:min(430px,94%);border:0;border-radius:24px;padding:26px}
+dialog::backdrop{background:rgba(11,56,60,.55)}
+dialog h2{font-size:23px}
+dialog .tools{justify-content:flex-end;margin-top:22px}
+@media(max-width:910px){
+  .desk{display:block}
+  aside{padding:0 0 18px}
+  aside h2{display:none}
+  nav{grid-template-columns:repeat(3,1fr);gap:8px}
+  nav button{background:white;min-height:50px;padding:9px 10px;font-size:15px;gap:8px}
+  nav button b{background:var(--light)}
+  .mast{width:65%;padding:26px 7% 26px 4%}
+  .boat{width:50%}
+}
+@media(max-width:680px){
+  .container{width:93%}
+  header{min-height:68px;gap:4px;flex-wrap:wrap;padding:9px 0}
+  .tools{gap:4px}
+  .brand{font-size:17px;gap:6px}
+  .brand span{display:none}
+  .brand svg{width:34px}
+  .tools button{font-size:14px;padding-inline:9px}
+  .sea{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:2.65;background:#bdeeea}
+  .boat{width:35%;bottom:1%;right:12%}
+  .mast{width:100%;padding:15px 18px 20px}
+  .mast p,.mast span{font-size:14px}
+  h1{font-size:26px}
+  nav{grid-template-columns:repeat(2,1fr);gap:6px}
+  nav button{font-size:14px;min-height:46px;padding:7px 8px;gap:6px}
+  nav button b{width:24px;height:24px;font-size:12px}
+  article{border-radius:19px;padding:20px 16px}
+  .head{display:block;position:relative}
+  .cast{width:44px;position:absolute;right:0;top:2px}
+  #title{font-size:21px;padding-right:39px}
+  dl{padding:14px 0;margin-top:16px}
+  dl>div{padding-inline:4px}
+  dd{font-size:15px}
+  dt{font-size:12px}
+  li{display:block}
+  li button{width:100%;margin-top:11px}
+  #all-roles{grid-template-columns:repeat(2,1fr)}
+  #all-roles button{padding-inline:10px;font-size:14px}
+  #all-roles span{font-size:13px}
+  details{padding-inline:14px}
+}

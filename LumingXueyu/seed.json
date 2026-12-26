@@ -1,0 +1,134 @@
+[
+  [
+    "一般现在时",
+    "Simple Present",
+    "I read every day. 换成她，就说 She reads every day. 说平时常做的事，he、she、it 或别的一个人，后面的动词要加 s。",
+    "She reads every night.",
+    "She ___ to school every day.",
+    "goes",
+    "go",
+    "going",
+    "谁每天去上学？她。说“我去”用 I go，说“她去”用 She goes。go 后加 es。"
+  ],
+  [
+    "现在进行时",
+    "Present Continuous",
+    "He reads every day. 说平时。He is reading now. 说此刻正在做，用 am、is、are 加带 ing 的动词。",
+    "They are playing outside.",
+    "Look! Tom ___ now.",
+    "is swimming",
+    "swims",
+    "swim",
+    "看 Look 和 now，说的是此刻正在做的事。Tom 是一个人，用 is swimming。"
+  ],
+  [
+    "一般过去时",
+    "Simple Past",
+    "I play every day. 说平时。I played yesterday. 说昨天。说过去的事，动词用过去式，多数加 ed，有的单独记。",
+    "I visited my aunt yesterday.",
+    "We ___ a movie last night.",
+    "saw",
+    "see",
+    "seen",
+    "last night 表示过去，see 的过去式为 saw。"
+  ],
+  [
+    "一般将来时",
+    "Simple Future",
+    "I help him every day. 说平时。I will help him tomorrow. 说明天。说以后的事，用 will 加动词原形。",
+    "It will rain tomorrow.",
+    "I think she will ___ tomorrow.",
+    "come",
+    "comes",
+    "came",
+    "前面有 will，后面的词用原来的样子 come，不加 s，也不变成过去式。"
+  ],
+  [
+    "现在完成时",
+    "Present Perfect",
+    "I lost my key. 只说丢了。I have lost my key. 丢了，到现在还没找到。过去的事和现在连着，用 have 或 has 加过去分词，如 lost。",
+    "I have lost my keys.",
+    "He has already ___ lunch.",
+    "eaten",
+    "ate",
+    "eat",
+    "has 后面的 eat 要变成 eaten。已经吃完了，所以现在不饿。"
+  ],
+  [
+    "可数名词复数",
+    "Plural Nouns",
+    "one dog，two dogs。能一个一个数的东西，有两个或更多，词尾多数加 s，有些要单独记，如 child → children。",
+    "I have two cats.",
+    "I have three ___.",
+    "books",
+    "book",
+    "a book",
+    "three 是“三”，不止一本，book 后面要加 s。"
+  ],
+  [
+    "不定冠词",
+    "Indefinite Articles",
+    "a book，an apple，都是“一个”。后面的词开头读元音用 an，不读元音用 a，看读音，不看字母。",
+    "This is an apple.",
+    "He waited for ___ hour.",
+    "an",
+    "a",
+    "two",
+    "hour 的 h 不读出来，开头听到的是元音，用 an。"
+  ],
+  [
+    "形容词比较级",
+    "Comparatives",
+    "Tom is tall. Ben is taller than Tom. 两个放在一起比，短词加 er，长词前面加 more，“比”用 than。",
+    "Amy is taller than Ben.",
+    "My bag is ___ than yours.",
+    "smaller",
+    "small",
+    "smallest",
+    "后面有 than，是我的包和你的包在比，用 smaller，意思是“更小”。"
+  ],
+  [
+    "过去进行时",
+    "Past Continuous",
+    "I was reading at eight last night. 昨晚八点那一刻，书正看到一半。说过去某一刻正在做的事，用 was 或 were 加 ing。",
+    "I was cooking at six.",
+    "They ___ when I arrived.",
+    "were sleeping",
+    "is sleeping",
+    "sleep",
+    "我到的那一刻，他们正睡着。they 不止一个人，用 were sleeping。"
+  ],
+  [
+    "被动语态",
+    "Passive Voice",
+    "Tom broke the cup. 汤姆打破了杯子。The cup was broken. 杯子被打破了。说东西被怎么样，用 be 加过去分词，如 broken。",
+    "The room is cleaned daily.",
+    "The bridge ___ in 1990.",
+    "was built",
+    "builds",
+    "is building",
+    "桥自己不会造东西，是被人造的，用 be 加 built。in 1990 是过去，一座桥用 was。"
+  ],
+  [
+    "第一条件句",
+    "First Conditional",
+    "If it rains, we will stay home. 下不下雨还不知道，if 是“如果”，它后面用一般现在时 rains，说结果的那一半才用 will。",
+    "If it rains, I will stay home.",
+    "If he ___ early tomorrow, we will leave together.",
+    "arrives",
+    "will arrive",
+    "arrived",
+    "if 后面说明天的事，也用平时的写法，不加 will。he 是一个人，arrive 加 s。"
+  ],
+  [
+    "定语从句",
+    "Relative Clauses",
+    "I know a girl who sings well. 哪个女孩？唱歌好的那个。who sings well 说明是哪一个，叫定语从句。",
+    "I know a girl who sings well.",
+    "The man ___ lives here is a doctor.",
+    "who",
+    "which",
+    "where",
+    "The man 是人，lives 前面缺“谁”，用 who。"
+  ]
+]

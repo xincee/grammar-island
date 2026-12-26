@@ -1,0 +1,52 @@
+/* Local read-along. The turn cue is also expressed in words for screen readers. */
+.mi-split{margin-top:-7px;border-radius:16px;overflow-wrap:anywhere}
+.mi-split summary{min-height:44px;padding:10px 13px;border-radius:15px;background:#f1f7f9;font-size:14px;font-weight:650;color:#23546a;cursor:pointer}
+.mi-split[open]{background:#f1f7f9;padding-bottom:10px}
+.mi-split p{margin:7px 12px 1px;font-size:15px;color:#254657}
+.mi-chunks{display:flex;flex-wrap:wrap;gap:6px;margin:0 10px}
+.mi-chunks div{display:grid;max-width:100%;gap:3px;border-radius:12px;padding:8px 10px;background:white;color:#155d5a}
+.mi-chunks small{font-size:13px;color:#395566}
+.shadow-actions button,.mi-near button,#mi-turn,#mi-form button,#mi-form input,.mi-tabs button{min-height:44px}
+#mi-turn{margin-top:9px;width:100%;background:#086760;color:#fff;font-size:16px;font-weight:700}
+#mi-turn[hidden]{display:none}
+#mi-turn:disabled{background:#d3e5e4;color:#38555a;opacity:1}
+.shadow-text.mi-now{color:#653f11;background:#ffefcc;border-radius:13px;padding:9px 12px}
+#mi-clock{font-weight:750;color:#75470e;background:#fff0ce;border-radius:8px;white-space:nowrap;padding:4px 8px;display:inline-block}
+.mi-near,.mi-tabs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px}
+.mi-near button{padding:9px;color:#075e57;font-size:15px}
+.mi-desk{display:grid;gap:12px;min-width:0}
+.mi-route{display:flex;align-items:center;gap:12px;padding:12px;border-radius:17px;background:#fff2d4;color:#583b12}
+.mi-route svg{flex:none;width:58px;height:58px;border-radius:50%}
+.mi-route b{font-size:16px}
+.mi-route p{margin:2px 0 0;font-size:14px;line-height:1.5}
+#mi-form{display:grid;gap:7px}
+#mi-form label{font-weight:650;font-size:14px;color:#2f515d}
+#mi-form>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+#mi-form input{padding:10px;font-size:16px;min-width:0;width:100%;margin:0;border-radius:13px}
+#mi-form button{padding:9px 12px;color:#0e645b;background:#e3f6f2}
+.mi-tabs{grid-template-columns:.76fr 1fr 1fr;gap:6px}
+.mi-tabs button{background:#eff5f7;color:#244c60;padding:8px 4px;font-size:14px}
+.mi-tabs button[aria-pressed=true]{background:#0c6560;color:white}
+#mi-count{font-size:14px;color:#355364;line-height:1.5}
+.mi-options{display:grid;align-content:start;gap:9px;min-width:0;max-height:min(380px,38vh);overflow-y:auto;overscroll-behavior:contain}
+.mi-options:empty{display:none}
+.mi-options button{background:white;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;line-height:1.45;border:1px solid #bddcd5;gap:4px;min-width:0;text-align:left;padding:12px 14px;border-radius:15px;overflow-wrap:anywhere}
+.mi-options button[aria-current=true]{background:#e9f9f3;border-color:#168578}
+.mi-options button:focus-visible,.mi-split summary:focus-visible{outline:3px solid #136a98;outline-offset:-3px}
+.mi-options b{font-weight:700;color:#173e4e;font-size:17px}
+.mi-options small{font-weight:650;font-size:13px;color:#076559}
+.mi-options span{font-weight:500;font-size:14px;color:#385666}
+@media(max-width:390px){
+  .mi-route{padding:10px;gap:9px}
+  .mi-route svg{width:48px;height:48px}
+  .mi-tabs button{font-size:13px}
+  #mi-form input{font-size:15px;padding:8px}
+}
+
+.shadow-voice.mi-alternate .shadow-actions{display:none}
+@media(max-height:680px),(max-width:360px){
+  .shadow-voice.mi-alternate{padding:8px 12px}
+  .mi-alternate .shadow-bars{height:30px;margin-block:1px}
+  .mi-alternate .shadow-bars i{max-height:28px}
+  .mi-split p{font-size:14px}
+}

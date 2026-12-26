@@ -1,0 +1,1074 @@
+.today-home,
+.more-page .more-group {
+  display: grid;
+  gap: 14px;
+}
+body,
+body[data-age='1'] {
+  background: #ecf8f4;
+}
+/* 小字和浅底按钮用深一点的绿，看得清；手指点得准。 */
+.link,
+.soft,
+.tag,
+strong {
+  color: #00705f;
+}
+.link,
+.soft,
+dialog > .head > button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.today-home {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.today-home .today-now {
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #fff;
+  background: #0f5f63;
+}
+.sea {
+  position: relative;
+  height: 178px;
+  overflow: hidden;
+  background: #aeeaf0;
+}
+.sea > .banner-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.boat {
+  position: absolute;
+  right: 0;
+  bottom: -10px;
+  width: 196px;
+}
+.boat .art {
+  position: absolute;
+  width: 158px;
+  right: 14px;
+  bottom: 28px;
+}
+.boat .boat-hull {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.sea .say {
+  position: absolute;
+  left: 16px;
+  top: 22px;
+  max-width: min(calc(100% - 196px), 240px);
+  font-weight: 650;
+  text-wrap: balance;
+}
+.sea .say::before {
+  left: auto;
+  right: -8px;
+  bottom: 14px;
+  border: 8px solid transparent;
+  border-left-color: #fff;
+  border-right: 0;
+}
+.now-in {
+  padding: 16px 18px 18px;
+}
+.now-in small {
+  color: #c4ebe4;
+  font-size: 14px;
+  font-weight: 600;
+}
+.now-in h1 {
+  margin: 2px 0;
+  font-size: 27px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.now-in p {
+  color: #e6f6f3;
+}
+/* 黄色大按钮：首页、课程页，和整页里打开的练习。 */
+body .leaf .go,
+body .leaf .primary,
+body .now-in .go,
+body.inside dialog .primary {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-radius: 17px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #40270a;
+  background: #ffc654;
+  box-shadow: none;
+}
+body .leaf .go:hover,
+body .leaf .primary:hover,
+body .now-in .go:hover,
+body.inside dialog .primary:hover {
+  background: #ffb92e;
+}
+body .now-in .go {
+  margin-top: 12px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #d6e9e4;
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: none;
+}
+.art {
+  display: block;
+}
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+.hush {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:is(div, p).say {
+  position: relative;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px;
+  line-height: 1.5;
+  color: #193849;
+  background: #fff;
+}
+:is(div, p).say::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  bottom: 18px;
+  border: 8px solid transparent;
+  border-right-color: #fff;
+  border-left: 0;
+}
+:is(div, p).say b {
+  display: block;
+  font-size: 14px;
+  color: #00705f;
+}
+.stand {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+  padding: 0 4px 0 12px;
+}
+.stand .say {
+  margin-bottom: 12px;
+}
+
+/* 首页：老师、作业和复习、单元 */
+.today-home nav.staff-row {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 4px;
+  width: auto;
+  padding: 12px 8px;
+  z-index: auto;
+}
+.today-home .staff-row button {
+  display: block;
+  min-width: 0;
+  padding: 2px 0;
+  text-align: center;
+  color: #193849;
+}
+.staff-row .art {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 5px;
+  padding: 5px 5px 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #d8f6e8;
+}
+.staff-row [data-who='丹妮'] .art {
+  background: #ffebcf;
+}
+.staff-row [data-who='老米'] .art {
+  background: #ffe8b1;
+}
+.staff-row [data-who='成斌'] .art {
+  background: #d8edff;
+}
+.staff-row [data-who='章意'] .art {
+  background: #eee6ff;
+}
+.staff-row b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.staff-row small {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #00705f;
+}
+.today-home .duty {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px 0;
+  border: 0;
+  border-radius: 22px;
+  background: #ffebcf;
+  box-shadow: none;
+}
+.duty + .duty {
+  background: #eee6ff;
+}
+.duty .art {
+  align-self: end;
+}
+.duty > div {
+  padding-bottom: 10px;
+}
+.duty h2 {
+  font-size: 17px;
+}
+.duty p {
+  color: #3f5966;
+  overflow-wrap: anywhere;
+}
+.today-home .link,
+.library .link,
+.leaf .link {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 650;
+  color: #00705f;
+}
+.idle {
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 16px;
+  color: #4c6572;
+  min-height: 52px;
+}
+.idle span {
+  flex: 1;
+}
+.idle .link {
+  flex: none;
+}
+.between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  padding-left: 4px;
+}
+.between h2 {
+  font-size: 20px;
+}
+.unit-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.unit-cards button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  text-align: left;
+  border: 1px solid #d6e9e4;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+}
+.unit-cards .unit-pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 86px;
+}
+.unit-pic svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+.unit-pic .art {
+  width: 72px;
+  align-self: end;
+}
+.unit-pic .art svg {
+  width: 100%;
+  height: auto;
+}
+.unit-cards i {
+  position: absolute;
+  left: 10px;
+  top: 9px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 9px;
+  border-radius: 10px;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3d5a65;
+  background: #fff;
+}
+.unit-cards i svg {
+  width: 15px;
+  height: 15px;
+  color: #0d6442;
+}
+.unit-cards .tx {
+  display: block;
+  padding: 9px 12px 12px;
+}
+.unit-cards b {
+  display: block;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.unit-cards small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #4c6572;
+}
+.find {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 18px;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  color: #193849;
+}
+.find > svg:first-child {
+  width: 44px;
+  height: 44px;
+}
+.find b,
+.find small {
+  display: block;
+}
+.find b {
+  font-size: 17px;
+}
+.find small {
+  font-size: 15px;
+  font-weight: 650;
+  color: #00705f;
+}
+.mine {
+  padding: 8px 12px 6px 14px;
+}
+.mine h2 {
+  font-size: 18px;
+}
+.mine .between {
+  padding: 0;
+}
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 6px;
+  color: #4c6572;
+}
+.tally b {
+  color: #193849;
+}
+.tally .s2 b {
+  color: #0d6442;
+}
+.tally .s3 b {
+  color: #a0430e;
+}
+.day-plan summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  border-top: 1px solid var(--outline);
+  cursor: pointer;
+  font-weight: 650;
+}
+.day-plan summary svg,
+.fold summary svg {
+  margin-left: auto;
+  color: #5d7883;
+}
+.day-plan[open] summary svg,
+.fold[open] summary svg {
+  transform: rotate(90deg);
+}
+
+/* 全部课程 */
+.library {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.library section {
+  padding: 16px;
+  border-radius: 22px;
+}
+.library h1 {
+  margin: 0;
+  font-size: 24px;
+}
+.library h2 {
+  font-size: 20px;
+}
+#results,
+#others {
+  display: grid;
+  gap: 10px;
+}
+.finder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.finder input {
+  grid-column: 1 / -1;
+}
+.finder input,
+.finder select {
+  width: 100%;
+  min-height: 46px;
+  font-size: 16px;
+}
+.library .level-group {
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid #d6e9e4;
+  border-radius: 20px;
+  background: #fff;
+}
+.library .level-group summary {
+  min-height: 62px;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.library summary b {
+  flex: 1 1 8em;
+  min-width: 0;
+  font-size: 17px;
+}
+.library summary span:last-child {
+  font-size: 14px;
+  color: #4c6572;
+}
+.library summary .unit-pic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.library summary .unit-pic svg {
+  width: 38px;
+  height: 38px;
+}
+.library summary .unit-pic .art,
+.library summary .unit-pic .art svg {
+  width: 42px;
+  height: auto;
+}
+.with-art {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* 整页：课程、短文、对话、小测都在里面，没有顶栏和导航。 */
+body.inside {
+  background: #ecf8f4;
+}
+body.inside > header {
+  display: none;
+}
+body.inside > main {
+  width: auto;
+  margin: 0;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+}
+.leaf {
+  display: grid;
+  gap: 14px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.leaf > * {
+  min-width: 0;
+}
+.leaf,
+.today-home,
+.library {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.leaf-top {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 650;
+  color: #4c6572;
+}
+.leaf-top button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: #193849;
+  background: #fff;
+}
+.leaf-top button svg {
+  transform: rotate(180deg);
+}
+.leaf h1 {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.leaf h1:focus {
+  outline: none;
+}
+.leaf h2 {
+  font-size: 20px;
+}
+.leaf p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.leaf-head {
+  padding: 0 6px;
+  background: none;
+  border: 0;
+}
+.leaf-head small {
+  font-size: 15px;
+}
+.show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 16px;
+}
+.show p,
+.line p {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.show [lang='en'],
+.show [lang='es'],
+.line [lang],
+.read-along [lang] {
+  font-family: 'Noto Sans', 'Avenir Next', Arial, sans-serif;
+}
+.show p b {
+  color: #00705f;
+}
+.show small,
+.line small {
+  display: block;
+  font-size: 15px;
+  color: #4c6572;
+}
+.show small + p {
+  margin-top: 8px;
+}
+.rules {
+  display: grid;
+  gap: 10px;
+}
+.rules.two {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4em), 1fr));
+}
+.rules p {
+  padding: 12px 14px;
+  border-radius: 18px;
+  font-size: 17px;
+  background: #d8f6e8;
+}
+.rules p + p {
+  background: #ffebcf;
+}
+.read-along {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 52px;
+  gap: 12px;
+  align-items: end;
+  padding: 10px 14px 0 12px;
+  border-radius: 22px;
+  background: #fff0c9;
+}
+.read-along > div {
+  align-self: center;
+}
+.read-along b {
+  color: #7a4a00;
+}
+.read-along [lang] {
+  font-size: 18px;
+  font-weight: 650;
+}
+.leaf .read-along .link {
+  padding: 4px 0;
+  color: #7a4a00;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.play {
+  align-self: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  color: #40270a;
+  background: #ffc654;
+}
+.play.on {
+  color: #fff;
+  background: #0f5f63;
+}
+.play:hover {
+  background: #ffb92e;
+}
+.helps,
+.small-ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 12px;
+}
+.fold {
+  padding: 0 16px;
+}
+.fold summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 650;
+  list-style: none;
+}
+.fold summary::-webkit-details-marker,
+.day-plan summary::-webkit-details-marker {
+  display: none;
+}
+.fold > div {
+  display: grid;
+  gap: 10px;
+  padding: 2px 0 16px;
+}
+.fold ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fold ul:not(.lesson-more) li {
+  padding-left: 12px;
+  border-left: 3px solid #bfe9e0;
+}
+
+/* 从整页里打开的练习也铺满，和课程页连成一气。 */
+body.inside dialog:not(.cinema, .admin-main) {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  border-radius: 0;
+  padding: calc(14px + env(safe-area-inset-top)) max(16px, calc(50vw - 310px)) calc(28px + env(safe-area-inset-bottom));
+  background: #ecf8f4;
+}
+body.inside dialog:not(.cinema, .admin-main) > .head {
+  top: calc(-14px - env(safe-area-inset-top));
+  background: #ecf8f4;
+}
+body.inside dialog:not(.cinema, .admin-main) :is(.option, blockquote, .puzzle.tray, .mend, .lesson-slip) {
+  background: #fff;
+}
+body.inside dialog .option {
+  min-height: 56px;
+  border-color: #c3dcd6;
+  border-radius: 16px;
+  font-size: 17px;
+}
+@media (min-width: 851px) {
+  .today-home,
+  .library {
+    max-width: 860px;
+  }
+  .sea {
+    height: 230px;
+  }
+  .boat {
+    right: 5%;
+    width: 240px;
+  }
+  .boat .art {
+    width: 194px;
+    bottom: 34px;
+  }
+  .unit-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 374px) {
+  .read-along {
+    grid-template-columns: 66px minmax(0, 1fr) 48px;
+    gap: 8px;
+  }
+  .show {
+    grid-template-columns: minmax(0, 1fr) 84px;
+  }
+}
+.today-lessons {
+  display: grid;
+}
+.today-lessons button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 0;
+  border-radius: 0;
+  border-top: 1px solid var(--outline);
+  text-align: left;
+  background: none;
+}
+.today-lessons svg {
+  width: 20px;
+  flex: none;
+}
+.state-tag {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #445c68;
+  background: #ebf1f3;
+}
+.state-tag.s1 {
+  color: #1c5488;
+  background: #e1eefb;
+}
+.state-tag.s2 {
+  color: #0d6442;
+  background: #ddf4e6;
+}
+.state-tag.s3 {
+  color: #8d3f12;
+  background: #ffe9d6;
+}
+.state-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+.state-strip div {
+  display: grid;
+  padding: 8px 2px;
+  border-radius: 12px;
+  background: #f1f6f7;
+}
+.state-strip b {
+  font-size: 21px;
+}
+.state-strip .s2 b {
+  color: #0d6442;
+}
+.state-strip .s3 b {
+  color: #a0430e;
+}
+.more-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.student-states {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0;
+}
+.student-states span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.state-panel {
+  margin-bottom: 14px;
+}
+.state-panel .state-strip {
+  margin: 8px 0;
+}
+.class-states p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 8px 0;
+}
+
+.lesson-detail {
+  display: grid;
+  gap: 14px;
+}
+.lesson-detail h3 {
+  margin-top: 8px;
+}
+.lesson-detail section h2 {
+  margin-bottom: 12px;
+}
+.lesson-detail p {
+  margin: 0;
+}
+.lesson-detail ol,
+.lesson-more {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.lesson-detail ol li {
+  position: relative;
+  padding-left: 36px;
+  counter-increment: step;
+}
+.lesson-detail ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  color: #008878;
+  background: #e1f7f2;
+}
+.lesson-pair {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #f1f6f7;
+}
+.lesson-pair b + b {
+  padding-top: 6px;
+  border-top: 1px dashed #cbdadd;
+}
+.lesson-slip {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid #e4ecee;
+  border-radius: 13px;
+}
+.lesson-slip span {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.slip-bad {
+  color: #963f25;
+}
+.slip-bad span {
+  background: #fff2e9;
+}
+.slip-good {
+  color: #0d6442;
+  font-weight: 650;
+}
+.slip-good span {
+  background: #ddf4e6;
+}
+.lesson-slip small,
+.lesson-more small {
+  color: #536b78;
+}
+.lesson-more li {
+  display: grid;
+  gap: 2px;
+}
+.typed-ask {
+  margin: 0;
+  font-weight: 600;
+}
+.typed-text,
+.lesson-detail,
+.typed-mine {
+  overflow-wrap: anywhere;
+}
+.typed-form {
+  scroll-margin: 12px;
+}
+.typed-row {
+  display: grid;
+  grid-template-columns: 1fr 52px;
+  gap: 8px;
+  align-items: start;
+}
+.typed-row input,
+.typed-row textarea {
+  width: 100%;
+  min-height: 50px;
+  font-size: 18px;
+  resize: none;
+}
+.typed-row button {
+  height: 50px;
+  padding: 0;
+  font-size: 24px;
+}
+.typed-mine {
+  display: grid;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #963f25;
+  background: #fff2e9;
+}
+#typedMark {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.mend {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #f1f6f7;
+}
+.mend p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.mend span {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.stuck,
+.class-focus,
+.family-words {
+  display: grid;
+  gap: 8px;
+}
+.stuck p,
+.class-focus p,
+.family-words p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.stuck .row b {
+  flex: none;
+  color: #a0430e;
+}
+.family-words .pair {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 13px;
+  list-style: none;
+  font-size: 18px;
+  background: #f1f6f7;
+}
+body .leaf .card,
+body .today-home .card {
+  border-radius: 22px;
+}
+#bar nav button.on {
+  color: #00705f;
+}
+#bar nav button:not(.on):hover {
+  color: #52687a;
+}
+.day,
+.day b {
+  color: #4c6572;
+}
+.today,
+.today b {
+  color: #00705f;
+}
+.today b {
+  color: #fff;
+  background: #00786a;
+}
+.day,
+.trend small {
+  font-size: 13px;
+}
+.library .task small {
+  font-size: 13px;
+}
+#bar .coin,
+.harbor-cover .film-count {
+  min-height: 40px;
+}
+
+.lesson-movie > div { grid-template-columns:minmax(0,1fr) }
+.movie-nav {display:flex; flex-wrap:wrap; gap:6px}
+.movie-nav button {flex:1 1 64px; min-height:44px; padding:7px; font-size:15px}
+.movie-quiz:not([hidden]) {display:grid;gap:12px;background:#effaf8;border-radius:16px;padding:14px;overflow-wrap:anywhere}
+.movie-quiz [role=status] {font-size:15px;line-height:1.6}
+.rescue-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-top:1px solid #ddeced}.rescue-row small{display:block;margin-top:6px}.rescue-go{min-height:44px;flex-shrink:0}

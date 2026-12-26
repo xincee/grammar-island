@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>家校演示 · 鹿鸣学语</title>
+<style>@@css@@</style>
+</head>
+<body>
+<header class="container">
+  <div class="brand">@@logo@@ <b>鹿鸣学语</b> <span>家校演示</span></div>
+  <div class="tools">
+    <button id="refresh">刷新进度</button>
+    <button id="leave">结束演示</button>
+  </div>
+</header>
+<main class="container">
+  <div class="intro">
+    <div class="sea" aria-hidden="true">@@island@@<div class="boat">@@seal@@@@skiff@@</div></div>
+    <div class="mast"><span>本机模拟 · @@version@@</span>
+      <h1>欢迎来到灯塔一班</h1>
+      <p>选择一条路线，在不同角色的窗口里操作。回到这里，就能看到刚才的变化。</p>
+    </div>
+  </div>
+  <div id="notice" role="status" aria-atomic="true">正在读取演示班级…</div>
+  <div class="desk">
+    <aside><h2>选择体验路线</h2><nav id="routes" aria-label="体验路线"></nav></aside>
+    <article aria-labelledby="title">
+      <div class="head">
+        <div>
+          <p class="kick" id="tag"></p>
+          <h2 id="title"></h2>
+          <p id="goal"></p>
+        </div>
+        <div class="cast" aria-hidden="true">@@mengying@@@@danni@@@@zhangyi@@@@chengbin@@</div>
+      </div>
+      <dl id="metrics" aria-label="当前演示数据"></dl>
+      <ol id="steps"></ol>
+    </article>
+  </div>
+  <details class="all"><summary>全部 12 个演示账号</summary><div id="all-roles"></div></details>
+  <footer>
+    <b>仅限本机演示，请只用虚构资料。</b>
+    <p>资料使用临时数据库。关闭角色窗口后可以重新进入，未保存的输入会丢失。关闭这个主窗口将结束全部角色并清理本轮数据。没有真实扣款或付费模型调用。</p>
+  </footer>
+</main>
+<dialog id="exit" aria-labelledby="exit-title">
+  <h2 id="exit-title">结束这次演示？</h2>
+  <p>所有角色窗口会一起关闭。临时学习进度、作业、订单和设置将清除。下次启动会生成一组新数据。</p>
+  <div class="tools"><button id="stay">继续体验</button><button id="finish">结束并清除</button></div>
+</dialog>
+<script>@@js@@</script>
+</body>
+</html>

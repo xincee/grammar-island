@@ -1,0 +1,416 @@
+.cove-home {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 1fr);
+}
+.cove-home .stack,
+.cove-home section {
+  min-width: 0;
+}
+.cove-house {
+  overflow: hidden;
+  padding: 0;
+}
+.cove-name,
+.cove-cta,
+.cove-care,
+.cove-sale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cove-name {
+  padding: 16px 18px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cove-name h2 {
+  font-size: 20px;
+}
+.cove-light {
+  display: flex;
+  padding: 3px;
+  background: #eef5f6;
+  border-radius: 14px;
+  gap: 2px;
+}
+.cove-light button {
+  font-size: 14px;
+  color: #3f6773;
+  min-height: 38px;
+  background: transparent;
+  padding: 7px 11px;
+  border-radius: 11px;
+}
+.cove-light button[aria-pressed='true'] {
+  color: #00695e;
+  background: white;
+  box-shadow: 0 2px 6px #2567731c;
+}
+.pet.cove-scene {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: #cef0fa;
+}
+.cove-scene .cove-picture,
+.postcard-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cove-scene .actor {
+  width: auto;
+}
+.cove-care {
+  margin: 18px;
+  justify-content: flex-start;
+  gap: 18px;
+}
+.cove-care small,
+.cove-sale small,
+.cove-fine {
+  display: block;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #456675;
+  margin: 0;
+}
+.cove-house .cove-fine {
+  padding: 0 18px 15px;
+  text-align: center;
+}
+.cove-care .progress {
+  margin: 9px 0 0;
+}
+.cove-stat {
+  min-width: max-content;
+}
+.cove-stat b {
+  display: block;
+  font-size: 18px;
+  color: #20505c;
+  line-height: 1.5;
+}
+.cove-cta {
+  padding: 0 18px 15px;
+  gap: 9px;
+}
+.cove-cta button {
+  flex: 1;
+  font-size: 16px;
+  padding: 11px 8px;
+}
+.cove-missions,
+.cove-construction,
+.cove-outfits {
+  display: grid;
+  gap: 14px;
+}
+.cove-missions .head,
+.cove-construction .head,
+.cove-outfits .head {
+  margin-bottom: 0;
+}
+.cove-order {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 13px 15px;
+  background: #fff5dc;
+  border-radius: 17px;
+}
+.cove-order .trinket-icon,
+.outfit-icon {
+  height: 49px;
+  width: 49px;
+}
+.cove-order small {
+  color: #805331;
+  font-size: 14px;
+  display: block;
+}
+.cove-order b {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.cove-lots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cove-lots button,
+.cove-props button {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  background: #f1f6f7;
+  color: #2d5869;
+  padding: 9px 3px;
+  border-radius: 15px;
+  border: 1px solid #e2eeee;
+}
+.cove-lots .built {
+  background: #e6f9ef;
+  color: #0a6157;
+}
+.cove-lots small {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.cove-lots .cove-building {
+  width: 85px;
+  height: auto;
+}
+.cove-lots button:not(.built) svg {
+  opacity: 0.78;
+}
+.cove-sale .outfit-icon {
+  width: 54px;
+  display: grid;
+  place-items: center;
+}
+.cove-outfit {
+  width: 49px;
+}
+.cove-sale .grow {
+  margin-right: auto;
+  min-width: 0;
+}
+.cove-sale b {
+  font-size: 16px;
+}
+.cove-blueprint {
+  display: flex;
+  align-items: flex-end;
+  border-radius: 18px;
+  padding: 14px;
+  background: #e5f8f2;
+  justify-content: center;
+}
+.cove-blueprint .cove-building {
+  width: 54%;
+}
+.cove-blueprint .trinket-icon {
+  width: 28%;
+}
+#cove-ui {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+}
+#cove-ui .cove-scene {
+  border-radius: 18px;
+}
+#cove-ui .film-topline {
+  gap: 0 4px;
+}
+#cove-ui .film-topline b {
+  font-size: 15px;
+}
+#cove-ui .film-topline .link {
+  min-height: 38px;
+}
+#cove-ui .word-shelf button {
+  display: grid;
+  justify-content: center;
+  gap: 5px;
+  line-height: 1.22;
+}
+#cove-ui .word-shelf button small {
+  font-weight: 500;
+  font-size: 13px;
+}
+.cove-props {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+  gap: 6px;
+}
+.cove-props button {
+  gap: 2px;
+  padding: 6px 3px;
+  border: 2px solid transparent;
+}
+.cove-props button[aria-pressed='true'] {
+  background: #def7e8;
+  border-color: #15816e;
+  color: #135647;
+}
+.cove-props button .trinket-icon {
+  height: 32px;
+  width: 32px;
+}
+.cove-props button small {
+  font-size: 14px;
+  font-weight: 700;
+}
+.cove-props button span {
+  font-size: 12px;
+}
+.cove-line {
+  display: grid;
+  gap: 8px;
+  font-weight: 650;
+  color: #245163;
+}
+.cove-line textarea {
+  font-size: 18px;
+  line-height: 1.45;
+  resize: vertical;
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid #93babc;
+  color: #193e55;
+  background: #f4f9fb;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#cove-alert,
+.cove-note {
+  background: #ffefd3;
+  color: #805023;
+  padding: 13px;
+  font-size: 15px;
+  line-height: 1.55;
+  border-radius: 13px;
+}
+.cove-note {
+  background: #e4f8ef;
+  color: #126553;
+  font-weight: 650;
+}
+.postcard-preview {
+  border-radius: 16px;
+  box-shadow: 0 5px 19px #15425a20;
+}
+.postcard-options {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.postcard-options select {
+  font-size: 15px;
+  min-width: 0;
+  width: 100%;
+  color: #244f5b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .new-trinket {
+    animation: set-piece 0.55s ease-out;
+    transform-origin: 50% 70%;
+    transform-box: fill-box;
+  }
+  @keyframes set-piece {
+    0% {
+      transform: translateY(-35px) scale(0.86);
+    }
+    55% {
+      transform: translateY(3px) scale(1.04);
+    }
+    80% {
+      transform: translateY(-6px);
+    }
+    100% {
+      transform: none;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .cove-home {
+    grid-template-columns: 1fr;
+  }
+  .cove-lots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cove-lots .cove-building {
+    width: 100%;
+    max-width: 80px;
+  }
+}
+@media (max-width: 520px) {
+  .cove-lots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cove-care {
+    gap: 14px;
+    margin: 15px;
+  }
+  .cove-care small,
+  .cove-house .cove-fine {
+    font-size: 13px;
+  }
+  .cove-stat b {
+    font-size: 16px;
+  }
+  .cove-cta {
+    padding: 0 13px 13px;
+  }
+  .cove-cta button {
+    font-size: 15px;
+    padding-inline: 4px;
+  }
+  .cove-name {
+    padding: 13px 15px;
+  }
+  .cove-name h2 {
+    font-size: 17px;
+  }
+  .cove-light button {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+}
+@media (max-width: 365px) {
+  .cove-name {
+    justify-content: center;
+  }
+  .cove-care {
+    gap: 12px;
+    margin: 12px;
+  }
+  .cove-care small {
+    font-size: 12px;
+  }
+  .cove-cta button {
+    font-size: 14px;
+  }
+  .cove-props {
+    grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+  }
+  .cove-order {
+    padding: 11px;
+    gap: 6px;
+  }
+  .cove-order b {
+    font-size: 15px;
+  }
+}
+
+.cove-echo b {
+  display: block;
+  margin-top: 6px;
+  font-size: 18px;
+  color: #154b52;
+}
+.cove-echo summary {
+  min-height: 40px;
+  padding-top: 10px;
+  color: #116150;
+  cursor: pointer;
+}
+.cove-echo p {
+  font-size: 15px;
+  font-weight: 450;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.cove-echo p[lang='en'] {
+  font-size: 17px;
+  font-weight: 700;
+}

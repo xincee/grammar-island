@@ -1,5 +1,33 @@
 # 语法岛 · Grammar Island
 
+## 鹿鸣学语 1.0.44 · 闭源体验版
+
+[新版项目](LumingXueyu/) · [试学步骤](LumingXueyu/本地体验.md) · [开发和测试说明](LumingXueyu/开发验收.md) · [家校演示](LumingXueyu/releases/家校演示/说明.md)
+
+本版增加分路线起点小测，涵盖小学、初中、高中和成人英语以及西班牙语。可以先走完四站再看解析，由学生确认是否调整今天的安排。个人记录与学校授权分开保存。正式付款和收费模型未启用。
+
+使用 Node.js 24 或更高版本，在仓库根目录运行以下命令，按终端显示的本机地址试学。
+
+~~~sh
+cd LumingXueyu
+node local-preview.mjs
+~~~
+
+Git 仓库不包含依赖缓存、签名私钥、数据库和安装包。本机闭源开发压缩包另附离线测试运行库。用 Git 新检出的副本跑浏览器验收时，请先安装 Google Chrome，在 `LumingXueyu` 目录按锁文件准备依赖。
+
+~~~sh
+npm ci --include=dev --ignore-scripts
+mkdir -p offline-tests/node_modules
+cp -R node_modules/playwright node_modules/playwright-core offline-tests/node_modules/
+npm run test:start
+~~~
+
+Android 构建需要单独配置 SDK、JDK 和本机签名环境。版本升级回归还需保留对应旧版归档。完整步骤见[项目说明](LumingXueyu/README.md)。
+
+## 语法岛 0.37.0 · 历史版本
+
+以下内容及根目录原有工程对应早期内测版。新版开发请进入 `LumingXueyu/`。
+
 让孩子先看到一句话改变了什么，再认识句子里的主语、宾语和代词。把 *She gives him the map.* 换成 *He gives her the map.*，看地图落在谁手里。到了俊毅的家园，再用一句英语把贝壳从红桌上移到蓝桌下。
 
 [下载 V0.37 完整内测包](https://github.com/xincee/grammar-island/releases/download/v0.37.0/GrammarIsland-0.37-tested.zip) · [Android APK](https://github.com/xincee/grammar-island/releases/download/v0.37.0/GrammarIsland.apk) · [测试范围](TESTS.md) · [版本说明](https://github.com/xincee/grammar-island/releases/tag/v0.37.0)

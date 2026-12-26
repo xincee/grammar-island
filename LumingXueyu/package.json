@@ -1,0 +1,43 @@
+{
+  "name": "luming-local",
+  "private": true,
+  "version": "1.0.44-preview",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "preview": "node local-preview.mjs",
+    "test": "node continuity-test.mjs",
+    "test:start": "node start-test.mjs --browser",
+    "test:quiet": "node quiet-test.mjs --browser",
+    "test:teaching": "node teaching-test.mjs --browser",
+    "test:community": "node community-test.mjs --browser",
+    "test:billing": "node billing-test.mjs --browser && node order-volume-test.mjs",
+    "test:editor": "node draft-test.cjs && node draft-ui.cjs",
+    "test:trends": "node insights-test.mjs && node insights-ui.cjs",
+    "test:probe": "node android-qa/probe-test.cjs",
+    "test:ui": "node test-local.cjs",
+    "test:tutor": "node tutor-ui.cjs",
+    "test:bay": "node bay-test.cjs && node bay-ui.cjs",
+    "test:lens": "node lens-test.cjs",
+    "test:guest": "node guest-move-test.cjs",
+    "test:reader": "node reader-test.cjs",
+    "test:mi": "node mi-test.cjs",
+    "test:sets": "node lesson-set-test.mjs --browser",
+    "test:films": "node video-index.cjs --check && node film-test.cjs",
+    "test:coach": "node coach-test.cjs",
+    "test:classwork": "node assignment-test.mjs --browser --scale",
+    "test:storage": "node storage-test.mjs",
+    "test:connection": "node connect-test.mjs",
+    "test:echo": "node echo-test.cjs",
+    "test:trail": "node trail-test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "dependencies": {
+    "alipay-sdk": "4.14.0",
+    "qrcode": "1.5.4"
+  }
+}

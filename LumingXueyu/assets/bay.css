@@ -1,0 +1,95 @@
+/* The path colours are shared with the sea and the teacher portraits. */
+.bay-link {
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 22px;
+  text-align:left;
+  gap:13px;
+  width:100%;
+  padding:11px 16px;
+  border-radius:20px;
+  color:#123f54;
+  background:#dcf2ff;
+  border:1px solid #bde1f4;
+}
+.bay-link:hover{background:#cdeaff}
+.bay-link b,.bay-link small{display:block}
+.bay-link b{font-size:17px}
+.bay-link small{color:#315c75;font-size:13px;font-weight:500}
+.bay-symbol{display:grid;place-items:center;width:46px;height:46px;border-radius:50% 50% 50% 20%;color:#fff;background:#166f91}
+.bay-symbol svg{width:29px;height:29px}
+.bay-intro p,.bay-fine{display:block;color:#4d6872;margin-top:5px}
+.bay-fine{font-size:14px;line-height:1.6}
+.bay-spots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bay-spot,.bay-branch{background:#fff;border:1px solid #d1e7e3;box-shadow:0 3px #d1e7e3;overflow:hidden;text-align:left}
+.bay-spot{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;border-radius:20px;padding:0}
+.bay-spot:hover,.bay-branch:hover{background:#f7fefe;border-color:#66a69e}
+.bay-spot:active,.bay-branch:active,.bay-tile:active,.bay-tray button:active{transform:translateY(2px);box-shadow:none}
+.bay-vista{position:relative;display:block;overflow:hidden;aspect-ratio:1.58;background:#c6eefa}
+.bay-vista>.banner-view{width:100%;height:100%}
+.bay-vista .art{position:absolute;left:20%;bottom:-5%;width:60%;filter:drop-shadow(0 3px 2px #19424d35)}
+.bay-spot-label{display:grid;gap:3px;width:100%;padding:12px 14px 15px}
+.bay-spot-label small{font-size:13px;color:#0b7365;font-weight:700}
+.bay-spot-label b{font-size:19px}
+.bay-spot-label>span{font-size:14px;font-weight:500;color:#4d6872}
+.bay-branch{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;min-height:68px;padding:14px 18px;border-radius:17px}
+.bay-branch small{color:#087260;font-size:14px}
+.bay-route,.bay-route>div,.bay-controls,.bay-assist{display:flex;align-items:center;gap:6px}
+.bay-route,.bay-assist{justify-content:space-between}
+.bay-route i{width:23px;height:7px;background:#c5ddd9;border-radius:12px}
+.bay-route .lit{background:#009882}
+.bay-speech{display:grid;grid-template-columns:clamp(68px,20vw,110px) minmax(0,1fr);gap:13px;align-items:start}
+.bay-face{text-align:center}
+.bay-face .art{overflow:hidden;border-radius:45%;background:#fff2ce}
+.bay-face small{display:block;font-size:13px;font-weight:700;margin-top:4px;color:#204859}
+.bay-bubble{position:relative;align-self:center;min-width:0;padding:14px 16px 9px;border-radius:17px;background:white;border:1px solid #d4e9e7}
+.bay-bubble:before{content:"";position:absolute;left:-8px;top:24px;width:14px;height:14px;background:white;transform:rotate(45deg);border:solid #d4e9e7;border-width:0 0 1px 1px}
+.bay-en{font-size:19px;line-height:1.4;color:#153e49;font-weight:700}
+.leaf .bay-zh{font-size:14px;margin-top:5px;color:#4b636d}
+.bay-controls{flex-wrap:wrap;gap:4px}
+.bay-controls button{color:#006653;min-height:44px;min-width:44px;font-size:14px;gap:4px;padding:6px 8px}
+.bay-controls .bay-hear{margin-left:-5px}
+.bay-compose,.bay-tip,.bay-script,.bay-listen{border-radius:20px;background:white;border:1px solid #d7eae6;padding:14px 16px}
+.bay-compose{padding-top:7px;padding-bottom:4px}
+.bay-compose .link{padding:5px 7px;font-size:14px}
+.bay-tray,.bay-tiles{display:flex;gap:8px;align-items:center;flex-wrap:wrap;line-height:1.3;margin:15px 0 10px}
+.bay-tray{min-height:66px;background:#eef7f6;padding:9px;border-radius:14px;border:1px dashed #92c7bf;color:#46716f;font-size:14px}
+.bay-tiles{padding:3px 0 10px}
+.bay-tile,.bay-tray button{min-height:44px;padding:9px 11px;border-radius:11px;font-size:16px;line-height:1.25;overflow-wrap:anywhere;color:#11455a}
+.bay-tile{background:#f8fbfe;border:1px solid #c2dce7;box-shadow:0 3px #c2dce7}
+.bay-tile:hover{background:#e7f5fd}
+.bay-tile:disabled{color:transparent;background:#e6edef;opacity:1;box-shadow:none;border-color:transparent;cursor:default}
+.bay-tray button{background:#136e64;color:white}
+.bay-form input{display:block;width:100%;margin:16px 0;font-size:17px;padding:13px 10px}
+.bay-compose [hidden],.bay-speech [hidden]{display:none!important}
+.bay-note:not(:empty){border-left:4px solid #efa847;color:#69491b;background:#fff5da;padding:10px 12px;margin:10px 0 14px;border-radius:6px;overflow-wrap:anywhere;font-size:15px}
+.bay-tip b{color:#087260}
+.leaf .bay-tip p{margin-top:8px}
+.bay-listen{position:sticky;top:env(safe-area-inset-top,0);z-index:2;background:#113f4c;border:none;box-shadow:0 3px 10px #153e4920}
+.bay-listen .bay-controls button{flex:auto;background:#d8f7ee;color:#0a594b;padding:8px}
+.bay-listen small{display:block;color:#d9f4f5;margin-top:7px;text-align:center}
+.bay-script{display:grid;gap:10px;padding:10px}
+.bay-line{display:flex;align-items:flex-start;gap:7px;background:#eef7fc;border-radius:17px 17px 17px 3px;justify-self:start;margin-right:6%;padding:9px 12px 11px 8px;scroll-margin-top:155px;scroll-margin-bottom:20px}
+.bay-line.my-line{justify-self:end;margin:0 0 0 6%;background:#e4f6eb;border-radius:17px 17px 3px 17px}
+.bay-line.current{box-shadow:inset 0 0 0 2px #efb457;background:#fff3d2}
+.bay-read{flex:none;width:44px;height:44px;padding:5px;border-radius:50%;background:#fff;color:#0d6f64}
+.bay-read svg{width:25px;height:25px}
+.bay-line b,.bay-line small,.bay-line span{display:block;overflow-wrap:anywhere}
+.bay-line span{margin-top:4px;font-size:14px;color:#466471}
+@media (max-width:380px){
+ .bay-spots{gap:11px}
+ .bay-spot-label{padding:10px}
+ .bay-spot-label b{font-size:16px}
+ .bay-spot-label small,.bay-spot-label>span{font-size:13px}
+ .bay-controls button{font-size:13px;padding:4px}
+ .bay-bubble,.bay-compose,.bay-listen{padding-left:11px;padding-right:11px}
+ .bay-en{font-size:17px}
+ .bay-tile,.bay-tray button{padding:8px;font-size:15px}
+ .bay-branch{padding:10px}
+ .bay-line,.bay-line.my-line{margin:0}
+ .bay-link{padding:9px 11px;gap:9px}
+ .bay-route i{width:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .bay-talking .voice{opacity:1;transform:scaleY(var(--opening,0))}
+ .bay-face .eyes,.bay-vista .eyes{animation:blinkArt 5.2s infinite}
+}

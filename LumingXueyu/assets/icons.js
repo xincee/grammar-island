@@ -1,0 +1,25 @@
+const paths = {
+  home: 'M3 10L12 3L21 10V21H15V14H9V21H3Z',
+  book: 'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+  sword:
+    'M3 2L7 3L19 16L16 19L3 6ZM14 20L20 14M18 18L22 22M9 15L6 18M4 14L10 20M6 18L2 22M14 9L20 3L22 3L21 7L17 12',
+  chart: 'M3 20V12H7V20ZM10 20V4H14V20ZM17 20V9H21V20Z',
+  paw: 'M7 14Q12 6 17 14C24 23 14 20 12 20S0 23 7 14ZM4 7a2 2.5 0 1 0 .1 0M9 3a2 2.5 0 1 0 .1 0M15 3a2 2.5 0 1 0 .1 0M20 7a2 2.5 0 1 0 .1 0',
+  arrow: 'M4 12H20M14 6L20 12L14 18',
+  next: 'M9 6L15 12L9 18',
+  down: 'M6 9L12 15L18 9',
+  close: 'M5 5L19 19M5 19L19 5',
+  flag: 'M5 22V4Q9 1 13 4T21 4V14Q17 17 13 14T5 14',
+  tune: 'M3 7H8M12 7H21M3 17H14M18 17H21M10 5a2 2 0 1 0 .1 0M16 15a2 2 0 1 0 .1 0',
+  clock: 'M12 2a10 10 0 1 0 .1 0M12 6V12L16 14',
+  play: 'M12 2a10 10 0 1 0 .1 0M10 8L16 12L10 16Z',
+  history: 'M3 10A9 9 0 1 1 4 17M3 4V10H9M12 7V12L9 14',
+  plane: 'M2 11L22 3L15 21L11 14ZM11 14L21 4',
+  check: 'M4 12L10 18L21 6',
+  star: 'M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z',
+  fire: 'M10 2Q22 10 19 17C15 26 0 21 5 10L8 13Q11 8 10 2Z',
+}
+const icon = (k) =>
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+  paths[k] +
+  '"/></svg>'

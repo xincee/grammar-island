@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 440" preserveAspectRatio="none">
+<defs>
+<linearGradient id="o" x2=".2" y2="1"><stop stop-color="#b2f1f6"/><stop offset="1" stop-color="#5cceec"/></linearGradient>
+<pattern id="waves" width="107" height="60" patternUnits="userSpaceOnUse"><path d="M13 16q5 5 10 0q5 5 10 0m32 25q4 4 8 0q4 4 8 0" stroke="#fff" stroke-width="2" opacity=".53" fill="none"/></pattern>
+<g id="isle">
+<ellipse rx="70" ry="29" cy="13" fill="#ddffff" opacity=".7"/><ellipse rx="64" ry="24" cy="12" fill="#25b3bd"/>
+<path fill="#eaa35c" d="M-60 3v9c0 30 120 30 120 0V3Z"/><ellipse rx="60" ry="22" cy="4" fill="#ffe5a2"/>
+<ellipse rx="50" ry="17" cy="-1" fill="#50b384"/><ellipse rx="50" ry="16" cy="-5" fill="#a1df74"/>
+<path d="M-35-8q0-24-10-35" fill="none" stroke="#ab6c42" stroke-width="6"/><path d="M-44-43q-20-12-24 9l21-6q-16 6-8 21l12-20q9 19 16 14q1-11-12-16l18 2q-5-15-22-7q-3-17-15-12Z" fill="#149d75"/>
+<path d="M22-7q8-29 15-9q19-20 14 5q14 0 7 8Z" fill="#1fba89"/><path d="M-48 13h10m38 3h13" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</g></defs>
+<rect width="340" height="440" fill="url(#o)"/><rect width="340" height="440" fill="url(#waves)"/>
+<path d="M87 67C45 135 260 82 250 168S83 178 87 268S290 265 250 370" fill="none" stroke="#258da8" stroke-dasharray="4 9" stroke-linecap="round" stroke-width="4"/>
+<use href="#isle" x="87" y="67"/><use href="#isle" x="250" y="168"/><use href="#isle" x="87" y="268"/><use href="#isle" x="250" y="370"/>
+<path fill="white" d="M147 177l-22 24h22zm4 5v19h13zM178 359l-20 26h20zm4 6v20h14z"/><path fill="#ef8052" d="M121 204h47l-8 7h-30zm34 184h46l-8 7h-30z"/>
+</svg>

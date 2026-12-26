@@ -1,0 +1,24 @@
+.sc-desk,.sc-desk form,.sc-desk #sc-verified {display:grid;gap:12px;min-width:0}
+.sc-desk [hidden],.login-problem[hidden] {display:none!important}
+.sc-desk p,.sc-desk label,.sc-desk small {margin:0;line-height:1.56}
+.sc-desk label {font-weight:700}
+.sc-desk form {padding:0;border:0;margin:0}
+.sc-desk button,.sc-desk input {min-height:46px;margin:0;min-width:0}
+.sc-desk input {font-size:16px;text-align:left;width:100%}
+.sc-desk input[aria-invalid=true] {border-color:#a33a20}
+.sc-desk input:focus-visible,.sc-desk button:focus-visible {outline:3px solid #147388;outline-offset:2px}
+.sc-desk small,.sc-address small {color:#365d6b;font-size:14px}
+.sc-intro,.sc-address {display:flex;align-items:center;gap:12px;background:#dcf5ed;color:#0c534f;padding:16px;border-radius:18px}
+.sc-intro :is(svg,img) {width:52px;max-height:64px;flex:none}
+.sc-intro p {font-size:14px;margin-top:4px}
+.sc-desk .sc-error,.login-problem {padding:12px 14px;border-radius:14px;background:#fff0e5;color:#87351e;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.sc-address {flex-direction:column;align-items:flex-start;gap:3px;margin-bottom:6px;font-size:16px;overflow-wrap:anywhere}
+.sc-address b {max-width:100%;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.sc-saved {font-size:14px;color:#365d6b}
+.sc-desk button:disabled {opacity:.7}
+dialog form.account-entry :is(button,input:not([type=checkbox])),dialog form.account-entry ~ button {min-height:46px}
+@media(max-width:375px){
+  .sc-intro,.sc-address {padding:12px}
+  .sc-intro {gap:8px}
+  .sc-intro :is(svg,img) {width:40px}
+}

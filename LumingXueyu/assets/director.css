@@ -1,0 +1,490 @@
+dialog.cinema {
+  padding: 17px 20px 22px;
+  width: min(486px, 96%);
+  max-height: 94dvh;
+}
+dialog.cinema > .head {
+  margin-bottom: 0;
+}
+dialog.cinema h2 {
+  font-size: 20px;
+}
+dialog.cinema .head > button {
+  min-height: 42px;
+  min-width: 42px;
+}
+#director,
+.reel-menu {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.film-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: #44717b;
+  font-size: 14px;
+  line-height: 1.55;
+  flex-wrap: wrap;
+}
+.film-topline .link {
+  font-size: 14px;
+  padding: 7px 0;
+  min-height: 42px;
+  color: #006757;
+}
+.film-topline svg {
+  width: 15px;
+  height: 15px;
+}
+.film-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+}
+.film-frame > .coast-art {
+  width: 100%;
+  max-height: 270px;
+}
+.film-label {
+  position: absolute;
+  transform: translateX(-50%);
+  bottom: 2.3%;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  color: white;
+  background: #423339b8;
+  padding: 2px 11px;
+  border-radius: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+.p-0 {
+  left: 22%;
+}
+.p-1 {
+  left: 76%;
+}
+.p-2 {
+  left: 50%;
+}
+.film-script,
+.film-review {
+  display: grid;
+  gap: 4px;
+}
+.film-script b,
+.film-review b {
+  font-size: 17px;
+  line-height: 1.46;
+}
+.film-script small {
+  font-size: 13px;
+  color: #4a6975;
+}
+.spoken-line {
+  background: #f0f6f7;
+  color: #163c4c;
+  padding: 11px 13px;
+  border-radius: 15px;
+  line-height: 1.85;
+  font-size: 19px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  min-height: 53px;
+}
+.spoken-line mark,
+.gap-chip {
+  border-radius: 8px;
+  padding: 3px 7px;
+  color: #006153;
+  background: #c6f2df;
+}
+.spoken-line mark.word-1 {
+  color: #2e5391;
+  background: #d8e4fa;
+}
+.gap-chip {
+  background: white;
+  display: inline-block;
+  min-width: 50px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.5;
+  border: 1px dashed #608f90;
+  color: #336469;
+  vertical-align: 2px;
+}
+.gap-chip:nth-child(2) {
+  color: #324f87;
+  border-color: #5c83a1;
+}
+.word-shelf {
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  display: grid;
+}
+.word-shelf legend {
+  color: #244c59;
+  font-weight: 650;
+  font-size: 14px;
+  margin-bottom: 5px;
+  padding: 0;
+}
+.word-shelf div,
+.weather-rail,
+.film-playback,
+.film-actions {
+  display: flex;
+  gap: 8px;
+}
+.word-shelf button,
+.weather-rail button,
+.film-playback button {
+  flex: 1;
+  min-width: 0;
+}
+.word-shelf button,
+.weather-rail button {
+  font-size: 17px;
+  line-height: 1.15;
+  font-weight: 650;
+  background: #fff;
+  border: 1.5px solid #cfdee0;
+  box-shadow: 0 2px #c7d8da;
+  border-radius: 13px;
+  min-height: 45px;
+  padding: 9px 4px;
+  overflow-wrap: anywhere;
+}
+.word-shelf button[aria-pressed='true'],
+.weather-rail button[aria-pressed='true'] {
+  background: #d6f6e7;
+  border-color: #148569;
+  color: #14574f;
+  box-shadow: 0 2px #148569;
+}
+.shelf-1 button[aria-pressed='true'] {
+  background: #e5edff;
+  color: #1f4b87;
+  border-color: #4381ba;
+  box-shadow: 0 2px #4381ba;
+}
+.word-shelf button[aria-invalid='true'] {
+  color: #87421a;
+  background: #fff1d2;
+  border-color: #d27b39;
+  box-shadow: 0 2px #c58038;
+}
+.film-hint,
+.film-review {
+  background: #fff3d9;
+  color: #69421a;
+  border-radius: 15px;
+  padding: 13px 14px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.film-review small {
+  font-weight: 700;
+  color: #945424;
+}
+.film-review.complete,
+.film-gift {
+  background: #e7f8ee;
+  color: #144e48;
+}
+.film-review.complete small {
+  color: #0c6958;
+}
+.film-review .film-goal {
+  border-top: 1px solid #e3cda6;
+  margin-top: 4px;
+  padding-top: 8px;
+  font-size: 14px;
+}
+.film-actions {
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3px;
+}
+.film-actions .link {
+  padding: 10px 6px;
+  min-height: 44px;
+}
+.film-actions .primary {
+  flex: 1;
+  font-size: 16px;
+  padding: 12px;
+}
+.cinema .primary {
+  background: #067866;
+  box-shadow: 0 4px #075b4d;
+}
+.cinema .primary:disabled {
+  opacity: 1;
+  background: #e9eff0;
+  color: #536d75;
+  box-shadow: 0 3px #ccd7d8;
+}
+.cinema .link,
+.cinema .soft {
+  color: #046b60;
+}
+.film-playback button,
+.weather-rail button,
+.cinema .soft,
+.cinema .link {
+  font-size: 14px;
+  padding-inline: 8px;
+  min-height: 44px;
+}
+.film-gift {
+  padding: 8px 12px;
+  text-align: center;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.reel-link {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #d9e7ea;
+  text-align: left;
+  border-radius: 18px;
+}
+.reel-link .grow {
+  flex: 1;
+  min-width: 0;
+}
+.reel-link em,
+.reel-link small {
+  display: block;
+  font-size: 13px;
+  color: #426674;
+  font-style: normal;
+  font-weight: 500;
+}
+.reel-link b {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.reel-link .reel-island {
+  width: 30%;
+}
+.reel-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e2f6ed;
+  display: grid;
+  place-items: center;
+  color: #156b5e;
+  flex: none;
+}
+.reel-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.reel-card {
+  padding: 14px 6px;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  border-radius: 18px;
+  min-width: 0;
+}
+.reel-card:not(.completed) svg {
+  filter: saturate(0.42);
+}
+.reel-0 {
+  background: #e9f8ee;
+}
+.reel-1 {
+  background: #e4f8fc;
+}
+.reel-2 {
+  background: #eeeefb;
+}
+.reel-3 {
+  background: #e5f3f8;
+}
+.film-summary {
+  width: 100%;
+  margin: 15px 0;
+  color: #125f55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .handover {
+    animation: passGift 1.2s cubic-bezier(0.35, 0.05, 0.23, 1) both;
+  }
+  .receive {
+    transform-origin: 50% 100%;
+    transform-box: fill-box;
+    animation: receiveGift 0.44s 0.88s ease-in-out;
+  }
+  .hoist {
+    animation: hoistFlag 1s ease-out both;
+  }
+  .cargo-fall {
+    animation: placeCargo 0.82s ease-out both;
+  }
+  .rain-spray {
+    animation: rainDrops 0.94s linear infinite;
+  }
+  .rain-spray:nth-child(3n) {
+    animation-delay: -0.31s;
+  }
+  .rain-spray:nth-child(3n + 1) {
+    animation-delay: -0.63s;
+  }
+}
+@keyframes passGift {
+  0%,
+  9% {
+    transform: translateX(var(--flight));
+  }
+  48% {
+    transform: translate(calc(var(--flight) * 0.52), -125px) rotate(-10deg);
+  }
+  84% {
+    transform: translate(0, 4px) rotate(5deg);
+  }
+  93% {
+    transform: translateY(-7px) rotate(-1deg);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes receiveGift {
+  50% {
+    transform: scale(1.05, 0.94);
+  }
+}
+@keyframes hoistFlag {
+  from {
+    transform: translateY(var(--lift));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes placeCargo {
+  0% {
+    transform: translateY(-130px);
+    opacity: 0;
+  }
+  78% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+  90% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes rainDrops {
+  from {
+    transform: translate(4px, -16px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(-12px, 26px);
+    opacity: 0;
+  }
+}
+@media (max-width: 380px) {
+  dialog.cinema {
+    padding: 13px 14px 18px;
+  }
+  .film-label {
+    font-size: 12px;
+  }
+  .word-shelf button {
+    font-size: 15px;
+  }
+  .film-script b,
+  .film-review b {
+    font-size: 16px;
+  }
+  .spoken-line {
+    font-size: 17px;
+  }
+  .reel-link {
+    gap: 7px;
+    padding: 10px 8px;
+  }
+  .reel-link .reel-island {
+    width: 25%;
+  }
+  .reel-link em,
+  .reel-link small {
+    font-size: 12px;
+  }
+  .reel-link b {
+    font-size: 16px;
+  }
+  .film-topline {
+    font-size: 13px;
+  }
+}
+.film-frame .actor .bookArt {
+  display: none;
+}
+.handover {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.flipper-right,
+.flipper-left {
+  transform-box: fill-box;
+}
+.flipper-right {
+  transform-origin: 10% 40%;
+}
+.flipper-left {
+  transform-origin: 90% 50%;
+}
+.raising .flipper-right {
+  transform: rotate(-37deg);
+}
+.receive .flipper-left {
+  transform: rotate(22deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .raising .flipper-right {
+    animation: reachUp 0.92s ease-out both;
+  }
+  .receive .flipper-left {
+    animation: reachLeft 0.85s ease-out both;
+  }
+}
+@keyframes reachUp {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-37deg);
+  }
+}
+@keyframes reachLeft {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}

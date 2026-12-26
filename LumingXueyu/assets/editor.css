@@ -1,0 +1,90 @@
+.edit-entry,.edit-post{
+  display:grid;
+  grid-template-columns:54px minmax(0,1fr) 20px;
+  align-items:center;
+  width:100%;
+  text-align:left;
+  gap:12px;
+  padding:12px 16px;
+  background:#f1edff;
+  border:1px solid #d8cef4;
+  border-radius:20px;
+  color:#342d60
+}
+.edit-entry:hover,.edit-post:hover{background:#e7e0fd}
+.edit-owl{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50% 48% 47% 42%;background:#e6ddff;overflow:hidden}
+.edit-owl .art,.edit-owl .actor,.edit-owl svg{display:block;width:100%;height:100%;object-fit:contain}
+.edit-entry b,.edit-post b{display:block;font-size:17px}
+.edit-entry small,.edit-post small{display:block;font-weight:500;font-size:13px;color:#514774;line-height:1.45;margin-top:3px}
+.edit-mast{
+  display:grid;grid-template-columns:minmax(0,1fr) min(27vw,120px);align-items:center;
+  gap:10px;background:linear-gradient(125deg,#f3f0ff,#e2dbff);color:#3c2f62;
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:24px;padding:22px;min-height:168px;border:1px solid #d7cdf7
+}
+.edit-mast::before,.edit-mast::after{
+  content:"";position:absolute;bottom:-42px;right:-24px;width:52%;height:92px;
+  border-radius:55% 0 0 0;background:#bcb1eb;z-index:-1
+}
+.edit-mast::after{right:5%;height:66px;width:85%;border-radius:65% 85% 0 0;background:#cec6f6}
+.edit-mast h1{font-size:clamp(24px,5vw,32px);margin:6px 0;color:#392b69}
+.edit-mast p,.edit-private p,.edit-paper>p,.edit-folio p,.edit-tip p,.edit-intro p{margin:5px 0 0;font-size:15px;line-height:1.65}
+.edit-mast small{background:#564491;color:#fff;border-radius:12px;padding:3px 10px;font-weight:700;letter-spacing:.09em}
+.edit-mast .edit-owl{width:100%;height:auto;aspect-ratio:1;background:#fff9e7;border:4px solid #fff}
+.edit-posts,.edit-clue,.edit-options,.edit-result,.edit-draft,#checks{display:grid;gap:12px;min-width:0}
+.edit-post{background:#fff;box-shadow:0 3px #e4e0ed;padding-block:15px}
+.edit-number{font-size:19px;display:grid;place-items:center;width:46px;height:50px;border:2px dashed #bda9e2;border-radius:8px;background:#f5efff;transform:rotate(-4deg);font-weight:800}
+.edit-post:nth-child(2) .edit-number{transform:rotate(3deg);background:#e4f9f5;border-color:#87cfc3;color:#225d50}
+.edit-post:nth-child(3) .edit-number{background:#fff6de;border-color:#f2c675;color:#784413}
+.edit-folio,.edit-private,.edit-paper{border-radius:20px;background:white;padding:18px;border:1px solid #cce6e1}
+.edit-folio{background:#f7fbf9}
+.edit-private h2{font-size:19px;margin:0}
+.edit-private button{width:100%;margin-top:12px}
+.edit-paper h1{font-size:24px;margin:0}
+.edit-copy,.edit-question{
+  margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:repeating-linear-gradient(transparent,transparent 36px,#dfedef 36px,#dfedef 37px);
+  font-size:19px;line-height:37px;color:#163f50;position:relative
+}
+.edit-copy button.edit-mark{
+  min-width:0;min-height:0;height:auto;
+  display:inline-block;background:#fff0ce;padding:0 3px;margin:0 1px;border-radius:5px;
+  font:inherit;color:#804305;text-decoration:underline;text-decoration-style:dotted;
+  text-underline-offset:3px;text-decoration-thickness:2px;line-height:30px;border:0;box-shadow:none
+}
+.edit-copy button.edit-mark[aria-pressed=true]{background:#5a4392;color:white;text-decoration-style:solid}
+.edit-meta,.edit-undo,.edit-guess,.edit-tip,.edit-intro{display:flex;align-items:center;gap:9px}
+.edit-meta{justify-content:space-between;flex-wrap:wrap}
+.edit-undo button{padding:6px 12px;min-height:40px;font-size:14px;margin:0}
+.edit-undo button:disabled{opacity:.66;background:#f1f4f4;color:#4f656c}
+.edit-tip,.edit-intro{background:#f4efff;border:1px solid #dfd5f9;padding:15px;border-radius:18px;color:#3f345b;align-items:flex-start;gap:12px;overflow-wrap:anywhere}
+.edit-tip small{display:block;font-size:14px;color:#5c497d;margin-top:7px}
+.edit-intro p{margin:0}
+.edit-guess input{min-width:0;width:0;flex:1;margin:0;font-size:18px}
+.edit-guess button.primary{flex:none;width:auto;margin:0;padding-inline:16px}
+.edit-hint{line-height:1.6;padding:13px;border-radius:12px;background:#fff7df;color:#563d18}
+.edit-hint p{margin:5px 0 0}
+.edit-hint:empty,.edit-result:empty,#checks:empty{display:none}
+.edit-options button{font-size:18px}
+.edit-options .edit-win:disabled{opacity:1;color:#fff;background:#087760}
+.edit-paper>p.edit-question{font-size:22px;line-height:1.65;margin:16px 0}
+.edit-draft .edit-meta .link{padding:4px}
+.edit-draft textarea{font:inherit;font-size:17px;line-height:1.55;margin:0}
+#checks .edit-copy{margin:0;max-height:186px;overflow:auto;border:1px solid #dbe8e6;padding:0 8px;border-radius:10px;position:relative}
+#checks .edit-change{font-size:18px;color:#066653}
+#checks del{color:#8b3f26}
+@media(max-width:370px){
+  .edit-entry,.edit-post{grid-template-columns:44px minmax(0,1fr) 18px;gap:9px;padding:11px}
+  .edit-owl{width:43px;height:43px}
+  .edit-tip,.edit-paper,.edit-intro,.edit-mast{padding:13px}
+  .edit-undo{gap:6px}
+  .edit-undo button{padding-inline:9px}
+  .edit-mast h1{font-size:22px}
+}
+.essay-feedback{display:grid;gap:12px;min-width:0}
+.essay-item,.essay-feedback details{border-radius:16px;background:#f8fcfb;border:1px solid #d5e7e4;padding:14px;min-width:0}
+.essay-item p,.essay-feedback details p{margin:8px 0;line-height:1.55;overflow-wrap:anywhere}
+.essay-item del{color:#913f25}
+.essay-item strong{color:#076550}
+.essay-feedback summary{font-weight:700;cursor:pointer}
+.essay-item button{min-height:44px}

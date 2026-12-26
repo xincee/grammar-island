@@ -1,0 +1,117 @@
+.drill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.drill-row span {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+.drill-row small {
+  flex: none;
+  color: #536b78;
+}
+.mix-miss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #963f25;
+  background: #fff2e9;
+}
+.mix-miss small {
+  flex-basis: 100%;
+}
+.mix-miss b {
+  padding: 3px 10px;
+  border-radius: 9px;
+  background: #fff;
+}
+.fix-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.fix-line button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.fix-line .edited {
+  color: #0d6442;
+  background: #ddf4e6;
+}
+.fix-line .gone {
+  color: #963f25;
+  text-decoration: line-through;
+  background: #fff2e9;
+}
+.fix-line .on {
+  outline: 2px solid #008878;
+}
+.cloze {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 2.5;
+  overflow-wrap: anywhere;
+}
+.cloze .blank {
+  white-space: nowrap;
+}
+.cloze .blank small {
+  margin-right: 3px;
+  color: #008878;
+  font-weight: 700;
+}
+.cloze input {
+  display: inline-block;
+  width: auto;
+  max-width: 190px;
+  min-height: 0;
+  height: 40px;
+  padding: 2px 8px;
+  font-size: 17px;
+  border-radius: 9px;
+}
+.cloze i {
+  color: #536b78;
+  font-size: 15px;
+  font-style: normal;
+}
+.cloze b.ok {
+  color: #0d6442;
+}
+.cloze b.no {
+  color: #963f25;
+  text-decoration: underline;
+}
+.cloze:has(b) {
+  line-height: 1.8;
+}
+.cloze-note {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #f1f6f7;
+  overflow-wrap: anywhere;
+}
+.cloze-note.no {
+  background: #fff2e9;
+}
+.cloze-note p {
+  margin: 0;
+}
+.cloze-note .link {
+  justify-self: start;
+  padding: 4px 0;
+}

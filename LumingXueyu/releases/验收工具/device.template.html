@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>鹿鸣学语 · Android 验收记录 @@version@@</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#113f47;--ocean:#00685e;--line:#c2dcd4;--muted:#405e66;--wave:#e1f6ee;color:var(--ink);background:#fdfaf1;font:16px/1.65 system-ui,"PingFang SC",sans-serif;margin:0}
+header,main,footer{width:min(1110px,92%);margin:auto}
+header,nav,.tools,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between;padding:12px 0 14px;border-bottom:1px solid var(--line)}
+header b{display:flex;align-items:center;gap:8px}
+header svg{width:44px;height:44px}
+a,button{color:var(--ocean);font-weight:650}
+a,button,input,select,.pick{min-height:46px;max-width:100%;border-radius:13px;font-size:16px;font-family:inherit}
+button,select,.pick{cursor:pointer}
+a,button,.pick{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button,.pick{padding:9px 16px;border:none;background:var(--wave)}
+a{text-decoration-thickness:1px;text-underline-offset:5px}
+.solid{background:var(--ocean);color:white}
+:focus-visible,.pick:focus-within{outline:3px solid #d05c22;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.24;letter-spacing:-.04em}
+h2{font-size:21px;line-height:1.4}
+h3{font-size:17px;line-height:1.45}
+p{color:var(--muted)}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:34px 0 26px}
+.intro>div{min-width:0;max-width:720px}
+.intro svg{flex:none;width:116px;max-height:124px}
+.intro p{margin-top:12px}
+.kicker,.tag{font-size:14px;color:var(--ocean);font-weight:700}
+.kicker{display:block;margin-bottom:8px}
+.stage{display:grid;grid-template-columns:minmax(280px,32%) minmax(0,1fr);gap:28px;align-items:start}
+aside,.list{min-width:0;display:grid;gap:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:21px;min-width:0}
+.card p{font-size:15px;margin-top:6px}
+.fields{display:grid;gap:12px;margin-top:14px}
+.fields label,.check label,.choice{font-size:14px;color:#385962;font-weight:600}
+select,input{display:block;margin-top:4px;border:1px solid #91b8b1;background:white;color:var(--ink);padding:8px 9px;width:100%;font-weight:500}
+.pick{position:relative;overflow:hidden;font-weight:650;color:var(--ocean)}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.package .pick{margin:12px 0 2px;width:100%}
+code{font-size:12px;overflow-wrap:anywhere;line-height:1.65;color:var(--muted);display:block}
+summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--ocean);font-weight:650;font-size:14px}
+.progress{background:#075c56;color:#fff;border-color:transparent}
+.progress p{color:#e4fcf5;font-size:14px}
+#summary{display:flex;flex-wrap:wrap;gap:3px 12px}
+#summary span{white-space:nowrap}
+progress{width:100%;height:10px;display:block;overflow:hidden;border:0;border-radius:88px;background:#438279;appearance:none;margin:13px 0}
+progress::-webkit-progress-bar{background:#438279}
+progress::-webkit-progress-value{background:#fdcb6a;border-radius:88px}
+progress::-moz-progress-bar{background:#fdcb6a}
+.tools{justify-content:space-between}
+.filters{display:flex;gap:6px;background:#e0f1e9;padding:4px;border-radius:16px}
+.filters button{padding:7px 10px;font-size:15px;background:transparent}
+.filters button[aria-pressed=true]{background:white;box-shadow:0 2px 3px #102b2917}
+.group h2{margin-bottom:12px;color:var(--ocean)}
+.check{display:grid;grid-template-columns:minmax(0,1fr) 126px;align-items:start;gap:22px;padding:16px 0;border-top:1px solid #dbebe7;break-inside:avoid}
+.check:last-child{padding-bottom:0}
+.check p{margin-top:3px;line-height:1.65}
+.check h3 span{color:#547477;font-size:13px;margin-right:8px;font-variant-numeric:tabular-nums}
+.check select{margin:0;font-weight:650;font-size:15px}
+.check [data-state=pass]{color:#065846;background:#e6f7eb;border-color:#9bc8b8}
+.check [data-state=fail],.bad{color:#982f23!important;background:#fff0e9;border-color:#e1a798}
+.check [data-state=hold]{color:#805013;background:#fff5ce;border-color:#d1ae66}
+.bad{border-radius:9px;padding:8px 10px}
+#notice{max-width:700px;margin:14px 0 10px;min-height:26px;font-size:15px;color:var(--ocean);font-weight:600}
+footer{padding:26px 0 48px}
+footer p{font-size:14px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:810px){
+  .stage{grid-template-columns:1fr;gap:20px}
+  aside{grid-template-columns:1fr 1fr}
+  .progress{grid-column:1/-1}
+  .intro svg{width:86px}
+}
+@media(max-width:580px){
+  aside{grid-template-columns:1fr}
+  header{gap:0}
+  header b{font-size:15px;gap:5px}
+  header svg{width:34px;height:34px}
+  header a{font-size:14px}
+  .intro{display:block;position:relative;margin-top:25px}
+  .intro svg{width:48px;position:absolute;top:-12px;right:4px}
+  .intro h1{font-size:27px}
+  .intro p{font-size:15px}
+  .card{padding:17px;border-radius:17px}
+  .check{grid-template-columns:1fr;gap:10px}
+  .check select{font-size:16px}
+  .filters{width:100%}
+  .filters button{flex:1}
+  nav>*{flex:1;min-width:116px}
+}
+@media print{
+  body{background:white;color:#152f33;font-size:13px}
+  .stage,aside,.list{display:block}
+  .card{border:0;border-radius:0;padding:9px 0}
+  .progress,.progress p{background:white;color:#152f33}
+  .check{padding:9px 0;grid-template-columns:1fr 124px}
+  .group[hidden],.check[hidden]{display:grid!important}
+  select,input{border:none;padding:0;min-height:25px;appearance:none}
+  nav,.pick,button,progress,.filters,header a,details,#notice,.intro svg,#empty{display:none!important}
+  .fields{display:flex;flex-wrap:wrap;gap:25px}
+  .intro{margin:12px 0}
+  .group h2{break-after:avoid}
+}
+</style>
+<header><b>@@logo@@ 鹿鸣学语</b><a href="本机体验.html">返回本机体验</a></header>
+<main>
+  <div class="intro"><div>
+    <span class="kicker">Android · 体验版 @@version@@</span>
+    <h1>设备验收记录</h1>
+    <p>每台设备填写一份。请用虚构账号，实际操作后再选结果。浏览器测试不会自动填入。关闭前导出，下次可续填。</p>
+  </div>@@seal@@</div>
+  <div class="stage">
+    <aside>
+      <section class="progress card" aria-live="polite">
+        <h2 id="overall">等待人工检查</h2>
+        <progress aria-label="已通过的项目" value="0" max="24"></progress>
+        <p id="summary"></p><p id="action"></p>
+      </section>
+      <section class="card package">
+        <h2>先核对学员安装包</h2>
+        <p>从「可分享」选择 APK。本页只在本机计算文件摘要，不会安装或上传文件。</p>
+        <label class="pick">选择 APK<input id="apk" type="file" accept=".apk" aria-label="选择学员安装包"></label>
+        <p id="digest" role="status">尚未选择安装包</p>
+        <details><summary>本版预期 SHA-256</summary><code>@@sha@@</code></details>
+      </section>
+      <section class="card">
+        <h2>记录测试环境</h2>
+        <p>请勿填写设备序列号、手机号或账号。</p>
+        <div class="fields">
+          <label>设备类型<select id="kind"><option value="">请选择</option><option value="phone">安卓手机</option><option value="tablet">安卓平板</option><option value="fold">折叠屏设备</option><option value="virtual">安卓模拟器</option></select></label>
+          <label>Android API 级别<input id="api" inputmode="numeric" maxlength="2" placeholder="例如 35" autocomplete="off"></label>
+          <label>WebView 版本<input id="web" inputmode="decimal" maxlength="26" placeholder="例如 130.0.6723.58" autocomplete="off" dir="ltr"></label>
+        </div>
+      </section>
+    </aside>
+    <div class="list">
+      <div class="tools"><h2>在设备上检查</h2>
+        <div class="filters" aria-label="筛选项目" role="group">
+          <button id="all" aria-pressed="true">全部</button>
+          <button id="pending" aria-pressed="false">待处理</button>
+        </div>
+      </div>
+      <div id="checks" class="list"></div>
+      <p id="empty" hidden>当前没有待处理的检查项。请再核对安装包和测试环境。</p>
+    </div>
+  </div>
+  <footer>
+    <nav aria-label="本机文件">
+      <button id="export" class="solid">导出记录</button>
+      <label class="pick">继续填写<input type="file" id="load" accept=".json,application/json" aria-label="选择已导出的记录"></label>
+      <button onclick="window.print()">打印记录</button><button id="clear">清空本页</button>
+    </nav>
+    <div role="status" id="notice"></div>
+    <p>只记录当前所选的状态、版本和设备类型。没有填写的项目会保留为未测。导出的 JSON 供内部核查，重新打开后须再选 APK 对照。本页不能自动确认设备实际安装的版本，也不能代替正式上线审批。</p>
+  </footer>
+</main>
+<script>
+const release={name:'@@version@@',hash:'@@sha@@',bytes:@@bytes@@,code:@@code@@}
+@@script@@
+</script></html>

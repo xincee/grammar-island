@@ -1,0 +1,44 @@
+/* 语种选择、中文意思和西语字母按钮 */
+.lang-pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.lang-pick button {
+  min-height: 48px;
+  border: 1px solid var(--outline);
+}
+.lang-pick button[aria-pressed='true'] {
+  color: #fff;
+  background: #0f5f63;
+  border-color: #0f5f63;
+}
+.meaning {
+  display: block;
+  margin-top: 4px;
+  color: #536b78;
+  font-size: 15px;
+  font-weight: 400;
+}
+.accent-keys {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 5px;
+}
+.accent-keys button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  font-size: 19px;
+}
+.typed-row.spanish {
+  grid-template-columns: 1fr;
+}
+.say svg {
+  width: 18px;
+  height: 18px;
+}
+.trial-note {
+  color: #536b78;
+  text-align: center;
+}

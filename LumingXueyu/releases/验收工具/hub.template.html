@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src file: data:; media-src file:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>鹿鸣学语 · 本机体验 @@version@@</title>
+<style>@@css@@</style>
+</head>
+<body>
+<a href="#main" class="skip">跳到主要内容</a>
+<header class="wrap">
+  <a href="#main" class="brand">@@logo@@鹿鸣学语</a>
+  <nav aria-label="本页导航"><a href="#listen">听声选句</a><a href="#guide">学习指南</a><a href="#classroom">家校演示</a><a href="#move">迁移进度</a></nav>
+  <span class="issue">本机体验 <b>@@version@@</b></span>
+</header>
+<main id="main">
+  <article class="hero wrap" aria-labelledby="hello">
+    <div class="sea" role="img" aria-label="小海豹俊毅在海岛边乘着橘色小船读书。">@@island@@<div class="boat">@@seal@@@@skiff@@</div></div>
+    <div class="welcome">
+      <span class="en" lang="en">LUMING LANGUAGES</span>
+      <h1 id="hello">跟俊毅一起，<br>上岛学英语。</h1>
+      <p>先听两种说法，再选一句。俊毅正走在上学路上，用英语怎么说？</p>
+      <div class="choices">
+        <a class="primary tap" id="apk" href="@@apk@@" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>获取安卓安装包</a>
+        <a class="secondary tap" id="demo" href="../assets/index.html" target="_blank" rel="noopener">在电脑上试学 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+      </div>
+      <small>Android 8.0 及以上 · @@size@@ MiB · 可离线试学</small>
+    </div>
+  </article>
+  <div class="wrap journey">
+    <section id="listen" aria-labelledby="quiz-heading">
+      <span class="kicker"><b>01</b> 先听一听</span>
+      <h2 id="quiz-heading" tabindex="-1">哪一句说的是现在？</h2>
+      <div class="lesson">
+        <div class="counter"><span id="topic"></span><button class="rate" id="rate" aria-pressed="false">慢速 0.75×</button></div>
+        <div class="scene">@@fox@@<p id="prompt"></p></div>
+        <div class="lines" role="group" aria-label="试听两种说法">
+          <button class="clip" id="clip0" aria-label="播放 A"><b>A</b><span>播放</span><svg aria-hidden="true" viewBox="0 0 124 32"></svg></button>
+          <p class="text" id="sentence0" hidden></p>
+          <button class="clip" id="clip1" aria-label="播放 B"><b>B</b><span>播放</span><svg aria-hidden="true" viewBox="0 0 124 32"></svg></button>
+          <p class="text" id="sentence1" hidden></p>
+        </div>
+        <div id="message" role="status" aria-atomic="true"></div>
+        <div id="playback-note" role="status"></div>
+        <div class="answer">
+          <button class="pick" id="pick0" disabled>选 A</button>
+          <button class="pick" id="pick1" disabled>选 B</button>
+          <button class="reveal" id="reveal">看原文</button>
+        </div>
+        <button class="tap next" id="next" hidden>下一题</button>
+      </div>
+      <p class="note">试听不计入学习进度。没声音也能点「看原文」。</p>
+      <div class="extra"><a id="try-start" href="#start-check">试试起点小测 · 任选一条路线 ↓</a></div>
+      <details id="short-lesson">
+        <summary>看一节微课 · 主语和主格</summary>
+        <p>先想想谁在看谁。等俊毅拿起书，帮他补全句子。这节试听不计分。</p>
+        <div class="sample-frame">
+          <video playsinline id="sample-movie" preload="metadata" aria-label="人称代词示范课" src="../assets/100.mp4"></video>
+          <button id="sample-start"><span>▶ 播放微课</span></button>
+        </div>
+        <div id="film-jump" role="group" aria-label="示范课章节">
+          <button>讲规则</button><button>跟着读</button><button>自己选</button><button>看解析</button>
+        </div>
+        <div id="film-copy">
+          <strong id="sample-line" lang="en"></strong>
+          <p id="sample-hint"></p>
+          <div id="film-options" role="group" aria-label="帮俊毅选词" hidden></div>
+          <p id="film-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div id="film-actions">
+          <button id="sample-continue" hidden>继续播放</button>
+          <button id="film-slow" aria-pressed="false">慢放 0.8×</button>
+          <button id="film-replay" hidden>听完整句</button>
+          <audio id="film-voice" preload="none" src="../assets/reply-100.m4a"></audio>
+        </div>
+        <p id="film-error" role="status"></p>
+      </details>
+      <div class="samples">
+        <h3>再听两段示范</h3>
+        <div><a href="./听声选句试音.m4a">英西对比示范</a><span>10 秒</span></div>
+        <div><a href="./听读馆五条路线试音.m4a">听读馆五条路线</a><span>15 秒</span></div>
+      </div>
+    </section>
+    <section id="guide" aria-labelledby="guide-heading">
+      <span class="kicker"><b>02</b> 进岛后怎么玩</span>
+      <h2 id="guide-heading">跟老师试一课</h2>
+      <div id="tabs" role="tablist" aria-label="学习场景"></div>
+      <div id="panel" role="tabpanel" tabindex="0">
+        <div class="caption">
+          <span id="route"></span>
+          <h3 id="title"></h3>
+          <p id="tip"></p>
+        </div>
+        <div class="frame">
+          <div class="phone" tabindex="0" role="region" aria-label="可上下滚动的操作示例">
+            <img id="shot" alt="学习示例" width="390" src="qa/lens-she.png">
+          </div>
+        </div>
+        <a id="zoom" class="zoom" href="qa/lens-she.png" target="_blank" rel="noopener">查看完整截图 ↗</a>
+      </div>
+    </section>
+  </div>
+  <section id="classroom" class="classroom wrap" aria-labelledby="class-heading">
+    <div>
+      <span class="kicker"><b>03</b> 从学生到管理后台</span>
+      <h2 id="class-heading">到灯塔一班试试</h2>
+      <p>先让小雨交一题，再请林老师看过答案，选「找主语」发给她。回到小雨的「老师反馈」，打开句子放大镜，看看例句在说谁。</p>
+      <p>也可以选择「课程审核」。让运营老师通过《灯塔来信》，再切到学员窗口刷新扩展课程，试着做完四道题，看看哪一题需要订正。</p>
+      <p>在 Mac 的访达中，双击与这份网页同目录的<strong>「打开家校演示.command」</strong>。需要 Node.js 24 或更高版本和 Google Chrome。</p>
+      <p class="fine">12 个虚构账号，6 条路线。关闭演示主窗口会清除这一轮数据。请只用虚构资料。</p>
+      <div class="extra">
+        <a href="家校演示/说明.md">启动说明 ↗</a>
+        <a id="try-quiet" href="#quiet-check">家长设置休息时段 ↓</a>
+        <a id="try-teaching" href="#teaching-check">作业讲评和换题 ↓</a>
+        <a id="try-safety" href="#safety-check">社交通知与申诉 ↓</a>
+        <a id="try-billing" href="#billing-check">订单与退款 ↓</a>
+        <a href="qa/demo-preview.png" target="_blank" rel="noopener">分龄预览 ↗</a>
+        <a href="qa/demo-response.png" target="_blank" rel="noopener">老师批阅 ↗</a>
+        <a href="qa/demo-note.png" target="_blank" rel="noopener">学生反馈 ↗</a>
+        <a href="qa/demo-family-week.png" target="_blank" rel="noopener">家长周报 ↗</a>
+        <a href="qa/demo-teacher.png" target="_blank" rel="noopener">班级管理 ↗</a>
+        <a href="qa/demo-admin.png" target="_blank" rel="noopener">管理后台 ↗</a>
+      </div>
+    </div>
+    <a class="walkthrough" href="qa/class-start.png" target="_blank" rel="noopener">
+      <img src="qa/class-start.png" alt="家校演示首页，六条路线包含作业、授权、毕业、好友、课程审核和模拟退款。">
+      <span>放大查看演示首页 ↗</span>
+    </a>
+  </section>
+  <section class="after" id="move" aria-labelledby="move-heading">
+    <div class="wrap">
+      <div class="transfer">
+        <div>
+          <span class="kicker"><b>04</b> 换到新版</span>
+          <h2 id="move-heading">带上旧版的学习进度</h2>
+          <p>桌面上的 1.0.0 测试版与新版可以并存，游客记录需手动迁入。请保留原版，等核对好记录后再决定是否卸载。</p>
+          <a class="instructions" href="../本地体验.md">打开本地体验说明 ↗</a>
+        </div>
+        <ol>
+          <li><b>从旧版导出</b><p>点头像，进入「我的学习档案 → 导出本机游客档案」。JSON 包含个人资料，未加密，请留在自己的设备上。</p></li>
+          <li><b>在新版选择档案</b><p>首屏点「迁入游客档案」。已选学习模式时，进「我的学习档案 → 迁入或切换游客档案」。</p></li>
+          <li><b>核对并另存</b><p>检查昵称、学习天数、俊毅和勋章，再点「另存副本并打开」。登录信息、订单和录音不会随档案迁移。</p></li>
+        </ol>
+      </div>
+      <div class="facts">
+        <h2>这次本机验收了什么？</h2>
+        <div class="verdict">
+          <div><h3>已在本机验证</h3><p>学员 APK 签名和资源，闭源包解压重建，浏览器中的 @@prior@@ 升级和 1.0.0 游客迁移。已从安装包解出页面，在两个浏览器环境里通过本机 HTTPS 验证交卷、反馈、申诉、休息时段和同步。逐个解码了 2,911 段音频和 72 支影片，核对 288 个章节跳转。新旧题组、自评同步、401 道改句练习以及 1.0.35、1.0.37、1.0.39、1.0.40 服务端升级已做本地回归。音频测试使用虚拟输出。</p></div>
+          <div><h3>仍需另行验收</h3><p>安卓真机安装、扬声器、麦克风和提醒权限。付费模型、正式收款与退款均未调用。正式上线前还需内容和合规审核。</p></div>
+        </div>
+        <div class="extra">
+          <a href="设备验收记录.html" target="_blank" id="devices" rel="noopener">打开 Android 设备验收记录 ↗</a>
+        </div>
+        <details id="coverage">
+          <summary>按功能查验收记录和待办</summary>
+          <div class="coverage-tools">
+            <label for="area">选择功能</label>
+            <select id="area"></select>
+            <button id="area-next" type="button">下一项 →</button>
+          </div>
+          <div id="area-view" aria-live="polite" aria-atomic="true">
+            <h3 id="area-title"></h3>
+            <dl>
+              <div><dt>怎么试</dt><dd id="area-try"></dd></div>
+              <div><dt>本机已验</dt><dd id="area-proof"></dd></div>
+              <div><dt>仍需确认</dt><dd id="area-todo"></dd></div>
+            </dl>
+          </div>
+          <div class="extra">
+            <button id="evidence-toggle" type="button" aria-expanded="false" aria-controls="evidence">查看对应记录</button>
+            <a href="qa/review-@@id@@.txt" target="_blank" rel="noopener">完整回归记录 ↗</a>
+          </div>
+          <div id="evidence" hidden>
+            <p>以下为自动化检查原文。序号对应本次打包记录中以 PASS 开头的行。</p>
+            <ul id="evidence-items" lang="en"></ul>
+          </div>
+        </details>
+        <details id="start-check">
+          <summary>俊毅的起点小测 · 先走一站</summary>
+          <div class="voy" id="voy" role="region" aria-label="分路线选课示例">
+            <div class="voy-cover"><div><small>第 1 站 · 2 到 3 题</small><h3 id="voy-title"></h3></div><span aria-hidden="true">@@seal@@</span></div>
+            <label class="voy-path" for="voy-path">想试哪条路线<select id="voy-path"></select></label>
+            <div id="voy-body"></div>
+            <small>这是一站的离线示例，不保存答案。正式小测在学员端「更多」里，共四站。切换路线会重新开始。</small>
+          </div>
+          <p>答对而且有把握，俊毅会带你试一个新用法。没把握、选错或跳过，先从更基础的一句看起。两次只有一次有把握答对，再多试一句。</p>
+          <p>正式小测后可以先看逐题解释。预览排课时保留今天已经完成的课，确认后才调整计划。每条路线可回看最近三次。</p>
+          <div class="extra">
+            <a href="qa/start-intro.png" target="_blank" rel="noopener">出海前的说明 ↗</a>
+            <a href="qa/start-question.png" target="_blank" rel="noopener">我没把握 ↗</a>
+            <a href="qa/start-result.png" target="_blank" rel="noopener">老米老师的建议 ↗</a>
+            <a href="qa/start-reason.png" target="_blank" rel="noopener">看懂为什么 ↗</a>
+            <a href="qa/start-roles.png" target="_blank" rel="noopener">交换角色 ↗</a>
+            <a href="qa/start-plan.png" target="_blank" rel="noopener">确认之前先看计划 ↗</a>
+            <a href="qa/start-history.png" target="_blank" rel="noopener">最近三次 ↗</a>
+          </div>
+        </details>
+        <details id="quiet-check">
+          <summary>给一个孩子设置休息时间，另一个会受影响吗？</summary>
+          <div id="hours-lab" class="hours-lab" role="region" aria-label="休息时段互动示例">
+            <div class="hours-top">
+              <div><span>免登录示例 · 北京时间</span><h3>现在谁在休息？</h3></div>
+              <div class="hours-pupil" role="group" aria-label="选择孩子">
+                <button id="hours-rain" type="button" aria-pressed="true">小雨</button>
+                <button id="hours-wood" type="button" aria-pressed="false">子木</button>
+              </div>
+            </div>
+            <p>平台每天 22:00 到次日 06:00 暂停对战和 AI。周一至周五，12:00 到 13:00 暂停麦克风。</p>
+            <label class="hours-rule"><input type="checkbox" id="hours-extra" checked><span>只给小雨加一段休息时间<br><b>每天 21:00 到次日 07:00，暂停三项</b></span></label>
+            <div class="hours-picker">
+              <select id="hours-day" aria-label="选择示例星期"><option value="1">周一</option><option value="2">周二</option><option value="3">周三</option><option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="7">周日</option></select>
+              <label for="hours-minute">拖动看变化</label>
+              <output id="hours-read" for="hours-minute">21:30</output>
+            </div>
+            <input aria-label="示例时间，精确到分钟" id="hours-minute" type="range" min="0" max="1439" step="1" value="1290">
+            <div class="hours-scale" aria-hidden="true"><span>0 点</span><span>6 点</span><span>12 点</span><span>18 点</span><span>24 点</span></div>
+            <div class="hours-jumps" role="group" aria-label="跳到指定时间"><button type="button" data-jump="420">07:00</button><button type="button" data-jump="750">12:30</button><button type="button" data-jump="1290">21:30</button><button type="button" data-jump="1350">22:30</button></div>
+            <div class="hours-map" id="hours-map"></div>
+            <div class="hours-caption" id="hours-caption" role="status" aria-atomic="true"></div>
+            <p class="hours-tip">深色条表示休息时间，竖线是你选的时刻。这里不会保存设置，也不会改变任何账号的授权。</p>
+          </div>
+          <p>在「家长与授权」路线里打开家长窗口，进入「家庭与学校」。在小雨名下添加时段，选每天 21:00 到次日 07:00。按需勾选在线对战、AI 学伴和麦克风，预览后确认保存。</p>
+          <p>在小雨的「我的休息时段」查看合并安排，切到子木的账号核对。家庭设置按孩子分开，平台安排适用于所有未成年学生。星期按开始休息的那一天计算。这里的截图是另一组虚构账号。</p>
+          <p>休息时仍能听例句、上课和做作业。只暂停麦克风时，已获许可的 AI 学伴还可以打字。演示没有接通付费模型。系统录音指示和后台行为仍需 Android 真机验证。</p>
+          <div class="extra">
+            <a href="qa/quiet-edit.png" target="_blank" rel="noopener">选择星期和时间 ↗</a>
+            <a href="qa/quiet-preview.png" target="_blank" rel="noopener">预览合并结果 ↗</a>
+            <a href="qa/quiet-family.png" target="_blank" rel="noopener">家长保存时段 ↗</a>
+            <a href="qa/quiet-child.png" target="_blank" rel="noopener">孩子看到的安排 ↗</a>
+            <a href="qa/quiet-paused.png" target="_blank" rel="noopener">俊毅的提醒 ↗</a>
+            <a href="qa/quiet-platform.png" target="_blank" rel="noopener">管理员确认范围 ↗</a>
+          </div>
+        </details>
+        <details id="teaching-check">
+          <summary>同一道题，有人选了 go，有人选了 going，怎么讲？</summary>
+          <p>在家校演示中，让小雨先交一道「一般现在时」作业。林老师打开「灯塔一班 → 作业讲评」。选择同一道实际题目，分清首答正确、已订正、未订正和未交。下方示意图来自独立的五人测试班。</p>
+          <p>同题收齐后，进入「匿名投屏」，再启动系统屏幕共享。揭晓答案后打开「主语和主格有什么区别？」，让俊毅和丹妮老师互换角色。退出时先停止共享，再回教师页面。不要共享学生名单。</p>
+          <p>选中需要再练的错选项，核对接收者和新题。若有人已订正或离开班级，重新预览再发布。学生交新题后，回原题刷新结果。首答正确率只统计已交人数，订正单列。</p>
+          <div class="extra">
+            <a href="qa/teaching-list.png" target="_blank" rel="noopener">已交的作业 ↗</a>
+            <a href="qa/teaching-analysis.png" target="_blank" rel="noopener">按选项讲评 ↗</a>
+            <a href="qa/teaching-board.png" target="_blank" rel="noopener">学生看到的题目 ↗</a>
+            <a href="qa/teaching-cast.png" target="_blank" rel="noopener">宽屏投影 ↗</a>
+            <a href="qa/teaching-answer.png" target="_blank" rel="noopener">揭晓答案 ↗</a>
+            <a href="qa/teaching-roles.png" target="_blank" rel="noopener">主语和主格 ↗</a>
+            <a href="qa/teaching-preview.png" target="_blank" rel="noopener">教师核对名单 ↗</a>
+            <a href="qa/teaching-cohort.png" target="_blank" rel="noopener">同一组学生的结果 ↗</a>
+          </div>
+        </details>
+        <details id="safety-check">
+          <summary>收到提醒后，怎样申请复核？</summary>
+          <p>在家校演示里选「好友一起练」。阿乔与小岚完成一局后，用阿乔的窗口举报本局。运营核对对局并发出提醒后，小岚打开「云端中心 → 社交通知」，选择原因提交申诉。请只填写虚构情况。</p>
+          <p>换管理员独立复核，再回小岚的窗口刷新进度。原处理人不能复核，阿乔看不到小岚的说明。截图来自独立演示，未成年账号只选择原因，无需写下个人信息。</p>
+          <p>用 500 个虚构账号核对了 10,000 笔通知与申诉。1,500 笔待复核记录共 150 页，逐条比对无遗漏或重复。这是历史数据测试，没有模拟多人同时在线。</p>
+          <p>提醒不会限制账号。若改选限时暂停，只有匹配、榜单和新增好友受限。学习进度与会员权益保留，申请期限从发出通知开始计算，共 30 天。</p>
+          <div class="extra">
+            <a href="qa/safety-inbox.png" target="_blank" rel="noopener">我的通知 ↗</a>
+            <a href="qa/safety-notice.png" target="_blank" rel="noopener">处理期限 ↗</a>
+            <a href="qa/safety-minor.png" target="_blank" rel="noopener">未成年申诉 ↗</a>
+            <a href="qa/safety-progress.png" target="_blank" rel="noopener">申诉进度 ↗</a>
+            <a href="qa/safety-result.png" target="_blank" rel="noopener">本人读结果 ↗</a>
+            <a href="qa/safety-finding.png" target="_blank" rel="noopener">运营核对 ↗</a>
+            <a href="qa/safety-review.png" target="_blank" rel="noopener">独立复核 ↗</a>
+            <a href="qa/safety-settings.png" target="_blank" rel="noopener">处理设置 ↗</a>
+          </div>
+        </details>
+        <details id="billing-check">
+          <summary>怎样试开通会员、取消订单和退款？</summary>
+          <p>双击内部包的「打开家校演示.command」，选择「订单与退款」。用小岚的头像进入「云端中心 → 会员与订单」，选 90 天，核对期限并生成订单。回到向导刷新，待支付增加一笔。回原单取消，再由管理员按尾号查账。</p>
+          <p>另用 10,000 笔虚构订单核对状态、分组和收支。1,000 笔到期只各记一次关单，500 笔待付款分成 25 页没有漏单，1,500 条流水对账无差异。这是历史数据测试，没有模拟多人同时在线。</p>
+          <p>财务窗口另有一笔已申请退款的订单，审核后可核对个人和家庭的权益。未成年账号没有购买入口。这里只用虚构账号和本地签名模拟，手动续订，不会扣款。下图是独立测试的价格和日期。</p>
+          <div class="extra">
+            <a href="qa/billing-quote.png" target="_blank" rel="noopener">核对套餐 ↗</a>
+            <a href="qa/billing-pending.png" target="_blank" rel="noopener">找回原单 ↗</a>
+            <a href="qa/billing-expired.png" target="_blank" rel="noopener">超时关单 ↗</a>
+            <a href="qa/billing-underage.png" target="_blank" rel="noopener">未成年视图 ↗</a>
+            <a href="qa/billing-manager.png" target="_blank" rel="noopener">周期设置 ↗</a>
+          </div>
+        </details>
+        <details id="connection-check">
+          <summary>手机上可以离线用吗？怎么连接账号？</summary>
+          <p>可以直接选择年龄路线并开始学习。加入班级或同步进度时，再进入「已有账号，登录」。请向学校或服务方获取 HTTPS 根地址，检查连接并核对完整网址。截图中的地址只是示例，无法登录。</p>
+          <p>确认提供方可信后，点「使用此地址」再输入账号和密码。首次检查不会发送账号资料。要移除本机地址，请先退出账号，再进入「检查或更换服务地址」。</p>
+          <div class="extra">
+            <a href="qa/connect-start.png" target="_blank" rel="noopener">填写地址 ↗</a>
+            <a href="qa/connect-confirm.png" target="_blank" rel="noopener">核对地址 ↗</a>
+            <a href="qa/connect-ready.png" target="_blank" rel="noopener">登录界面 ↗</a>
+          </div>
+        </details>
+        <details>
+          <summary>家校测试覆盖了多少人？</summary>
+          <p>用 500 个虚构学员验证了 10 个知识点、每人 20 题，共 10,000 条投递记录。另用 320 像素宽的浏览器窗口跨页选择并发送反馈。这项测试检查派题、权限和数据一致性，未模拟 500 台设备同时在线。</p>
+        </details>
+        <details>
+          <summary>查看安装包校验信息</summary>
+          <p>@@date@@ 生成 · @@app@@ · 版本号 @@code@@ · 应用资源 @@count@@ 项</p>
+          <p>APK 的 SHA-256</p><code>@@sha@@</code>
+          <p>临时签名重建后，学员版 @@previewEntries@@ 个文件和内部验收版 @@checkEntries@@ 个文件逐项一致，不含签名信息。</p>
+          <a href="release-@@version@@.json">版本清单 ↗</a>
+        </details>
+        <details>
+          <summary>内部开发资料 · 请勿转发</summary>
+          <p>对外试用只分享上方的学员 APK。闭源开发包带有服务端与测试代码，不含本机签名密钥。电脑试学的数据保存在当前浏览器中，与本机账号服务及安卓设备分开。</p>
+          <a href="@@kit@@" download>保存闭源开发包</a>
+          <a href="qa/social-volume-@@id@@.log">申诉分页与恢复检查 ↗</a>
+          <a href="qa/review-@@id@@.txt">打包与学习功能回归记录 ↗</a>
+          <a href="qa/class-test.log">家校演示记录 ↗</a>
+          <a href="qa/media-@@id@@.log">音视频解码记录 ↗</a>
+          <a href="qa/film-apk-@@id@@.log">随包微课与续看回归 ↗</a>
+          <a href="qa/clean-build-@@id@@.log">重建记录 ↗</a>
+          <a href="qa/apk-service-@@id@@.log">本机连接验收记录 ↗</a>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">@@logo@@<span>鹿鸣学语 · 本机体验 @@version@@</span><a href="#main">回到页首 ↑</a></footer>
+<noscript>请在浏览器中开启 JavaScript 以使用试听和示例切换。</noscript>
+<script>const rounds=@@rounds@@,guide=@@gallery@@,filmSample=@@demo@@,coverageData=@@coverage@@;
+@@js@@
+</script>
+</body>
+</html>
