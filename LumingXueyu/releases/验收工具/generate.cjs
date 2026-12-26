@@ -314,8 +314,14 @@ const data={
   gallery:JSON.stringify(gallery).replaceAll('<','\\u003c'),
   css:read('验收工具/hub.css'), js:[asset('time-slots'),asset('start-map'),asset('start-cards'),read('验收工具/hub.js'),read('验收工具/hub-quiet.js'),read('验收工具/hub-start.js')].join('\n;\n')
 }
+// Inline SVG paint servers share the document's ID namespace, even in closed details.
+let sealCount=0
 const html=read('验收工具/hub.template.html').replace(/@@(\w+)@@/g,(_,k)=>{
   assert.notEqual(data[k],undefined,'Unknown field '+k)
+  if(k==='seal'){
+    const gradient='junyi-shading-'+(++sealCount)
+    return data[k].replaceAll('id="s"','id="'+gradient+'"').replaceAll('url(#s)','url(#'+gradient+')')
+  }
   return data[k]
 })
 assert.ok(!html.includes('@@'))

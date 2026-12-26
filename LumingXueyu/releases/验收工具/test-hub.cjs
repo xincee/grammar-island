@@ -19,6 +19,12 @@ const expected=JSON.parse(fs.readFileSync(path.join(dir,'release-'+version.split
     p.setDefaultTimeout(8500)
     p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
     await p.goto(url)
+    const ids=await p.locator('[id]').evaluateAll(nodes=>nodes.map(el=>el.id))
+    assert.equal(new Set(ids).size,ids.length,'Duplicate ID in the offline demo')
+    assert(await p.locator('svg [fill^="url(#"]').evaluateAll(nodes=>nodes.length>0 && nodes.every(el=>{
+      const id=el.getAttribute('fill').slice(5,-1)
+      return document.getElementById(id)?.closest('svg')===el.closest('svg')
+    })),'Each gradient must belong to the illustration that uses it')
     for(const w of [320,375,390,460,720,800,801,820,910,911,1024,1080,1081,1366,1620]){
       await p.setViewportSize({width:w,height:w<500?840:950})
       const result=await p.evaluate(()=>{
