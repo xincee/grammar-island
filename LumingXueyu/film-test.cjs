@@ -61,7 +61,48 @@ const browserOptions=require('./chrome-audio.cjs')
     assert.equal(intro,0)
     assert.match(await p.innerText('.film-notes'),/主格/)
     await layout()
+    // Check every title against the native video slot, including the longest
+    // mixed English/Chinese one. No layout change when playback begins.
+    for(const width of [320,344,390,510,768,1280]){
+      await p.setViewportSize({width,height:840})
+      const result=await p.evaluate(async()=>{
+        const v=document.querySelector('.lesson-movie video'),cover=document.querySelector('.film-cover')
+        const bg=new Image()
+        bg.src=v.poster
+        await bg.decode()
+        const heading=cover.querySelector('strong'),label=cover.querySelector('.film-start'),old=heading.textContent
+        const issues=[],ids=Object.keys(filmDetails)
+        for(const key of ids){
+          const title=get(+key).v[0]
+          heading.textContent=title
+          const box=cover.getBoundingClientRect(),art=cover.querySelector('.art svg').getBoundingClientRect()
+          if(!title||!art.width||Math.abs(box.height-box.width*9/16)>1||heading.scrollWidth>heading.clientWidth+1||
+             Math.max(heading.getBoundingClientRect().right,label.getBoundingClientRect().right)>art.left+.5||
+             label.getBoundingClientRect().bottom>box.bottom)issues.push([key,title])
+        }
+        heading.textContent=old
+        return [ids.length,old,v.getAttribute('poster'),issues]
+      })
+      assert.deepEqual(result,[72,'人称代词','island.svg',[]],JSON.stringify({width,result}))
+    }
+    await p.setViewportSize({width:390,height:844})
     await shot('intro')
+    await p.waitForFunction(()=>document.querySelector('.lesson-movie video').readyState>=3)
+    // Fake only the buffering flags. The next click exercises real local playback.
+    await video().evaluate(v=>{
+      for(const [key,value] of Object.entries({paused:false,seeking:true,currentTime:lessonChapters[100][1]})){
+        Object.defineProperty(v,key,{configurable:true,value})
+      }
+      v.dispatchEvent(new Event('waiting'))
+    })
+    await p.locator('.film-loading').waitFor({state:'visible'})
+    assert.match(await p.innerText('.film-loading'),/跟着读/)
+    await video().evaluate(v=>{
+      for(const key of ['paused','seeking','currentTime'])delete v[key]
+      v.dispatchEvent(new Event('canplay'))
+    })
+    assert.equal(await p.locator('.film-loading').textContent(),'')
+    console.log('PASS 72 teacher video covers at six widths, decoded local poster, chapter wait and recovery')
     await p.click('.film-cover')
     await p.waitForFunction(()=>document.querySelector('video').currentTime>.04)
     assert(await video().evaluate(v=>v.controls))

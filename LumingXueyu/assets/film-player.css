@@ -1,7 +1,18 @@
 .lesson-movie[open] > div{min-width:0;display:grid;gap:10px}
 .lesson-movie .film-cover,.lesson-movie video{grid-area:1/1}
-.lesson-movie .film-cover{border:0;background:transparent;z-index:1;display:flex;align-items:end;justify-content:flex-end;border-radius:15px;padding:7px}
-.lesson-movie .film-cover span{color:white;font-size:14px;font-weight:650;line-height:1.32;background:#064f4ce8;padding:7px 12px;border-radius:22px}
+.lesson-movie .film-cover{
+  position:relative;isolation:isolate;overflow:hidden;z-index:1;container-type:inline-size;
+  border:1px solid #b0e1da;border-radius:15px;min-width:0;display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:center;gap:8px;padding:12px 5%;text-align:left;
+  background:linear-gradient(95deg,#fcfbe9ed,#f5fff2b5 47%,transparent 68%),#bce9ed url(island.svg) center/100% 100% no-repeat;
+}
+.film-cover .art{position:absolute;right:2%;bottom:-2%;width:40%;transform:rotate(4deg);z-index:-1}
+.film-cover .film-host{color:#126961;font-weight:650;font-size:14px;font-size:clamp(13px,4.7cqi,20px);line-height:1.36}
+.film-cover strong{color:#123d4c;font-weight:750;max-width:54%;line-height:1.22;font-size:21px;font-size:clamp(17px,7.9cqi,42px);text-wrap:balance;overflow-wrap:anywhere}
+.film-cover .film-start{color:#fff;font-weight:700;font-size:14px;font-size:clamp(13px,4.7cqi,20px);line-height:1.35;background:#06645f;padding:7px 12px;border-radius:22px;box-shadow:0 2px 0 #064c48}
+.film-cover:active .film-start{transform:translateY(2px);box-shadow:none}
+.lesson-movie .film-loading{grid-area:1/1;position:relative;z-index:1;pointer-events:none;align-self:start;justify-self:center;margin:10px;background:#083b46f2;color:white;padding:7px 12px;border-radius:18px;font-size:14px;font-weight:650;line-height:1.4}
+.lesson-movie .film-loading:empty{display:none}
 .lesson-movie .film-cover[hidden]{display:none}
 .lesson-movie video{display:block;width:100%;aspect-ratio:16/9;background:#e5f2f1;border-radius:15px}
 .film-tools,.film-reply{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

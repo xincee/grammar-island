@@ -329,31 +329,35 @@ const coursesHere = () => (nowLang() === 'es' ? spanish.lessons : bank.filter(su
 const visibleLessons = () => [...coursesHere(), ...u.custom.filter((x) => langOf(x) === nowLang())]
 const routeDone = () => childRoute() && childOrder.every((id) => u.done[id])
 // 还没学过的课，照路线排；选了优先级别的，那一级排在前面。
-const levelFirst = (list) =>
-  levels.includes(desk().focusLevel)
-    ? list.sort((a, b) => Number(b.level === desk().focusLevel) - Number(a.level === desk().focusLevel))
+const levelFirst = (list,level=desk().focusLevel) =>
+  levels.includes(level)
+    ? list.sort((a, b) => Number(b.level === level) - Number(a.level === level))
     : list
-function freshLessons() {
+function freshLessons(level=desk().focusLevel) {
   const order = routeOrder(),
     place = (x) => {
       const n = order.indexOf(x.id)
       return n < 0 ? order.length : n
     }
-  return levelFirst(all.filter((x) => !u.done[x.id] && (!childRoute() || order.includes(x.id))).sort((a, b) => place(a) - place(b)))
+  return levelFirst(all.filter((x) => !u.done[x.id] && (!childRoute() || order.includes(x.id))).sort((a, b) => place(a) - place(b)),level)
 }
 // 今天的新课。到期复习另外列出，不占新课的名额。
+// Preview and save use the same order. Saving a mute or reminder change
+// must never shuffle today's courses or remove a hand-picked lesson.
+function recommendedIds(count,mode,focus,kept=[]) {
+  let fresh=freshLessons(focus)
+  if(mode==='随机推荐')fresh=levelFirst(shuffled(fresh),focus)
+  const weak=all.filter(x=>IslandMastery.weak(u,x.id)),
+    rest=all.filter(x=>u.done[x.id]&&statusOf(x.id)!==2)
+  const priority=mode==='优先复习'?Coach.personal(all):[]
+  const list=routeDone()?priority:mode==='优先复习'?[...priority,...weak,...fresh,...rest]:[...fresh,...weak,...rest]
+  const pool=list.length||childRoute()?list:all
+  return [...new Set([...kept,...pool.map(x=>x.id)])].slice(0, Math.max(count,kept.length))
+}
 function plan() {
-  const child = childRoute(),
-    to = desk()
-  let fresh = freshLessons()
-  if (u.mode === '随机推荐') fresh = levelFirst(shuffled(fresh))
-  const weak = all.filter((x) => IslandMastery.weak(u, x.id)),
-    rest = all.filter((x) => u.done[x.id] && statusOf(x.id) !== 2)
-  // 到期的复习首页另外列出，所以路线学完后今天的计划可以是空的。
-  const priority=u.mode==='优先复习'?Coach.personal(all):[]
-  const list = routeDone() ? priority : u.mode === '优先复习' ? [...priority, ...weak, ...fresh, ...rest] : [...fresh, ...weak, ...rest]
-  to.plan = [...new Set((list.length || child ? list : all).map((x) => x.id))].slice(0, u.count)
-  to.date = today()
+  const d=desk()
+  d.plan=recommendedIds(u.count,u.mode,d.focusLevel)
+  d.date=today()
 }
 function go(n) {
   if(closeBox()===false)return
@@ -365,6 +369,11 @@ function go(n) {
   document.body.dataset.age = u.age ?? 0
   window.scrollTo(0, 0)
   all = visibleLessons()
+  // A learner can cross midnight without turning the screen off.
+  if(desk().date!==today()&&!staffAccount()&&sessionCurrent()) {
+    plan()
+    save()
+  }
   // 在别的设备上换成西语后同步过来，这里可能还没有今天的计划。
   if (nowLang() === 'es') {
     freshPlan()
@@ -445,29 +454,8 @@ function requestedAlert() {
   const [hour, minute] = value.split(':').map(Number)
   return hour * 60 + minute
 }
-function settings() {
-  box(
-    '调整学习计划',
-    `<label>每天学习几个语法点<select id="count">${options([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], u.count)}</select></label><label>优先级别<select id="focusLevel"><option value="">不限级别</option>${options(levelsHere(), desk().focusLevel)}</select></label><label>每日推送方式<select id="mode">${options(['顺序推荐', '随机推荐', '优先复习'], u.mode)}</select></label><label class="flex"><input type="checkbox" id="mute" ${u.mute ? 'checked' : ''}>关闭鼓励音效</label>${reminderControls()}<details><summary>手动选择今天的任务</summary>${all.map((x) => `<label class="flex"><input type="checkbox" value="${x.id}" ${desk().plan.includes(x.id) ? 'checked' : ''}>${esc(x.v[0])}</label>`).join('')}</details>${btn('保存计划', 'setPlan()', 'primary')}`,
-  )
-}
-async function setPlan() {
-  let ids = [...dlg.querySelectorAll('details input:checked')].map((x) => +x.value)
-  if (dlg.querySelector('details').open && !ids.length) return notice('至少选一个语法点')
-  const reminder = requestedAlert()
-  if (Number.isNaN(reminder)) return notice('请选择提醒时间')
-  if (reminder !== null && reminder !== window.IslandReminder.getMinute())
-    window.IslandReminder.setMinute(reminder)
-  u.count = +$('#count').value
-  u.mode = $('#mode').value
-  if (desk().focusLevel !== $('#focusLevel').value && (desk().focusLevel || $('#focusLevel').value)) startUnits($('#focusLevel').value)
-  desk().focusLevel = $('#focusLevel').value
-  u.mute = $('#mute').checked
-  plan()
-  if (dlg.querySelector('details').open) desk().plan = ids
-  await save()
-  go(0)
-}
+function settings() { return DayEditor.open() }
+function setPlan() { return DayEditor.savePlan() }
 // 课程页是整页，写在 today.js 的 lessonPage。from 记着从哪里来：'unit' 是从单元或首页来，返回时回到单元页；
 // { label, back } 是从练习里来，返回时接着练；都没有就回到打开它的那一页。同一课重新打开，来处不变。
 let lesson = {}
@@ -542,7 +530,7 @@ async function answer(id, i) {
   const more = ok && canBuild(id) && id<1000
   box(
     ok ? '答对了，真棒！' : '再试一次，你可以的！',
-    `${ok ? '<div class="rewardArt">' + junyi() + '</div>' : guide(2)}<strong>${earn ? '获得 ' + earn + ' 积分' : '正确答案 · ' + esc(x.v[5])}</strong>${choiceHelp(x.v, i)}<blockquote>${solved(x.v)}</blockquote>${FilmPlayer.reply(x)}${fullReason(x.v[8], choiceHelp(x.v, i))}${ok ? '' : mendNote(id, keyOf(x))}${info(passNote(id))}${id>=1000 ? SetPractice.onward(id) : ''}${inlineTerms(x.v)}${more ? '<button class="primary" id="consolidate">再练' + (hasPractice(id) ? '两步' : '一步') + '，完成今天的过关</button>' : ''}${btn(esc(onward[0]), onward[1], more ? 'link' : 'primary')}${btn('返回', 'stepBack()', 'link')}`,
+    `${ok ? '<div class="rewardArt">' + junyi() + '</div>' : guide(2)}<strong>${earn ? '获得 ' + earn + ' 积分' : '正确答案 · ' + esc(x.v[5])}</strong>${choiceHelp(x.v, i)}<blockquote>${solved(x.v)}</blockquote>${FilmPlayer.reply(x)}${fullReason(x.v[8], choiceHelp(x.v, i))}${ok ? '' : mendNote(id, keyOf(x))}${info(passNote(id))}${id>=1000 ? SetPractice.onward(id) : ''}${inlineTerms(x.v)}${more ? '<button class="primary" id="consolidate">' + practiceLabel(id) + '</button>' : ''}${btn(esc(onward[0]), onward[1], more ? 'link' : 'primary')}${btn('返回', 'stepBack()', 'link')}`,
   )
   SetPractice.watch([id])
   LessonResume.afterFirst(journey,x,ok,more)

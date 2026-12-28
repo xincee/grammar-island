@@ -191,12 +191,19 @@ try{
   await b.keyboard.press('Escape')
   await b.context().setOffline(true)
   await b.waitForFunction(()=>!navigator.onLine)
-  const old=(await school.call('yu','me')).state.body.count
+  const priorPlan=(await school.call('yu','me')).state.body
+  const old=priorPlan.count
   const count=old===4?3:4
   await btn(b,'调整计划').click()
   await b.locator('#count').selectOption(String(count))
+  await b.locator('.de-pick summary').click()
+  await b.locator('[data-de-clear]').click()
+  for(const id of [145,100])await b.locator('.de-choices input[value="'+id+'"]').check()
+  await b.locator('.de-pick summary').click()
   await btn(b,'保存计划').click()
   await b.waitForFunction(n=>u.count===n&&!dlg.open,count)
+  assert.deepEqual(await b.evaluate(()=>desk().plan),[145,100])
+  assert.deepEqual((await school.call('yu','me')).state.body.plan,priorPlan.plan)
   assert.equal((await school.call('yu','me')).state.body.count,old)
   // First device authors a private set without network access. An error is
   // recorded against its prompt, then corrected by the same user elsewhere.
@@ -224,6 +231,9 @@ try{
   assert.equal((await school.call('yu','me')).state.body.count,count)
   await a.reload()
   await a.waitForFunction(n=>u.count===n&&workCount()===1&&feedbackCount()===0,count)
+  assert.deepEqual((await school.call('yu','me')).state.body.plan,[145,100])
+  assert.deepEqual(await a.evaluate(()=>desk().plan),[145,100])
+  console.log('PASS '+(source?'source':'APK')+' manual daily order survives closing the picker, offline editing and a second signed-in device')
   await a.waitForFunction(id=>u.confidence?.[0]?.[0]===1&&!!u.errors[id]&&u.custom.some(x=>x.id===id&&x.questions?.length===3),personal)
   const classView=JSON.stringify(await school.call('teacher','class',{gid}))
   assert(!classView.includes('本机私有四题')&&!classView.includes('"confidence"'))

@@ -1,0 +1,102 @@
+/* Same word bank during the attempt, including after reopening a bookmark. */
+.td-deck{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow-wrap:anywhere;color:#143d49}
+.td-deck button{min-width:44px;min-height:44px;line-height:1.38}
+.td-deck p{margin:0}
+.td-deck [hidden],.td-deck audio,.td-deck .td-err:empty{display:none!important}
+.td-deck :focus-visible{outline:3px solid #9a410f;outline-offset:2px}
+.td-player{display:grid;gap:8px}
+.td-player>.mentor{display:grid;align-items:center;grid-template-columns:62px minmax(0,1fr) 50px;gap:10px;background:#fff3d6;border:1px solid #f2d697;padding:10px 12px;border-radius:20px}
+.td-player .mentor svg.laomi{display:block;width:62px;height:62px;flex:none}
+.td-player .mentor b{display:block;color:#654219;font-size:14px;line-height:1.4}
+.td-player .mentor .td-play{width:50px;height:50px;background:#ffc24d;padding:0;border-radius:50%;color:#473012;box-shadow:0 3px 0 #f0a432}
+.td-player .td-play:hover{background:#ffb431}
+.td-player .td-play svg{width:28px;height:28px}
+.td-player .td-seek{position:relative;display:flex;align-items:center;min-height:44px;margin-bottom:-5px}
+.td-seek>div{display:flex;align-items:center;width:100%;gap:2px;pointer-events:none}
+.td-seek i{display:block;background:#ba8534;border-radius:5px;flex:1}
+.td-seek .td-played{background:#00695f}
+.td-player input[type=range]{position:absolute;inset:0;width:100%;min-width:0;height:44px;opacity:0;margin:0;padding:0;cursor:pointer}
+.td-seek:focus-within{outline:3px solid #9a410f;border-radius:5px}
+.td-player .listen-tools{grid-template-columns:1.25fr .76fr 1.12fr;gap:7px}
+.td-player .listen-tools button{border:1px solid #c8e2db;background:#fff;font-size:14px;color:#00655c;padding:7px 3px;min-height:44px}
+.td-player .listen-tools button[aria-pressed=true]{color:#fff;background:#086159;border-color:#086159}
+/* Keep the status in the teacher's title slot so that every tile stays
+   under the same fingertip when repeat starts, finishes, or is cancelled. */
+.td-caption{display:grid;align-items:center;grid-template-columns:minmax(0,1fr)}
+.td-caption>*{grid-area:1/1}
+.td-caption .listen-state{display:block;margin:0;font-size:14px;color:#674311;text-align:left;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+.td-caption .listen-state:not(:empty)+b{visibility:hidden}
+.td-player .td-err{font-size:14px;color:#674311;text-align:center}
+.td-deck .td-zh{font-weight:650;line-height:1.55;color:#204651;padding:0 3px;font-size:17px}
+.td-board{display:grid;grid-template-columns:minmax(0,1fr);padding:4px 13px 17px;border:1px solid #c9e3dc;border-radius:18px;background:#fff}
+.td-label,.td-tools{display:flex;align-items:center;gap:8px;min-height:48px}
+.td-label b{font-size:15px}
+.td-label span{font-size:14px;color:#486569;font-variant-numeric:tabular-nums}
+.td-label button,.td-tools button{margin-left:auto;padding:8px 4px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:14px;background:none;color:#00665e}
+.td-tools button:first-child{margin-left:0}
+.td-board button:disabled{opacity:1}
+.td-board .link:disabled{color:#778984}
+.td-board button svg{width:18px;height:18px}
+.td-board .puzzle{align-items:flex-start;align-content:flex-start;gap:9px 7px}
+.td-board #built{padding:9px;min-height:70px;background:#effaf6;border:1.5px dashed #7bc2ae;border-radius:14px;overflow:auto;overflow-anchor:none;scroll-padding-block:8px;scrollbar-width:thin}
+.td-board #built.td-empty{align-content:center;justify-content:center}
+.td-board .td-empty:before{content:"从下面选第一个词";color:#486b64;font-size:14px}
+.td-board #tiles{padding-top:1px;min-height:47px}
+.td-board .puzzle button{box-sizing:border-box;padding:9px 12px;font-weight:680;font-size:17px;line-height:1.32;max-width:100%;flex:none;overflow-wrap:anywhere;border-radius:12px}
+.td-board #tiles button{color:#553819;border:1px solid #e5bf6b;background:#fff4d7;box-shadow:0 3px 0 #f5d993}
+.td-board #tiles button:disabled{color:#82938f;background:#f1f4f3;border-color:#dce6e3;box-shadow:none}
+.td-board #tiles button:enabled:active{box-shadow:none;transform:translateY(2px)}
+.td-board #built button{color:#124c47;background:#fff;border:1px solid #96cfc0;box-shadow:0 2px 0 #b5dcd3}
+.td-board #built button.td-fit{color:#075e45;background:#d3f5e6;box-shadow:0 2px 0 #84c4b1}
+.td-board #built button.td-fix{color:#823813;background:#ffeddb;border-color:#c97332;text-decoration:underline;text-underline-offset:4px;box-shadow:0 2px 0 #eca25b}
+.td-help{font-size:14px;line-height:1.55;color:#3d5c64;text-align:center}
+.td-retry{display:grid;gap:6px;color:#663c13;padding:11px 14px;background:#fff4da;border-radius:14px;text-align:left}
+.td-retry button.soft{font-size:15px;background:#fffefd;border:1px solid #edc483;border-radius:11px;color:#744610;padding:8px 10px}
+.td-rule{font-size:14px;line-height:1.55;color:#425e66;text-align:center}
+.td-deck #tileCheck{font-size:17px;width:100%;min-height:50px}
+@media (prefers-reduced-motion:no-preference){
+ .td-board .puzzle button{transition:background-color .12s,border-color .12s}
+ .td-board #built button:last-child{animation:td-word .14s ease-out}
+ @keyframes td-word{from{transform:translateY(4px);opacity:.7}}
+}
+@media(max-width:370px){
+ dialog:has(.td-deck){padding-inline:14px}
+ .td-deck{gap:9px}
+ .td-player>.mentor{grid-template-columns:46px minmax(0,1fr) 46px;gap:8px;padding:9px}
+ .td-player .mentor svg.laomi,.td-player .mentor .td-play{width:46px;height:46px}
+ .td-board{padding-inline:9px}
+ .td-board .puzzle button{font-size:16px;padding:8px 10px}
+ .td-board .td-label{gap:5px}
+ .td-seek>div{gap:1px}
+}
+@media (max-height:440px) and (min-width:580px){
+ .td-deck{grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-content:start;gap:10px 14px}
+ .td-board{grid-column:2;grid-row:1/span 4}
+ .td-player,.td-zh,.td-read,.td-help{grid-column:1}
+ .td-rule{grid-column:1 / -1}
+ .td-player>.mentor{grid-template-columns:42px minmax(0,1fr) 46px;gap:6px}
+ .td-player .mentor svg.laomi,.td-player .mentor .td-play{width:44px;height:44px}
+ .td-deck #tileCheck{grid-column:2}
+}
+/* On phones keep the controls and the first word row within reach, even
+   for a long sentence or when opening a review from outside a lesson. */
+@media (max-width:600px), (max-height:500px) and (max-width:850px){
+ body:not(.inside) dialog:has(.td-deck){
+   width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;
+   padding:calc(9px + env(safe-area-inset-top)) 14px calc(23px + env(safe-area-inset-bottom));background:#ecf8f4
+ }
+ body dialog:has(.td-deck)>.head{
+   background:#ecf8f4;top:calc(-9px - env(safe-area-inset-top));padding:2px 0;margin:0 0 10px;min-height:48px
+ }
+ body dialog:has(.td-deck)>.head h2{margin:0}
+}
+@media (max-height:710px){
+ body.inside dialog:has(.td-deck):not(.cinema,.admin-main){
+   padding:calc(6px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom))
+ }
+ body.inside dialog:has(.td-deck):not(.cinema,.admin-main)>.head{top:calc(-6px - env(safe-area-inset-top))}
+ .td-label,.td-tools{min-height:44px}
+ .td-deck,.td-player{row-gap:7px}
+ .td-player>.mentor{padding-block:6px}
+ .td-deck .td-zh{font-size:15px;line-height:1.4}
+}

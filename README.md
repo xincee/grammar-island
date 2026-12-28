@@ -1,8 +1,10 @@
 # 语法岛 · Grammar Island
 
-## 鹿鸣学语 1.0.45 · 闭源体验版
+## 鹿鸣学语 1.0.46 · 闭源体验版
 
 [新版项目](LumingXueyu/) · [试学步骤](LumingXueyu/本地体验.md) · [开发和测试说明](LumingXueyu/开发验收.md) · [家校演示](LumingXueyu/releases/家校演示/说明.md)
+
+打开「今日航线」可以搜索和排序今天的课。学完一课后，在学习卡里先回想再翻面。点 *They*，从 *They are my cats.* 换到 *I can see them.*，学会区分主语和主格。英语和西语拼句可慢放、撤回和保留拼对的开头。72 堂微课在播放前显示梦颖老师、课名和片长。
 
 小学、初中、高中、成人英语和西班牙语的起点小测共配有 120 段离线整句示范。答完后可以跟老米老师听一句，把词组拼给俊毅，再看解析。正式课练到一半离开，当天可在原设备接着选词或拼句。个人记录与学校授权分开保存。正式付款和收费模型未启用。
 
@@ -22,6 +24,7 @@ cp -R node_modules/playwright node_modules/playwright-core offline-tests/node_mo
 npm run test:start
 npm run test:relay
 npm run test:resume
+npm run test:voyage
 ~~~
 
 Android 构建需要单独配置 SDK、JDK 和本机签名环境。版本升级回归还需保留对应旧版归档。完整步骤见[项目说明](LumingXueyu/README.md)。

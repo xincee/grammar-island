@@ -50,6 +50,7 @@ verify_files=[
     'qa/billing-underage.png','qa/billing-manager.png',
     'qa/hub-start.png','qa/hub-relay.png','qa/android-emulator-'+tag+'.json',
     'qa/relay-play.png','qa/relay-reveal.png','qa/resume-home.png','qa/resume-tiles.png',
+    'qa/voyage-plan.png','qa/voyage-fix.png','qa/voyage-explain.png',
     'qa/start-intro.png','qa/start-question.png','qa/start-result.png','qa/start-reason.png',
     'qa/start-roles.png','qa/start-plan.png','qa/start-history.png',
     'qa/hub-quiet.png',

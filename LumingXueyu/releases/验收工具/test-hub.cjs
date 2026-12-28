@@ -279,8 +279,10 @@ const expected=JSON.parse(fs.readFileSync(path.join(dir,'release-'+version.split
     await p.setViewportSize({width:390,height:844})
     console.log('PASS offline pronoun film, slow chapter seek, automatic pause, distinct distractor guidance, solution replay and exclusive audio')
     await btn('scene0').focus()
-    assert.equal(await p.locator('[role=tab]').count(),9)
-    for(const [key,target] of [['ArrowLeft',8],['Home',0],...Array.from({length:7},(_,i)=>['ArrowRight',i+1]),['End',8],['ArrowRight',0]]){
+    const lastScene=11
+    assert.equal(await p.locator('[role=tab]').count(),lastScene+1)
+    assert.deepEqual((await p.locator('[role=tab]').allTextContents()).slice(0,3),['今日航线','听音拼句','回想例句'])
+    for(const [key,target] of [['ArrowLeft',lastScene],['Home',0],...Array.from({length:lastScene-1},(_,i)=>['ArrowRight',i+1]),['End',lastScene],['ArrowRight',0]]){
       await p.keyboard.press(key)
       assert.equal(await p.evaluate(()=>document.activeElement.id),'scene'+target)
       assert.equal(await btn('panel').getAttribute('aria-labelledby'),'scene'+target)
@@ -290,7 +292,7 @@ const expected=JSON.parse(fs.readFileSync(path.join(dir,'release-'+version.split
     }
     await btn('guide').evaluate(n=>n.scrollIntoView())
     await p.screenshot({path:image('samples')})
-    console.log('PASS accessible arrow, Home, End navigation, 9 screenshot files and matching full view links')
+    console.log('PASS accessible arrow, Home, End navigation, 12 screenshot files and matching full view links')
     await p.setViewportSize({width:320,height:680})
     await p.evaluate(()=>{window.Audio=class{constructor(){this.currentTime=0}play(){return Promise.resolve()}pause(){}removeAttribute(){}load(){}}})
     await btn('clip0').click()
@@ -350,6 +352,12 @@ const expected=JSON.parse(fs.readFileSync(path.join(dir,'release-'+version.split
       assert.ok(await p.locator('#evidence-items').isVisible())
       const lines=await p.locator('#evidence-items li').allTextContents()
       assert.ok(lines.length>=2)
+      if(i===0){
+        assert.equal(await p.locator('#area option:checked').innerText(),'课程和智能复习')
+        for(const proof of ['one planned lesson','all five routes','179 contextual pronoun','the third review']){
+          assert.equal(lines.filter(line=>line.includes('voyage · '+proof)).length,1,proof)
+        }
+      }
       for(const line of lines){
         const [,n,raw]=line.match(/^#(\d+)　(.+)$/)
         assert.equal(records[+n-1],'PASS '+raw)
@@ -364,7 +372,7 @@ const expected=JSON.parse(fs.readFileSync(path.join(dir,'release-'+version.split
     assert(names.has("家庭休息时段"))
     assert(names.has("举报和申诉"))
     assert(names.has("作业讲评和定向巩固"))
-    assert.equal(references,54)
+    assert.equal(references,58)
     assert.equal(await p.locator('#area').inputValue(),'0')
     await p.locator('#area').selectOption({label:'会员和订单'})
     await p.locator('#evidence-toggle').click()

@@ -28,7 +28,7 @@ const {execFileSync}=require('node:child_process')
      await page.reload()
    }
    assert.deepEqual(errors,[])
-   console.log('PASS two offline QA script runs against '+(apk?path.basename(apk):'source')+' in Chromium, multimedia and reload, self-rating, teach-back, missed questions, slow film chapter and resume, placement audio and lesson checkpoints')
+   console.log('PASS two offline QA script runs against '+(apk?path.basename(apk):'source')+' in Chromium, multimedia and reload, self-rating, teach-back, missed questions, slow film chapter and resume, placement audio and lesson checkpoints, daily plan, prefix repair, role explanations and slow playback')
  }finally{
    await browser.close()
    if(apk)fs.rmSync(root,{recursive:true,force:true})

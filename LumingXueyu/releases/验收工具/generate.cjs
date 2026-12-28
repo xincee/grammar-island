@@ -41,8 +41,14 @@ assert.ok(verify.includes('PASS service and learner parity, staged checksums and
 assert.ok(verify.includes('PASS guest transfer '+release.guestTransferTestedFrom+' to '+apk))
 assert.ok(verify.includes('PASS all 133 contextual tasks') && verify.includes('PASS 66 reading units, 706'))
 assert.ok(verify.includes('PASS 281 route sentence checks'))
-assert.deepEqual(release.serviceUpgradesTestedFrom,['1.0.35','1.0.37','1.0.39','1.0.40','1.0.41','1.0.42','1.0.43','1.0.44'])
+assert.deepEqual(release.serviceUpgradesTestedFrom,['1.0.35','1.0.37','1.0.39','1.0.40','1.0.41','1.0.42','1.0.43','1.0.44','1.0.45'])
 for(const expected of [
+  'PASS voyage · one planned lesson',
+  'PASS voyage · stable random order',
+  'PASS voyage · all five routes, 342 course/route pairs, 1236 tappable role explanations',
+  'PASS voyage · 179 contextual pronoun retries',
+  'PASS voyage · multi-card reset, Spanish local playback',
+  'PASS 1.0.45 service database v17 opened without migration',
   'PASS 1.0.44 service database v17 opened without migration',
   'PASS independent v17 restore invalidated prior sessions',
   'PASS notification retry and delayed inbox response',
@@ -143,10 +149,10 @@ assert.ok(evidence.includes('PASS APK HTTPS family quiet hours'))
 assert.ok(read('qa/class-test.log').includes('PASS family quiet hours remain independent'))
 assert.ok(evidence.includes('PASS APK offline route check, local resume, private answer review on another HTTPS session'))
 const journey=read('qa/start-upgrade-'+runId+'.log')
-assert.ok(journey.includes('PASS real 1.0.43 and 1.0.45 assets'))
-assert.ok(journey.includes('PASS real 1.0.44 and 1.0.45 assets'))
+for(const prior of ['1.0.43','1.0.44','1.0.45'])assert.ok(journey.includes('PASS real '+prior+' and '+version+' assets'))
+assert.ok(evidence.includes('PASS APK manual daily order survives closing the picker'))
 assert.ok(evidence.includes('PASS APK second HTTPS session replays placement speech'))
-for(const view of ['relay-play','relay-reveal','resume-home','resume-tiles']){
+for(const view of ['relay-play','relay-reveal','resume-home','resume-tiles','voyage-plan','voyage-fix','voyage-explain']){
   const file=fs.readFileSync(path.join(root,'qa/'+view+'.png'))
   assert.equal(file.subarray(1,4).toString(),'PNG')
   assert.deepEqual([file.readUInt32BE(16),file.readUInt32BE(20)],[390,844])
@@ -245,6 +251,9 @@ const rounds=[
   return {title,language,lang,why,prompt,answer,sounds}
 })
 const gallery=[
+  ['voyage-plan','今日航线','首页 → 今日航线 → 调整计划','今天想先学哪一课？','点「调整计划」，选每天几课。手动选课时可以搜索和换顺序。每天只想学一课也可以，学完就能跟俊毅靠岸。','俊毅在海边读书，今日航线列出了计划里的三堂课和学习进度'],
+  ['voyage-fix','听音拼句','人称代词 → 换个句子练，再拼一句','开头对了，后面怎么改？','先点慢速听一遍。They are 已经放对了，点「保留前 2 个词」就能接着试。今天是否过关看下方说明。','老米老师的波形播放器，绿色词块是正确开头，标出的第三个词需要调整'],
+  ['voyage-explain','回想例句','今日学习卡 → 回想今天的例句','看见了它们，该用 they 还是 them？','先看中文，试着说出来。翻面点 They，看看原句说的是谁。换成 I can see ___. 时，「它们」成了被看见的对象。自己试答不计分。','俊毅的学习卡先解释代词的主格，再请学生在不同句子里试一试'],
   ['lens-she','看懂主语','更多 → 句子放大镜','主语和主格有什么区别？','主语是句子里的角色，主格是代词做主语时的写法。点「互换角色」，看看 she 什么时候变成 her。','丹妮看见俊毅，例句 She sees him. 下方用颜色标出主语、动词和宾语。'],
   ['film-quiz','视频选词','全部课程 → 人称代词 → 看视频讲解','米娅和我一起学习，该用哪个词？','先听老米老师读 We are friends.，再跟着说一遍。视频会在解析前停下来。帮俊毅选词，答对后可以只听完整的这一句。全部 72 堂内置英语课都可以这样练。','视频在选词处暂停，俊毅等你从 Our、Us 和 We 中选出合适的词。'],
   ['coach-assemble','教教俊毅','我的进度 → 教俊毅改句子','俊毅说错了，你会怎么教他？','读一读 He don’t like tea. 想想 he 后面要用哪个词，再把正确句子拼给俊毅看。听一遍示范，用过提示也可以重新独立完成。','俊毅把 doesn’t 说成了 don’t。第一个词 He 已经放好，剩下三个词块等你排列。'],
@@ -260,10 +269,10 @@ const results=verify.split(/\r?\n/).filter(s=>s.startsWith('PASS '))
 // Attach each example to this release's checks. Do not carry results forward
 // from an older package or treat a local integration as a production sign-off.
 const coverage=[
-  ['课程和智能复习','在「全部课程」找人称代词，先看谁在做事，再试「教俊毅改句子」。自评后打开优先复习。',
-    '题组保留原题，自评与正式掌握分开。重做错题不能反复领取首答奖励。',
+  ['课程和智能复习','从「今日航线」手排一堂人称代词。完成拼句后翻开学习卡，点 They，换个句子再试。自评后可打开优先复习。',
+    '检查了五条路线、1,236 处词组讲解、计划排序和纠错。答错可保留拼对的开头，回想不重复发奖励，也不改变复习日期。',
     '各年龄路线的难度、讲法、干扰项和答案还需要教研逐课复核。',
-    ['lesson set parsing, stable question labels','fast ratings, priority review','first video miss, next day review']],
+    ['voyage · one planned lesson','voyage · all five routes','voyage · 179 contextual pronoun','voyage · the third review','lesson set parsing, stable question labels','fast ratings, priority review','first video miss, next day review']],
   ['海岛角色和影音','看一节微课，跳到「自己选」，答错再试。跟老米老师慢读，退出后从上次位置接着看。',
     '核对 72 堂视频的内容与章节，测试了慢放、暂停和答后示范。播放通过虚拟音频设备。',
     '在实体手机上确认画面、外放、蓝牙切换和录音质量。发行前另核对配音和素材许可。',

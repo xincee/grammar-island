@@ -30,8 +30,11 @@ const FilmPlayer=(()=>{
     if(!inCourse(id))return ''
     const resume=saved(id)
     return '<details class="card fold lesson-movie" data-lesson="'+id+'"><summary>看视频讲解'+icon('next')+'</summary><div>'+
-      '<video playsinline preload="metadata" aria-label="'+esc(title)+'的讲解视频" src="'+id+'.mp4"></video>'+
-      '<button type="button" class="film-cover" aria-label="从头播放讲解"><span>▶ 播放 · '+format(filmDetails[id].frames/12)+'</span></button>'+
+      '<video playsinline preload="metadata" poster="island.svg" aria-label="'+esc(title)+'的讲解视频" src="'+id+'.mp4"></video>'+
+      '<button type="button" class="film-cover" aria-label="从头播放讲解 · '+esc(title)+'">'+
+        '<span class="film-host">梦颖老师</span><strong>'+esc(title)+'</strong>'+
+        '<span class="film-start">▶ 播放 · '+format(filmDetails[id].frames/12)+'</span>'+artOf('梦颖')+'</button>'+
+      '<span class="film-loading" role="status"></span>'+
       (resume?'<button type="button" class="film-resume soft" data-resume="'+resume+'">接着看 · '+format(resume)+'</button>':'')+
       '<div class="movie-nav film-jumps" role="group" aria-label="跳到视频章节">'+titles.map((label,i)=>
         '<button type="button" class="soft" data-step="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
@@ -53,9 +56,10 @@ const FilmPlayer=(()=>{
     if(step===2)return block('帮俊毅选一选',v[4],hint)
     return block(phase?'梦颖老师 · 为什么':'老米老师 · 听答案',filmDetails[id].line,why)
   }
+  const chapter=(id,time)=>lessonChapters[id].reduce((n,t,i)=>time+.001>=t?i:n,0)
   function render(v,s) {
     const root=s.root,id=s.id,t=v.currentTime||0
-    const step=lessonChapters[id].reduce((n,x,i)=>t+.001>=x?i:n,0)
+    const step=chapter(id,t)
     const phase=step===1?t>=filmDetails[id].repeat:step===3&&t>=filmDetails[id].why
     const token=step+'-'+phase
     if(token===s.shown)return
@@ -82,6 +86,26 @@ const FilmPlayer=(()=>{
     if(!v||+root.dataset.lesson!==id||!inCourse(id))return
     const s={id,root,path:studyPath(),owner:storageKey(),started:false,bucket:-1}
     states.set(v,s)
+    // A WebView may still show the previous chapter for a moment after seeking.
+    // Keep the transport reachable and don't flash a message for fast seeks.
+    const loading=root.querySelector('.film-loading')
+    let pending=0
+    function hideLoading(){
+      clearTimeout(pending)
+      pending=0
+      if(loading.textContent)loading.textContent=''
+    }
+    function showLoading(){
+      if(pending||!root.open||!allowed(v,s))return
+      pending=setTimeout(()=>{
+        pending=0
+        if(!root.open||!allowed(v,s)||v.error||v.paused||(!v.seeking&&v.readyState>=3))return
+        const step=chapter(id,v.currentTime)
+        loading.textContent='正在打开「'+titles[step]+'」…'
+      },420)
+    }
+    v.onwaiting=showLoading
+    v.onplaying=v.oncanplay=hideLoading
     root.querySelector('.film-cover').onclick=()=>launch(0)
     root.querySelector('.film-continue').onclick=()=>{
       if(!root.open||!allowed(v,s))return
@@ -100,9 +124,12 @@ const FilmPlayer=(()=>{
       remember(v)
       moviePrompt(v,id)
     }
-    v.ontimeupdate=v.onseeked=update
+    v.ontimeupdate=update
+    v.onseeked=()=>{if(v.readyState>=2)hideLoading();update()}
     v.onseeking=()=>{
       if(!allowed(v,s))return
+      hideLoading()
+      showLoading()
       root.querySelector('.film-resume')?.remove()
       question(v,false)
       const panel=root.querySelector('.movie-quiz')
@@ -113,8 +140,8 @@ const FilmPlayer=(()=>{
       }
       if(v.currentTime>=lessonChapters[id][3])update()
     }
-    v.onpause=()=>remember(v,true)
-    v.onended=()=>{remember(v,true);update()}
+    v.onpause=()=>{hideLoading();remember(v,true)}
+    v.onended=()=>{hideLoading();remember(v,true);update()}
     v.onplay=()=>{
       if(!root.open||!allowed(v,s)){v.pause();return}
       s.started=true
@@ -124,11 +151,13 @@ const FilmPlayer=(()=>{
       update()
     }
     v.onerror=()=>{
+      hideLoading()
       if(allowed(v,s))question(v,false)
       if(allowed(v,s))root.querySelector('small').textContent='视频暂时无法播放。仍可阅读讲解、听例句和练习。'
     }
     root.ontoggle=()=>{
       if(!root.open){
+        hideLoading()
         remember(v,true)
         root.querySelectorAll('video,audio').forEach(x=>x.pause())
       }else if(allowed(v,s)){
@@ -138,6 +167,7 @@ const FilmPlayer=(()=>{
     }
     function launch(t){
       if(!root.open||!allowed(v,s))return
+      hideLoading()
       root.querySelector('.film-resume')?.remove()
       const panel=root.querySelector('.movie-quiz')
       panel.querySelectorAll('audio').forEach(x=>x.pause())
@@ -149,6 +179,7 @@ const FilmPlayer=(()=>{
       s.started=true
       v.currentTime=t
       render(v,s)
+      showLoading()
       v.play().catch(e=>{if(e.name!=='AbortError'&&allowed(v,s))notice('请点视频播放键继续')})
     }
     for(const b of root.querySelectorAll('[data-step]'))b.onclick=()=>launch(lessonChapters[id][+b.dataset.step]+.04)

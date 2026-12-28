@@ -118,7 +118,7 @@ const LessonResume=(()=>{
     if(r.stage==='first')return '上次停在选词，回到还没答的那句。'
     if(r.stage==='second')return '第一题已完成，接着换个句子练。'
     if(r.stage==='build'&&r.picked.length)return '上次拼到 '+r.picked.length+' / '+r.order.length+' 个词，接着排。'
-    return hasVoice(r.id)?'接着听一听，再拼出这句话。':'接着拼出刚才的例句。'
+    return TileDeck.clip(r.id)?'接着听一听，再拼出这句话。':'接着拼出刚才的例句。'
   }
   const action=(r,op='open')=>"LessonResume."+op+"("+r.id+",'"+r.ref+"')"
   function task(r){
@@ -136,7 +136,7 @@ const LessonResume=(()=>{
     if(r.stage==='first')return quiz(id,false,r)
     consolidation={id,next:onwardStep(id),journey:j,item:r.item}
     if(r.stage==='second')return consolidationQuestion(r.order)
-    const title='巩固 · '+(hasVoice(id)?'听音':'凭记忆')+'拼句'
+    const title='巩固 · '+(TileDeck.clip(id)?'听音':'凭记忆')+'拼句'
     if(r.stage==='recall')return buildStep(title,id,finishConsolidation,undefined,j)
     buildSentence(title,id,finishConsolidation,true,undefined,j,r)
   }

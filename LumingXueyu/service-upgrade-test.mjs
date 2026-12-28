@@ -18,7 +18,8 @@ const sources={
   '2a1890229cc0de7ada598fd123d0d69ac48ccfcd28394dd40dd03993941e7c89':[14,'1.0.41'],
   'a843666478f6fd3e024822ae07764b82e9f95e25429427d8e0fa72582debc285':[15,'1.0.42'],
   'c1ca055044c4b29559001412ac7c586693e55e27a817fd39a93c6b197a67296a':[16,'1.0.43'],
-  'b3194eb8af27e7fc71fcdff9b137bb43023af2f20c509bbb4314104a1beedba3':[17,'1.0.44']
+  'b3194eb8af27e7fc71fcdff9b137bb43023af2f20c509bbb4314104a1beedba3':[17,'1.0.44'],
+  'd6978e25848c94aba653d002075a40b63a74e23c125f5a388892fe4cda291d79':[17,'1.0.45']
 }
 const source=sources[createHash('sha256').update(readFileSync(old)).digest('hex')]
 assert(source,'reference archive mismatch')

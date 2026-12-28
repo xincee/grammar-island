@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.lumingxueyu.preview" android:versionCode="93" android:versionName="1.0.45-preview">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.lumingxueyu.preview" android:versionCode="94" android:versionName="1.0.46-preview">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.RECORD_AUDIO"/>

@@ -11,52 +11,31 @@ function tileWords(sentence) {
   return { words, order, picked: [] }
 }
 // 还没补录音的课、扩展课和自定义语法没有录音，改为看一眼例句后凭记忆拼。
-// graded：这次拼句算进过关。用了提示或第一次没拼对，当天就不算。
-function buildSentence(title, id, done, graded = false, valid, journey, saved) {
+// Record the first build for the existing ledger. Only the mastery check
+// needs a clean build. The two earlier passes are based on choice answers.
+function buildSentence(title,id,done,graded=false,valid,journey,saved) {
   if(!LessonResume.allow(journey))return
-  tiles = { ...tileWords(example(id)), id, done, graded, voiced: hasVoice(id), journey }
+  tiles={...tileWords(example(id)),id,done,graded,voiced:!!TileDeck.clip(id),journey}
   if(saved)Object.assign(tiles,{order:saved.order.slice(),picked:saved.picked.slice()})
-  const { voiced } = tiles
-  box(
-    title,
-    (voiced
-      ? miGuide(false, '我读一遍，你来拼出这句话。') +
-        listeningPlayer(id) +
-        '<small>听一听，按顺序点单词拼出这句话，再点一次可撤回。大写的开头和句末标点会帮你定位。</small>'
-      : '<small>这句没有录音。按记忆依次点单词拼出刚才的例句，再点一次可撤回。</small>') +
-      (meaningOf(id) ? '<p class="typed-ask">' + esc(meaningOf(id)) + '</p>' : '') +
-      '<div id="built" class="puzzle tray" aria-label="已拼的句子"></div><div class="puzzle" id="tiles" aria-label="待选单词"></div>' +
-      '<div class="hint" id="tileClue" role="status">拼好后点「检查」。</div>' +
-      '<div class="row">' +
-      btn('提示一下', 'tileHint()', 'link') +
-      btn('重新排列', 'clearTiles()', 'link') +
-      btn('检查', 'checkTiles()', 'primary') +
-      '</div>',
-  )
+  box(title,TileDeck.view(tiles))
   SetPractice.watch([id],valid)
-  showTiles()
-  if(saved&&u.review?.[id]?.days?.[today()]?.b===0)
-    $('#tileClue').textContent='今天的拼句已用过提示或没一次拼对。可以继续练习，明天再过关。'
+  TileDeck.prepare(tiles)
+  showTiles(!!saved)
 }
-function showTiles() {
-  const { words, order, picked } = tiles
-  $('#built').innerHTML = picked.map((i) => btn(esc(words[i]), 'pickTile(' + i + ')')).join('')
-  $('#tiles').innerHTML = order
-    .filter((i) => !picked.includes(i))
-    .map((i) => btn(esc(words[i]), 'pickTile(' + i + ')'))
-    .join('')
+function showTiles(restored=false) {
+  TileDeck.render(tiles,restored)
   LessonResume.tile(tiles)
 }
 function clearTiles(){
-  if(!LessonResume.allow(tiles.journey))return
+  if(!TileDeck.current(tiles))return
   tiles.picked=[]
   showTiles()
 }
 function pickTile(i) {
-  if(!LessonResume.allow(tiles.journey))return
-  const at = tiles.picked.indexOf(i)
-  if (at < 0) tiles.picked.push(i)
-  else tiles.picked.splice(at, 1)
+  if(!TileDeck.current(tiles)||!tiles.order.includes(i))return
+  const at=tiles.picked.indexOf(i)
+  if(at<0)tiles.picked.push(i)
+  else tiles.picked.splice(at,1)
   showTiles()
 }
 // 按单词内容比较，句中两个相同的词互换位置也算对。
@@ -72,28 +51,26 @@ function gradeTiles(clean) {
   save()
 }
 function tileHint() {
-  if(!LessonResume.allow(tiles.journey))return
-  const n = tilePrefix()
-  if (n === tiles.words.length) return
-  gradeTiles(false)
-  LessonResume.tile(tiles)
-  $('#tileClue').textContent =
-    (n ? '前 ' + n + ' 个词是对的。' : '从开头想起。') + '下一个词是 ' + tiles.words[n] + (tiles.graded ? '（用了提示，这次拼句不算过关）' : '')
-}
-function checkTiles() {
-  if(tiles.complete||!LessonResume.allow(tiles.journey))return
-  const { words, picked } = tiles
-  if (picked.length !== words.length) {
-    $('#tileClue').textContent = '还有单词没放进句子。'
-    return
-  }
-  const n = tilePrefix()
-  if (n < words.length) {
+  if(!TileDeck.current(tiles))return
+  const n=tilePrefix()
+  if(n<tiles.words.length){
     gradeTiles(false)
     LessonResume.tile(tiles)
-    $('#tileClue').textContent =
-      (n ? '前 ' + n + ' 个词是对的，' : '') + '从第 ' + (n + 1) + ' 个词起再' + (tiles.voiced ? '听一听' : '想一想') + '。'
+  }
+  TileDeck.showIssue(tiles,n,true)
+}
+function checkTiles() {
+  if(!TileDeck.current(tiles))return
+  const {words,picked}=tiles
+  if(picked.length!==words.length){
+    $('#tileClue').textContent='还差 '+(words.length-picked.length)+' 个词，拼完整再检查。'
     return
+  }
+  const n=tilePrefix()
+  if(n<words.length){
+    gradeTiles(false)
+    LessonResume.tile(tiles)
+    return TileDeck.showIssue(tiles,n,false)
   }
   tiles.complete=true
   gradeTiles(true)
@@ -105,19 +82,19 @@ function checkTiles() {
 // 课后巩固：换一道题 + 拼出例句。和课后第一题合起来，就是一次完整的过关。
 let consolidation
 const hasPractice = (id) => id < 1000 && !!(variants[id] || extraVariants[id - 100])
-// 能拆成词块的英文例句才用来拼句；拼不了的自建课只看答题。
+// 能拆成词块的英西语例句才用来拼句；拼不了的自建课只看答题。
 const tileable = (s, es) =>
   (es ? /^[¿¡]?[\p{L}][\p{L}0-9 ,;:¿?¡!.-]*[.?!]$/u : /^[A-Za-z][A-Za-z0-9’' ,;:-]*[.?!]$/).test(s) && s.split(' ').length >= 3 && s.split(' ').length <= 14
 const canRecall = (id) => !hasPractice(id) && tileable(example(id), tongue(id) === 'es')
 function startRecall(id, next, journey) {
   consolidation = { id, next, journey }
-  buildStep('巩固 · 凭记忆拼句', id, finishConsolidation,undefined,journey)
+  buildStep(TileDeck.clip(id)?'巩固 · 听音拼句':'巩固 · 凭记忆拼句', id, finishConsolidation,undefined,journey)
 }
 // 有录音的听音拼句；没有录音的先看一眼，再凭记忆拼。
 let recallStep
 function buildStep(title, id, done, valid, journey) {
   if(!LessonResume.allow(journey))return
-  if (hasVoice(id)) return buildSentence(title, id, done, true, valid,journey)
+  if (TileDeck.clip(id)) return buildSentence(title, id, done, true, valid,journey)
   recallStep = () => buildSentence(title, id, done, true, valid,journey)
   box(
     '记住例句',
@@ -177,7 +154,7 @@ async function consolidationAnswer(i) {
       btn(
         ok ? '下一步：拼一句' : '再选一次',
         ok
-          ? "buildStep('巩固 2 / 2 · " + (hasVoice(c.id) ? '听音' : '凭记忆') + "拼句'," + c.id + ',finishConsolidation,undefined,consolidation.journey)'
+          ? "buildStep('巩固 2 / 2 · " + (TileDeck.clip(c.id) ? '听音' : '凭记忆') + "拼句'," + c.id + ',finishConsolidation,undefined,consolidation.journey)'
           : 'consolidationQuestion()',
         'primary',
       ),

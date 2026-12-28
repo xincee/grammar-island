@@ -31,6 +31,11 @@ function reviewQueue() {
   examQuestion()
 }
 const shortDay = (day) => Number(day.slice(5, 7)) + ' 月 ' + Number(day.slice(8)) + ' 日'
+// Describe the actual next action. A learner may be practicing after a miss,
+// a hint, or an earlier pass, none of which guarantees another pass today.
+function practiceLabel(id) {
+  return hasPractice(id)?'换个句子练，再拼一句':'拼一句，巩固一下'
+}
 // 做完以后用一句话说清离「已掌握」还差什么。
 function passNote(id) {
   const s = IslandMastery.fold(u, id),
@@ -39,8 +44,8 @@ function passNote(id) {
     when = next && next > today() ? shortDay(next) : ''
   if (!left)
     return u.review[id].days[today()].w
-      ? '今天答错过，不算过关。明天再来，从第一次重新算。'
-      : '拼句没有一次拼对，今天不算过关。明天再试。'
+      ? '今天答错过，先把这句练熟。明天可以重新过关。'
+      : '拼句用过提示或顺序不对，今天先练熟，明天再过关。'
   if (s.stage === IslandMastery.PASSES)
     return (
       (s.last === today() && !s.checks ? '三个不同的日子都过关了，已掌握。' : '已掌握。') +
@@ -49,7 +54,7 @@ function passNote(id) {
   if (s.last === today())
     return '今天过关了，这是第 ' + s.stage + ' 次，一共要 ' + IslandMastery.PASSES + ' 次。' + when + '再来。'
   if (s.stage && when) return '今天是加练，答对不多算一次。' + when + '再来考。'
-  if (!reviewSteps(id).length) return '今天的题都看过答案了，明天再来过关。'
+  if (!reviewSteps(id).length) return '今天剩下的新题不够过关了，明天再来试试。'
   return (
     '今天还差' +
     [left.questions ? ' ' + left.questions + ' 道题' : '', left.build ? '拼一句话' : ''].filter(Boolean).join('和') +

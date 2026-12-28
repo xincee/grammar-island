@@ -13,7 +13,7 @@ const statusStrip = (counts) =>
   '</div>'
 const workCount = () =>
   account?.role === 'student' && pendingWork.owner === account.id ? pendingWork.count : 0
-const nextLesson = () => desk().plan.map(get).find((x) => x && !finished(x) && statusOf(x.id) !== 2)
+const nextLesson = () => DayVoyage.readDay().next
 
 // ---- 整页和形象，首页、课程页、单元里的页都用 ----
 // 返回时做什么；null 表示现在是导航里的页面，不是整页。
@@ -202,10 +202,12 @@ async function playLine(button) {
 
 // ---- 下一件事 ----
 // 自己在「调整计划」里挑过课，或选了随机推荐：先照自己的计划学，不照单元顺序。
-function ownPlan() {
-  const left = desk().plan.map(get).filter((x) => x && !u.done[x.id]),
-    fresh = freshLessons()
-  return left.some((x, n) => fresh[n] !== x)
+function ownPlan(next=nextLesson(),step=unitNext()) {
+  if (!next) return false
+  if (u.done[next.id] || step?.kind==='lesson'&&step.id!==next.id) return true
+  const left=DayVoyage.readDay().list.filter(x=>!DayVoyage.learned(x))
+  const fresh=freshLessons()
+  return left.some((x,n)=>fresh[n]!==x)
 }
 // 做完一课以后接着做什么：[按钮文字, 执行的代码]。
 function onwardStep(id) {
@@ -214,17 +216,18 @@ function onwardStep(id) {
       next = pending(k)[0]
     return next ? ['下一关', 'learn(' + next.id + ')'] : ['进入拼句关', 'chapter(' + k + ')']
   }
-  const step = !ownPlan() && unitNext(lesson.from === 'unit' ? unitNow() : undefined),
-    next = nextLesson()
-  if (step) return [step.label, step.run]
+  const end=DayVoyage.follow(id)
+  if(end)return end
+  const step=unitNext(lesson.from === 'unit' ? unitNow() : undefined),next=nextLesson()
+  if (step&&!ownPlan(next,step)) return [step.label, step.run]
   return next ? ['下一课 · ' + next.v[0], 'learn(' + next.id + ')'] : ['完成学习', 'stepBack()']
 }
 // 顺序固定：没交的作业，学了一半的课，到期的复习，单元里的下一件。
 // [小字, 标题, 说明, 按钮, 执行的代码, 俊毅说的话]
-function todayTask(home) {
+function todayTask(home,day=DayVoyage.readDay()) {
   const work = workCount(),
     due = dueList(),
-    next = nextLesson(),
+    next = day.next,
     bookmark = LessonResume.readPoint(),
     half = halfLesson()
   if (work) return ['先做这件事', '交老师的作业', '还有 ' + work + ' 题没交。', '去做作业', 'relations()', '先交作业，再学新的。']
@@ -233,9 +236,16 @@ function todayTask(home) {
   if (due.length > REVIEW_ROUND)
     return ['先做这件事', '复习 ' + due.length + ' 个知识点', '不用一次做完。先做 ' + REVIEW_ROUND + ' 个，约 ' + due.slice(0, REVIEW_ROUND).flatMap((x) => reviewSteps(x.id)).length + ' 道题。', '开始复习', 'reviewQueue()', '先做 ' + REVIEW_ROUND + ' 个就好。']
   if (due.length) return ['先做这件事', '复习 ' + due.length + ' 个知识点', '到日子了，看看还会不会。', '开始复习', 'reviewQueue()', '先复习，再学新的。']
-  if (next && !u.done[next.id] && ownPlan())
-    return ['你自己排的计划', '学新课 · ' + next.v[0], '先看讲解，再做两道题、拼一句话。', '开始学习', 'learn(' + next.id + ')', '照你的计划来。']
-  if (home?.next) return [routeNames[home.path] + '路线 · 第 ' + home.no + ' 单元', home.title, home.can, home.next.label, home.next.run, home.say]
+  if(day.complete&&!staffAccount())return DayVoyage.arrived(day)
+  if (next && ownPlan(next,home?.next)) {
+    const review=!!u.done[next.id]
+    return ['今天的计划', next.v[0], review?'先回想例句，再试一道题。':'先看例句，再试一道题。', review?'再练一遍':'开始学习', 'learn(' + next.id + ')', '按你的节奏来。']
+  }
+  if (home?.next) {
+    const left=day.list.length-day.done.length
+    const words=home.next.kind==='lesson'&&left?(day.done.length?'今天还剩 ':'今天先学 ')+left+' 课。':home.say
+    return [routeNames[home.path] + '路线 · 第 ' + home.no + ' 单元', home.title, home.can, home.next.label, home.next.run, words]
+  }
   // 小学路线学完就停在复习；自己另外挑了没学过的课时照常往下走。
   if (routeDone() && !(next && !u.done[next.id]))
     return ['小学路线', '今天的任务做完了', '小学路线的 ' + childOrder.length + ' 课都学过了，到日子再复习。', '去全部课程看看', 'go(1)', '新课都学过啦！']
@@ -264,10 +274,10 @@ const dutyCard = (name, title, note, action, run) =>
   '<section class="duty">' + artOf(name) + '<div><h2>' + title + '</h2><p>' + note + '</p></div>' + btn(action + icon('next'), run, 'link') + '</section>'
 function islandHome() {
   const home = unitHome(),
-    [kicker, title, note, action, run, words, park] = todayTask(home),
+    day=DayVoyage.readDay(),
+    [kicker, title, note, action, run, words, park] = todayTask(home,day),
     work = workCount(),
     due = dueList(),
-    list = desk().plan.map(get).filter(Boolean),
     counts = statusCounts(),
     es = nowLang() === 'es',
     fresh = nowLang() === 'en' && !u.placement && !done().length && !staffAccount(),
@@ -285,13 +295,13 @@ function islandHome() {
     (account?.role==='student'?'<div data-safety-slot>'+IslandSafety.entry(cache?.safety,true)+'</div>':'') +
     (cache.notice ? info(cache.notice) : '') +
     '<section class="today-now"><div class="sea">' +
-    HarborArt.banner(0) +
+    (day.complete && run==='DayVoyage.open()' ? DayVoyage.dusk() : HarborArt.banner(0)) +
     '<div class="boat">' +
     artOf('俊毅') +
     HarborArt.skiff().replace('<svg ', '<svg aria-hidden="true" ') +
     '</div><p class="say">' +
     esc(words).replace(/^(.{2,9}，)(.{2,9})$/, '$1<br>$2') +
-    '</p></div><div class="now-in"><small>' +
+    '</p></div><div class="now-in">' + DayVoyage.strip(day) + '<small>' +
     esc(kicker) +
     '</small><h1>' +
     esc(title) +
@@ -301,9 +311,8 @@ function islandHome() {
     btn(esc(action), run, 'primary go') +
     (park ? btn('先按原计划学',park,'lesson-park link') : fresh ? btn(lensSymbol()+'第一次学？先看懂一句话', 'lensPrimer()', 'lens-first') : '') +
     '</div></section>' +
-    (work ? dutyCard('梦颖', '老师作业', '还有 ' + work + ' 题没交。', '去做', 'relations()') : '') +
     (feedbackCount()?dutyCard('梦颖','老师反馈','还有 '+feedbackCount()+' 条作业建议没读。','看反馈','myFeedback()'):'') +
-    (due.length
+    (due.length&&run!=='reviewQueue()'
       ? dutyCard('章意', '今天要复习', due.length + ' 个：' + esc(due.slice(0, 3).map((x) => x.v[0]).join('、')) + (due.length > 3 ? ' 等' : ''), '复习', 'reviewQueue()')
       : '') +
     (es?'':'<div id="lab-reminder">'+labReminder()+'</div>') +
@@ -333,17 +342,6 @@ function islandHome() {
     (u.goal ? '<span>本周 <b>' + weekDone() + ' / ' + u.goal + '</b> 天</span>' : '') +
     '</p>' +
     syncBadge() +
-    '<details class="day-plan"><summary>今天的新课 <b>' +
-    list.filter(finished).length +
-    ' / ' +
-    list.length +
-    '</b>' +
-    icon('next') +
-    '</summary><div class="today-lessons">' +
-    (list
-      .map((x) => '<button onclick="learn(' + x.id + ')"><span class="grow">' + esc(x.v[0]) + '</span>' + stateTag(statusOf(x.id)) + icon(finished(x) ? 'check' : 'next') + '</button>')
-      .join('') || (routeDone() ? '<p>小学路线的 ' + childOrder.length + ' 课都学过了。想多学可以去全部课程点开。</p>' : '<p>请先添加语法点。</p>')) +
-    '</div></details>' +
     btn('调整计划', 'settings()', 'link') +
     '</div></div>'
   )

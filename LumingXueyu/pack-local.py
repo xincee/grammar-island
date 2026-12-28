@@ -12,7 +12,7 @@ offline-tests/node_modules/playwright offline-tests/node_modules/playwright-core
 Dockerfile .dockerignore .gitignore compose.yaml package.json package-lock.json
 server.mjs operations.mjs insights.mjs faculty.mjs assignments.mjs work-feedback.mjs database-write.mjs backup.mjs arena.mjs community.mjs teaching.mjs quiet-time.mjs schema-upgrade.mjs schema.sql snapshot.mjs
 payments.mjs billing.mjs refunds.mjs portfolio.mjs crew.mjs schools.mjs seed.json
-coach-test.cjs lesson-set-test.mjs lesson-set-ui.mjs lesson-resume-test.cjs relay-test.cjs
+coach-test.cjs lesson-set-test.mjs lesson-set-ui.mjs lesson-resume-test.cjs day-voyage-test.cjs relay-test.cjs
 continuity-test.mjs billing-test.mjs billing-ui.mjs community-test.mjs community-ui.mjs teaching-test.mjs teaching-ui.mjs quiet-test.mjs quiet-ui.mjs start-test.mjs start-ui.mjs order-volume-test.mjs assignment-test.mjs assignment-ui.mjs feedback-test.mjs classwork-scale.mjs service-upgrade-test.mjs connect-test.mjs storage-test.mjs test-local.cjs verify-container.sh local-preview.mjs
 启动鹿鸣学语.command 本地体验.md 开发验收.md README.md
 """.split()
@@ -119,6 +119,7 @@ def check_extracted(folder):
     run('start-test.mjs','--browser')
     run('relay-test.cjs')
     run('lesson-resume-test.cjs')
+    run('day-voyage-test.cjs')
     run('order-volume-test.mjs')
     run('continuity-test.mjs','--browser')
     run('--input-type=module','-e',"""
