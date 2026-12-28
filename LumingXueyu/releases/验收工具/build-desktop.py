@@ -48,7 +48,8 @@ verify_files=[
     'qa/review-'+tag+'.txt','qa/class-test.log','qa/clean-build-'+tag+'.log','qa/hub-test.log',
     'qa/billing-quote.png','qa/billing-pending.png','qa/billing-expired.png',
     'qa/billing-underage.png','qa/billing-manager.png',
-    'qa/hub-start.png',
+    'qa/hub-start.png','qa/hub-relay.png','qa/android-emulator-'+tag+'.json',
+    'qa/relay-play.png','qa/relay-reveal.png','qa/resume-home.png','qa/resume-tiles.png',
     'qa/start-intro.png','qa/start-question.png','qa/start-result.png','qa/start-reason.png',
     'qa/start-roles.png','qa/start-plan.png','qa/start-history.png',
     'qa/hub-quiet.png',
@@ -101,7 +102,7 @@ def add(archive,key,data,mode=0o600):
     require(path.suffix not in {'.p12','.pem','.keystore','.jks','.key','.sqlite','.db','.db-wal','.db-shm','.aab','.idsig'},key)
     if path.suffix=='.apk':require(key=='可分享/'+learner,key)
     if path.suffix=='.zip':raise ValueError('No nested archives')
-    entry=ZipInfo(name+'/'+key,(2026,12,26,0,0,0))
+    entry=ZipInfo(name+'/'+key,(2026,12,28,0,0,0))
     entry.create_system=3
     entry.external_attr=(stat.S_IFREG|mode)<<16
     entry.compress_type=ZIP_STORED if path.suffix in {'.m4a','.mp4','.apk','.png'} else ZIP_DEFLATED
@@ -153,6 +154,8 @@ with tempfile.TemporaryDirectory(dir=release,prefix='.internal-staging-') as sta
     call(['node','teaching-test.mjs','--browser'],project)
     call(['node','quiet-test.mjs','--browser'],project)
     call(['node','start-test.mjs','--browser'],project)
+    call(['node','relay-test.cjs'],project)
+    call(['node','lesson-resume-test.cjs'],project)
     call(['node','releases/验收工具/test-start-scale.mjs'],project)
     call(['node','releases/验收工具/test-quiet-interactions.mjs'],project)
     call(['node','order-volume-test.mjs'],project)

@@ -108,7 +108,7 @@ def build():
         transfer_source=os.environ.get('GUEST_TEST_APK') or (prior[0] if prior else learner)
         run('node','guest-move-test.cjs',transfer_source,learner)
         upgraded=[]
-        for baseline in ('35','37','39','40','41','42','43'):
+        for baseline in ('35','37','39','40','41','42','43','44'):
             reference=DEST/('LumingXueyu-1.0.'+baseline+'-local-private.zip')
             if reference.is_file():
                 run('node','service-upgrade-test.mjs',reference)

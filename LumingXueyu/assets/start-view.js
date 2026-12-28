@@ -36,6 +36,7 @@ const StartView=(()=>{
   }
   function abandon(){
     if(!room)return
+    StartRelay.stop()
     room.root.onclick=null
     room.root.onchange=null
     room=null
@@ -62,6 +63,7 @@ const StartView=(()=>{
   }
   function paint(s,state,html){
     if(!s||room!==s)return
+    StartRelay.stop()
     s.root.onchange=null
     s.root.dataset.screen=state
     s.root.innerHTML=html
@@ -269,6 +271,7 @@ const StartView=(()=>{
         current&&tip?.add.length?button('preview',tip.change?'预览今天的新计划':'查看今天的计划','st-primary'):
         current&&tip?.held.length?'<p class="st-note">今天已完成的课都保留了，不再加课。</p>':'')+
       button('answers',`逐题看解析 · ${r.list.length} 题`,'st-secondary')+
+      StartRelay.entry(r)+
       (current&&next!=null?lessonButton(next):'')+
       (!peek?button('keep',current?'保留原计划，返回':'返回记录','st-link'):'')+
       `<div class="st-stops"><h4>四站回看</h4>${r.stations.map((group,i)=>{
@@ -278,9 +281,9 @@ const StartView=(()=>{
       (!peek?button('history','查看最近记录','st-link')+button('intro','回到小测','st-link'):'')+
       `<small>勾选「我没把握」后答对，计入猜对。答错和跳过分开显示，不进错题本。</small>`)
   }
-  function answers(s,focus){
+  function answers(s,focus,lineIndex){
     const r=R.report(s.path,s.run)
-    const target=focus!==undefined?r.stations[focus][0].index:r.list.find(x=>!R.yes(x.pick))?.index??0
+    const target=lineIndex??(focus!==undefined?r.stations[focus][0].index:r.list.find(x=>!R.yes(x.pick))?.index??0)
     paint(s,'answers',head('一句一句看明白',titleOf(s.path)+' · '+s.run.day)+button('report','返回结果','st-back')+
       `<div class="st-lines">${r.list.map(x=>{
         const f=example(s,x),answer=R.chosen(x.pick),status=R.category(x.pick),[left,right]=f.prompt.split('___')
@@ -290,13 +293,16 @@ const StartView=(()=>{
           <div class="st-explain">
             <p>${f.cue}</p>
             <p class="st-example" lang="${langOfPath(s.path)}">${esc(left)}<mark>${esc(f.choices[0])}</mark>${esc(right)}</p>
+            ${StartRelay.player(s,x,true)}
+            ${button('relay-begin','盖住原句，听后拼句','st-secondary',`data-line-index="${x.index}"`)}
             <small>${answer===null?'你跳过了这句':'你选了 '+esc(f.choices[answer])} · 正确答案 ${esc(f.choices[0])}</small>
             <div class="st-teacher">${actor(s.data.groups[x.g].teacher)}<span>${s.data.groups[x.g].teacher}老师</span></div>
             <p>${esc(f.why)}</p>${why}
             ${!s.peek?button('lesson','看这堂课 · '+nameOf(x.topic),'st-secondary',`data-topic="${x.topic}"`):''}
           </div></details>`
       }).join('')}</div>`+button('report','返回结果','st-secondary'))
-    if(focus!==undefined||target>0){
+    StartRelay.bind(s)
+    if(focus!==undefined||lineIndex!==undefined||target>0){
       const active=s.root.querySelector('details[data-line][open]>summary')
       active.focus({preventScroll:true});active.scrollIntoView({block:'start'})
     }
@@ -338,6 +344,9 @@ const StartView=(()=>{
     go(0);notice(unit?'已更新学习起点，原有进度保留':'今天的课已排好')
   }
   function action(s,type,control){
+    if(type.startsWith('relay-'))return StartRelay.action(s,type,control,{
+      paint,valid:current,back:n=>n===null?review(s,s.run.key,s.peek):answers(s,undefined,n)
+    })
     switch(type){
       case 'begin':return start(s)
       case 'resume':return start(s,true)

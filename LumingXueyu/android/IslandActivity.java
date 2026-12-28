@@ -120,7 +120,17 @@ public class IslandActivity extends Activity {
   frame.setOnApplyWindowInsetsListener((v,in)->{
    v.setPadding(in.getSystemWindowInsetLeft(),in.getSystemWindowInsetTop(),in.getSystemWindowInsetRight(),in.getSystemWindowInsetBottom());return in;
   });
-  setContentView(frame);w.loadUrl("file:///android_asset/index.html");
+  setContentView(frame);
+  // Android 15 draws the status bar over the light inset above the WebView.
+  // Leave older opaque system bars and device-specific navigation colours alone.
+  if(android.os.Build.VERSION.SDK_INT>=35){
+   frame.setBackgroundColor(0xfff5faf8);
+   WindowInsetsController bars=getWindow().getInsetsController();
+   if(bars!=null)bars.setSystemBarsAppearance(
+     WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+     WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+  }
+  w.loadUrl("file:///android_asset/index.html");
  }
  @Override public void onBackPressed(){
   w.evaluateJavascript("window.islandBack && window.islandBack()",x->{if(!"true".equals(x))finish();});

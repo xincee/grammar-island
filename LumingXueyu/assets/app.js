@@ -453,7 +453,7 @@ function settings() {
 }
 async function setPlan() {
   let ids = [...dlg.querySelectorAll('details input:checked')].map((x) => +x.value)
-  if ($('details').open && !ids.length) return notice('至少选一个语法点')
+  if (dlg.querySelector('details').open && !ids.length) return notice('至少选一个语法点')
   const reminder = requestedAlert()
   if (Number.isNaN(reminder)) return notice('请选择提醒时间')
   if (reminder !== null && reminder !== window.IslandReminder.getMinute())
@@ -464,7 +464,7 @@ async function setPlan() {
   desk().focusLevel = $('#focusLevel').value
   u.mute = $('#mute').checked
   plan()
-  if ($('details').open) desk().plan = ids
+  if (dlg.querySelector('details').open) desk().plan = ids
   await save()
   go(0)
 }
@@ -487,25 +487,37 @@ function lessonBack() {
   from?.back?.()
 }
 let asked
-function peek() {
-  if (!asked) return
+const lessonQuestions = new WeakMap()
+function peek(source) {
+  if (!asked || (source && (!source.open || !dlg.contains(source)))) return
+  const point=lessonQuestions.get(asked)
+  if(!LessonResume.allow(point?.journey))return
   IslandMastery.see(u, asked.id, keyOf(asked), today())
+  if(point)LessonResume.hinted(point.journey,point.stage,asked)
   save()
 }
-function quiz(id, pk = false) {
+function quiz(id, pk = false, bookmark) {
   // 记住正在答的这道题：中途查过提示的题不算过关，再打开会换一道。
   if(!pk && id>=1000 && !all.some(x=>x.id===id))return SetPractice.stale()
-  asked = pk ? null : question(id)
+  const journey=pk?undefined:LessonResume.begin(id)
+  asked = pk ? null : bookmark?.item || question(id)
   let { v } = pk ? current.q : asked,
-    choices = shuffled([5, 6, 7])
+    choices = bookmark?.order || shuffled([5, 6, 7])
   box(
     pk ? '对战 ' + current.name : '02 用一用',
     `${pk ? '<small>限时 30 秒，答得越快分数越高</small>' : sayBox('梦颖', '先读完整句，再选。')}<h2>${said(v[4])}</h2>${choices.map((i) => btn(esc(v[i]), pk ? 'submitPK(' + i + ')' : 'answer(' + id + ',' + i + ')', 'option')).join('')}${pk ? '' : inlineTerms(v, true)}`,
   )
   if(!pk)SetPractice.watch([id])
+  if(journey){
+    lessonQuestions.set(asked,{journey,stage:'first'})
+    LessonResume.choice(journey,'first',asked,choices)
+  }
 }
 async function answer(id, i) {
   if(SetPractice.changed())return
+  const point=lessonQuestions.get(asked),journey=point?.journey
+  if(point&&(point.stage!=='first'||journey.id!==id||!LessonResume.allow(journey)))return
+  if(!asked&&insideBack===lessonBack&&lesson.id===id&&id<1000)return
   if(id>=1000 && (!asked || asked.id!==id || !questionByKey(id,asked.q))){
     go(1)
     return notice('这一题已更新，请重新选择。')
@@ -533,9 +545,12 @@ async function answer(id, i) {
     `${ok ? '<div class="rewardArt">' + junyi() + '</div>' : guide(2)}<strong>${earn ? '获得 ' + earn + ' 积分' : '正确答案 · ' + esc(x.v[5])}</strong>${choiceHelp(x.v, i)}<blockquote>${solved(x.v)}</blockquote>${FilmPlayer.reply(x)}${fullReason(x.v[8], choiceHelp(x.v, i))}${ok ? '' : mendNote(id, keyOf(x))}${info(passNote(id))}${id>=1000 ? SetPractice.onward(id) : ''}${inlineTerms(x.v)}${more ? '<button class="primary" id="consolidate">再练' + (hasPractice(id) ? '两步' : '一步') + '，完成今天的过关</button>' : ''}${btn(esc(onward[0]), onward[1], more ? 'link' : 'primary')}${btn('返回', 'stepBack()', 'link')}`,
   )
   SetPractice.watch([id])
+  LessonResume.afterFirst(journey,x,ok,more)
   if (more)
-    $('#consolidate').onclick = () =>
-      hasPractice(id) ? startConsolidation(id, x.v[4], onward) : startRecall(id, onward)
+    $('#consolidate').onclick = () => {
+      if(!LessonResume.allow(journey))return
+      hasPractice(id) ? startConsolidation(id, x.v[4], onward,journey) : startRecall(id, onward,journey)
+    }
   goBehind()
   await save()
 }
@@ -575,10 +590,14 @@ function filterList() {
     $('#results').innerHTML = '<section>' + (rows(list) || (choice?'这里还没有匹配的自评。点「全部」后，可以在课名旁点「自评」做标记。':'暂无匹配的语法点')) + '</section>'
     return
   }
-  openLevels ??= [currentLevel()]
+  const scope = libraryScope()
+  if (openScope !== scope || !openLevels) {
+    openLevels = [currentLevel()]
+    openScope = scope
+  }
   const fold = (key, head, items, foot = '') =>
     items.length
-      ? `<details class="level-group" ${openLevels.includes(key) ? 'open' : ''} ontoggle="keepLevel('${key}',this.open)"><summary>${head}<span>${items.length} 课 · 已掌握 ${items.filter((x) => statusOf(x.id) === 2).length}</span></summary>${rows(items)}${foot}</details>`
+      ? `<details class="level-group" data-level="${esc(key)}" ${openLevels.includes(key) ? 'open' : ''}><summary>${head}<span>${items.length} 课 · 已掌握 ${items.filter((x) => statusOf(x.id) === 2).length}</span></summary>${rows(items)}${foot}</details>`
       : ''
   const rest = list.filter((x) => !placed.has(x.id)),
     others = (es ? [...spanishStages, '自定义'] : levels).map((l) => fold(l, `<b>${l}</b>`, rest.filter((x) => shelf(x) === l))).join('')
@@ -592,9 +611,10 @@ function filterList() {
     : others
   $('#others').innerHTML = units.length && others ? '<h2>其他课</h2>' + others : ''
 }
-let openLevels
+let openLevels, openScope
+const libraryScope = () => storageKey() + '|' + studyPath()
 const currentLevel = () => {
-  const x = desk().plan.map(get).find((x) => x && !finished(x)),
+  const x = (desk().plan || []).map(get).find((x) => x && !finished(x)),
     unit = routeUnits().find((y) => y.lessons.includes(x?.id))
   if (unit) return unit.id
   if (nowLang() === 'es') return x?.id < 1000 ? x.v[1] : spanishStages[0]
@@ -602,9 +622,14 @@ const currentLevel = () => {
 }
 // 当前语种有课的级别。英语四级都有。
 const levelsHere = () => (nowLang() === 'es' ? levels.filter((l) => all.some((x) => x.level === l)) : levels)
-function keepLevel(level, open) {
-  openLevels = openLevels.filter((l) => l !== level).concat(open ? [level] : [])
-}
+// toggle is queued. A discarded <details> can fire after a search, language
+// switch or profile refresh. Only listen on the live course list.
+main.addEventListener('toggle', ({target}) => {
+  if (!target.matches('details.level-group[data-level]') || page !== 1 ||
+      !openLevels || openScope !== libraryScope()) return
+  const level = target.dataset.level
+  openLevels = openLevels.filter(l => l !== level).concat(target.open ? [level] : [])
+}, true)
 function edit(id) {
   const old = u.custom.find(x=>x.id===id)
   if(id!==undefined&&!old)return notice('这堂课已在其他设备删除，请刷新课程。')
@@ -847,7 +872,7 @@ function switchAge(i, path) {
   if (route !== studyPath()) {
     clearWorkRoute()
     openLevels = undefined
-    const kept = desk().plan.filter((id) => all.some(x => x.id === id) && finished(get(id)))
+    const kept = (desk().plan || []).filter((id) => all.some(x => x.id === id) && finished(get(id)))
     plan()
     desk().plan = [...new Set([...kept, ...desk().plan])].slice(0, u.count)
   }

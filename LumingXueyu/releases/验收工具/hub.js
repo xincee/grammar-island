@@ -6,6 +6,7 @@ const picks=letters.map((_,i)=>el('pick'+i))
 const msg=el('message')
 let index=0,player=null,active=-1,timer=null,slow=false
 let heard,shown,answered
+let stopStationAudio=()=>{}
 function wave(levels){
   const s=document.createElementNS('http://www.w3.org/2000/svg','path')
   const values=levels.match(/.{1,2}/g)
@@ -35,6 +36,7 @@ function prompt(){
     heard.some(Boolean)?'再听完 '+letters[heard.indexOf(false)]+'，就可以选择了。':'先听完 A 和 B，再选一句。'
 }
 function stop(){
+  stopStationAudio()
   const old=player
   player=null
   active=-1

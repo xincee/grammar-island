@@ -1,0 +1,233 @@
+// Synthetic local results. No accounts, microphones or external network.
+const assert=require('node:assert/strict')
+const {createHash}=require('node:crypto')
+const {readFileSync,readdirSync}=require('node:fs')
+const {join}=require('node:path')
+const {pathToFileURL}=require('node:url')
+const {chromium}=require('./offline-tests/node_modules/playwright')
+const launch=require('./chrome-audio.cjs')
+const book=require('./assets/start-cards.js')
+const R=require('./assets/start-map.js')
+const V=require('./assets/start-voices.js')
+const chunks=require('./assets/start-phrases.js')
+const assets=join(__dirname,'assets')
+const clips=JSON.parse(readFileSync(join(assets,'start-clips.js'),'utf8').replace(/^const StartClips=/,''))
+const names=Object.keys(V.tasks(book)).sort()
+assert.equal(names.length,120)
+assert.deepEqual(names,Object.keys(clips).sort())
+assert.deepEqual(names,readdirSync(assets).filter(n=>/^start-.*\.m4a$/.test(n)).sort())
+for(const path of R.paths){
+  book[path].groups.forEach((group,g)=>group.cards.forEach((card,branch)=>card.forms.forEach((f,form)=>{
+    const file=V.file(path,g,branch,form),clip=clips[file],parts=chunks(path,{g,branch},form)
+    assert.equal(new Set(parts).size,parts.length)
+    assert.ok(parts.length>=2&&parts.length<=6&&parts.every(x=>!!x.trim()&&x===x.trim()))
+    assert.equal(parts.join(' '),V.line(f),file)
+    assert.equal(clip.text,V.line(f),file)
+    assert.equal(createHash('sha256').update(readFileSync(join(assets,file))).digest('hex'),clip.digest,file)
+    assert.match(clip.levels,/^[0-9a-f]{11,300}$/)
+    assert.ok(clip.levels.includes('0')&&clip.levels.includes('f'))
+  })))
+}
+console.log('PASS relay · 120 recordings match two forms, 5 routes, 60 cards, chunks, waveforms and digests')
+
+async function test(){
+  const b=await chromium.launch(launch),issues=[]
+  try{
+    const p=await b.newPage({offline:true,viewport:{width:390,height:844},locale:'zh-CN',timezoneId:'Asia/Shanghai'})
+    p.setDefaultTimeout(5500)
+    p.on('pageerror',e=>{issues.push(e.message);console.error(e.stack)})
+    p.on('request',req=>{if(/^https?:/.test(req.url()))issues.push(req.url())})
+    p.on('dialog',e=>{issues.push(e.message());e.dismiss()})
+    await p.goto(pathToFileURL(join(assets,'index.html')).href)
+    await p.waitForFunction(()=>typeof u!=='undefined'&&u)
+    const shots=process.env.RELAY_SHOTS
+    const shot=async name=>{if(shots)await p.screenshot({path:join(shots,'relay-'+name+'.png')})}
+    const state=()=>p.locator('#start-body').getAttribute('data-screen')
+    const control=key=>p.locator('#start-body [data-start="'+key+'"]')
+    const click=key=>control(key).first().click()
+    const snapshot=()=>p.evaluate(()=>JSON.stringify([u,ls.getItem(storageKey())]))
+    const open=async(path,form,picks)=>{
+      const result=await p.evaluate(({path,form,picks})=>{
+        closeBox()
+        u.lang=path==='spanish'?'es':'en'
+        switchAge(path==='primary'?0:['middle','senior'].includes(path)?1:2,['middle','senior'].includes(path)?path:undefined)
+        freshPlan()
+        u.starts={[path]:[{v:1,day:today(),at:Date.now(),form,picks,key:'1-2-3-4'}]}
+        saveDraft(u);go(0)
+        placementIntro()
+        for(const key of ['history','show'])document.querySelector('[data-start="'+key+'"]').click()
+        return studyPath()
+      },{path,form,picks})
+      assert.equal(result,path)
+      assert.equal(await state(),'result')
+      return snapshot()
+    }
+    const layout=async tag=>{
+      for(const [width,height] of [[320,580],[360,690],[405,788],[724,376],[1280,890],[390,844]]){
+        await p.setViewportSize({width,height})
+        const bad=await p.evaluate(()=>{
+          const dlg=document.querySelector('dialog.start-room')
+          const small=[...dlg.querySelectorAll('button,summary')].filter(el=>el.getClientRects().length&&el.getBoundingClientRect().height<43.9)
+          const overflow=[dlg,...dlg.querySelectorAll('.st,.st-radio,.st-radio-head,.st-pieces,.st-assembly,.st-puzzle,.st-reveal,.st-players button,button.st-radio-entry')].filter(el=>el.scrollWidth>el.clientWidth+1)
+          if(document.documentElement.scrollWidth>innerWidth+1)overflow.push(document.body)
+          return {small:small.map(n=>n.textContent),overflow:overflow.map(n=>n.className)}
+        })
+        assert.deepEqual(bad,{small:[],overflow:[]},tag+' '+width+' '+JSON.stringify(bad))
+      }
+    }
+    await p.evaluate(()=>{closeBox();placementIntro()})
+    await click('begin')
+    assert.equal(await state(),'question')
+    assert.equal(await p.locator('.st-radio, [data-start^=relay-]').count(),0)
+    const base=await open('primary',0,'1300--11')
+    await layout('result')
+    await shot('result')
+    await click('answers')
+    await layout('answers')
+    await shot('answers')
+    const now=()=>p.evaluate(()=>[...document.querySelectorAll('#start-body audio')].filter(x=>!x.paused||x.hasAttribute('src')).length)
+    const started=rate=>p.waitForFunction(rate=>{
+      const a=[...document.querySelectorAll('#start-body audio')].find(x=>!x.paused)
+      return a?.currentTime>.035&&a.playbackRate===rate&&a.closest('.st-radio').querySelector('.st-sound .on')
+    },rate)
+    await click('relay-listen')
+    await started(1)
+    await control('relay-listen').nth(1).click()
+    await started(.78)
+    assert.equal(await now(),1)
+    await p.evaluate(()=>{
+      const d=document.querySelector('details[data-line="1"]');d.open=true
+      d.querySelector('[data-rate="1"]').click()
+    })
+    await started(1)
+    assert.equal(await now(),1)
+    await p.evaluate(()=>document.querySelector('details[data-line="1"]').open=false)
+    await p.waitForFunction(()=>!document.querySelector('#start-body audio[src]'))
+    await p.evaluate(()=>{
+      const d=document.querySelector('details[data-line="5"]');d.open=true;d.querySelector('[data-start="relay-begin"]').click()
+    })
+    assert.equal(await state(),'relay')
+    await click('relay-show')
+    assert.equal(await p.locator('.st-puzzle h4').innerText(),'示范原句')
+    assert.equal(await p.locator('.st-puzzle + .st-radio.compact').count(),1)
+    await click('relay-next')
+    assert.equal(await p.locator('details[data-line][open]').getAttribute('data-line'),'5')
+    await click('report')
+    await click('relay-begin')
+    await layout('play')
+    await shot('play')
+    assert.equal(await p.locator('.st-sailing i').count(),6)
+    await click('relay-listen')
+    await started(1)
+    await p.waitForSelector('.st-radio .laomi.speaking')
+    await p.evaluate(()=>pauseIslandMedia())
+    assert.equal(await now(),0)
+    await p.emulateMedia({reducedMotion:'reduce'})
+    await control('relay-listen').nth(1).click()
+    await started(.78)
+    assert.equal(await p.locator('.laomi.speaking').count(),0)
+    await control('relay-listen').nth(1).click()
+    assert.equal(await now(),0)
+    await p.locator('[data-piece="1"]').click()
+    assert.equal(await p.locator('.st-assembly span').count(),0)
+    await p.locator('[data-piece="0"]').press('Enter')
+    assert.equal(await p.locator('.st-assembly span').count(),1)
+    assert.equal(await p.locator('button[data-piece]:focus').count(),1)
+    await shot('pieces')
+    await p.evaluate(()=>{for(const node of [...document.querySelectorAll('[data-piece]:enabled')].sort((a,b)=>a.dataset.piece-b.dataset.piece))node.click()})
+    assert.match(await p.locator('.st-puzzle h4').innerText(),/拼好了/)
+    assert.equal(await p.locator('.st-radio-head h3:focus').count(),1)
+    assert.equal(await p.locator('.st-sailing .past').count(),1)
+    assert.equal(await p.locator('.st-puzzle + .st-radio.compact').count(),1)
+    assert.equal(await p.locator('.st-radio').evaluate(el=>getComputedStyle(el).backgroundImage),'none')
+    await layout('reveal')
+    await shot('reveal')
+    await click('relay-listen')
+    await started(1)
+    const answerTrack=await p.locator('.st-radio audio').elementHandle()
+    await click('relay-again')
+    assert.ok(await answerTrack.evaluate(el=>el.paused&&!el.isConnected))
+    assert.equal(await p.locator('.st-sailing .past').count(),0)
+    assert.equal(await p.locator('.st-puzzle mark').count(),0)
+    assert.equal(await p.locator('.st-assembly span').count(),0)
+    await p.evaluate(()=>{
+      const tap=k=>document.querySelector('[data-start="relay-'+k+'"]').click()
+      for(let i=0;i<6;i++){
+        if(i===1)tap('show')
+        else for(const node of [...document.querySelectorAll('[data-piece]')].sort((a,b)=>a.dataset.piece-b.dataset.piece))node.click()
+        tap('next')
+      }
+    })
+    assert.equal(await state(),'relay-end')
+    await layout('end')
+    await shot('end')
+    await click('relay-retry')
+    assert.equal(await p.locator('.st-sailing i').count(),2)
+    await click('relay-back')
+    assert.equal(await state(),'result')
+    assert.equal(await snapshot(),base)
+    console.log('PASS relay · no early answers, weak items first, assisted retry, one-line return, keyboard, reduced motion, 6 sizes and zero grade writes')
+    const covered=new Set()
+    for(const path of R.paths)for(const form of [0,1]){
+      const before=await open(path,form,'013013013013')
+      await click('answers')
+      const results=await p.evaluate(async()=>{
+        const tap=(node,k)=>node.querySelector('[data-start="relay-'+k+'"]').click()
+        const rows=[]
+        for(let i=0;i<12;i++){
+          const detail=document.querySelector('details[data-line="'+i+'"]')
+          detail.open=true
+          const line=detail.querySelector('.st-example').textContent
+          tap(detail,'begin')
+          const radio=document.querySelector('.st-radio')
+          const nums=[...document.querySelectorAll('[data-piece]')].sort((a,b)=>a.dataset.piece-b.dataset.piece)
+          if(nums.every((n,i)=>n===document.querySelectorAll('[data-piece]')[i]))throw Error('unshuffled')
+          tap(radio,'listen')
+          const a=radio.querySelector('audio')
+          const file=a.getAttribute('src')
+          await new Promise((resolve,reject)=>{
+            const timer=setTimeout(()=>reject(Error('decode timeout '+file)),3500)
+            a.addEventListener('loadedmetadata',()=>{clearTimeout(timer);resolve()},{once:true})
+            a.addEventListener('error',()=>{clearTimeout(timer);reject(Error('decode '+file))},{once:true})
+          })
+          if(Math.abs(a.duration-StartClips[file].levels.length/25)>.15)throw Error('timing '+file)
+          for(const num of nums)num.click()
+          if(line!==StartClips[file].text||line!==document.querySelector('.st-example').textContent)throw Error(file)
+          tap(document,'next')
+          if(!a.paused||a.hasAttribute('src')||!document.querySelector('details[open][data-line="'+i+'"]'))throw Error('return '+file)
+          rows.push(file)
+        }
+        return rows
+      })
+      for(const x of results)covered.add(x)
+      assert.equal(await snapshot(),before)
+      if(path==='spanish'&&form===1){
+        await click('report')
+        await click('relay-begin')
+        await layout('Spanish')
+        await shot('spanish')
+      }
+    }
+    assert.deepEqual([...covered].sort(),names)
+    await open('primary',1,'00000000')
+    await click('relay-begin')
+    assert.equal(await p.locator('.st-sailing i').count(),8)
+    await click('relay-listen')
+    await started(1)
+    await p.waitForFunction(()=>document.querySelector('.st-radio-note')?.textContent.includes('听完了'))
+    assert.equal(await now(),0)
+    await p.evaluate(()=>{ // offline media failure is recoverable
+      const real=HTMLMediaElement.prototype.play
+      HTMLMediaElement.prototype.play=function(){HTMLMediaElement.prototype.play=real;return Promise.reject(Error('no decoder'))}
+    })
+    await click('relay-listen')
+    assert.match(await p.locator('.st-radio-note').innerText(),/重试/)
+    await click('relay-listen')
+    await started(1)
+    await p.evaluate(()=>{window.previousSound=document.querySelector('.st-radio audio');closeBox()})
+    assert.equal(await p.evaluate(()=>window.previousSound.paused&&!window.previousSound.hasAttribute('src')),true)
+    assert.deepEqual(issues,[])
+    console.log('PASS relay · all 120 file URLs decoded offline, 1× / 0.78×, stop on close, background and track changes, completion and playback-failure recovery')
+  }finally{await b.close()}
+}
+test().catch(e=>{console.error(e);process.exitCode=1})

@@ -350,5 +350,13 @@ footer a{margin-left:auto}
 .voy button:is([data-voy=again],[data-voy=go]):not(:disabled){background:var(--lagoon);color:white}
 .voy-reason{background:white;padding:12px;border-radius:14px;border:1px solid #d0e4dc}
 .voy-reason mark{background:#ffefb3;color:#503b05;border-radius:5px}
+.voy-audio,.voy-pieces{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+.voy-audio button{flex:1}
+.voy .voy-audio button:not(:disabled):first-child,.voy .voy-reason button:not(:disabled){background:var(--lagoon);border-color:var(--lagoon);color:white}
+.voy .voy-audio button[aria-pressed=true]:not(:disabled){background:#ffdb84;border-color:#e1b354;color:#59390b}
+.voy .voy-pieces button{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.46;text-align:left}
+.voy .voy-pieces button:not(:disabled){background:#fff9e7;border-color:#ddbd77;color:#52380e}
+.voy .voy-pieces button:disabled{background:#e7f1ed;opacity:1;color:#526863}
+.voy-audio-note:empty{display:none}
 @media(max-width:430px){.voy-path{display:grid;grid-template-columns:1fr}.voy-answers,.voy-next{grid-template-columns:1fr}.voy-cover h3{font-size:17px}}
 @media(forced-colors:active){.voy .voy-answers button[aria-pressed=true]{outline:3px solid Highlight}}

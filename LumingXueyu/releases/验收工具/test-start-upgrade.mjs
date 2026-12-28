@@ -10,16 +10,22 @@ import {chromium} from '../../offline-tests/node_modules/playwright/index.mjs'
 import launch from '../../chrome-audio.cjs'
 const releases=fileURLToPath(new URL('../',import.meta.url))
 const before=resolve(process.argv[3]||join(releases,'可分享/1.0.43/LumingXueyu-1.0.43-preview.apk'))
-const current=resolve(process.argv[2]||join(releases,'可分享/1.0.44/LumingXueyu-1.0.44-preview.apk'))
+const recent=resolve(process.argv[4]||join(releases,'可分享/1.0.44/LumingXueyu-1.0.44-preview.apk'))
+const current=resolve(process.argv[2]||join(releases,'可分享/1.0.45/LumingXueyu-1.0.45-preview.apk'))
 const hash=f=>createHash('sha256').update(readFileSync(f)).digest('hex')
 assert.equal(hash(before),'107d8a68559a42d6474f36c81640c08bfcecc9322762a06e1cced71a2c67d20a')
+assert.equal(hash(recent),'bd89a666d2101fdd51ecdded8e961d31a3b781716ca4535f660ae5b5efc95dc4')
 const browser=await chromium.launch(launch)
 const dir=mkdtempSync(join(tmpdir(),'luming-upgrade-start-'))
 const url=pathToFileURL(join(dir,'assets/index.html')).href
 const errors=[]
 async function run(){
-  const context=await browser.newContext({offline:true,locale:'zh-CN',viewport:{width:320,height:640},reducedMotion:'reduce'})
-  context.on('request',r=>{if(/^https?:/i.test(r.url()))errors.push(r.url().split('?')[0])})
+  const isolated=async()=>{
+    const c=await browser.newContext({offline:true,locale:'zh-CN',viewport:{width:320,height:640},reducedMotion:'reduce'})
+    c.on('request',r=>{if(/^https?:/i.test(r.url()))errors.push(r.url().split('?')[0])})
+    return c
+  }
+  let context=await isolated()
   const load=async apk=>{
     rmSync(join(dir,'assets'),{recursive:true,force:true})
     execFileSync('/usr/bin/unzip',['-q',apk,'assets/*','-d',dir])
@@ -84,8 +90,37 @@ async function run(){
   delete after.starts
   assert.deepEqual(after,prior)
   assert.deepEqual(errors,[])
-  console.log('PASS real 1.0.43 and 1.0.44 assets, previous complete 12-item score and progress unchanged, old incomplete round reported, no automatic route change')
+  console.log('PASS real 1.0.43 and 1.0.45 assets, previous complete 12-item score and progress unchanged, old incomplete round reported, no automatic route change')
   console.log('PASS 320px forced colors, 150 percent text, keyboard, resume after reload and preview cancellation using offline file origin')
+  await context.close()
+  context=await isolated()
+  const latest=await load(recent)
+  const prior44=await latest.evaluate(()=>{
+    switchAge(0);u.mute=true;saveDraft(u)
+    startPlacement()
+    const tap=k=>document.querySelector('[data-start="'+k+'"]').click()
+    for(let i=0;i<8;i++)tap('skip')
+    go(0);startPlacement();tap('skip')
+    return {profile:JSON.stringify(u),draft:read(storageKey()+'|start-primary')}
+  })
+  assert.equal(prior44.draft.picks,'-')
+  await latest.close()
+  const next=await load(current)
+  assert.deepEqual(await next.evaluate(()=>({profile:JSON.stringify(u),draft:read(storageKey()+'|start-primary')})),prior44)
+  await next.evaluate(()=>placementIntro())
+  assert.match(await next.locator('[data-start=resume]').innerText(),/第 2 题/)
+  await next.locator('[data-start=history]').click()
+  await next.locator('[data-start=show]').first().click()
+  await next.locator('[data-start=relay-begin]').click()
+  await next.addStyleTag({content:'#start-body :is(b,button,small,p,h3,h4,span){font-size:22px!important;line-height:1.5!important}'})
+  await next.locator('[data-start=relay-listen]').first().click()
+  await next.waitForFunction(()=>document.querySelector('.st-radio audio')?.currentTime>.03)
+  await next.evaluate(()=>{pauseIslandMedia();for(const button of [...document.querySelectorAll('[data-piece]')].sort((a,b)=>a.dataset.piece-b.dataset.piece))button.click()})
+  assert.equal(await next.locator('.st-example').innerText(),'Junyi and I are ready. We carry the basket.')
+  assert.equal(await next.evaluate(()=>[dlg,...dlg.querySelectorAll('.st-puzzle,.st-radio,.st-reveal')].every(el=>el.scrollWidth<=el.clientWidth+1)),true)
+  assert.equal(await next.evaluate(()=>JSON.stringify(u)),prior44.profile)
+  assert.deepEqual(errors,[])
+  console.log('PASS real 1.0.44 and 1.0.45 assets, placement in progress and history retained, old result now supports offline replay and reconstruction')
   console.log('PASS tested learner SHA-256 '+hash(current))
 }
 try{await run()}finally{await browser.close();rmSync(dir,{recursive:true,force:true})}

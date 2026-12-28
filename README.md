@@ -1,10 +1,10 @@
 # 语法岛 · Grammar Island
 
-## 鹿鸣学语 1.0.44 · 闭源体验版
+## 鹿鸣学语 1.0.45 · 闭源体验版
 
 [新版项目](LumingXueyu/) · [试学步骤](LumingXueyu/本地体验.md) · [开发和测试说明](LumingXueyu/开发验收.md) · [家校演示](LumingXueyu/releases/家校演示/说明.md)
 
-本版增加分路线起点小测，涵盖小学、初中、高中和成人英语以及西班牙语。可以先走完四站再看解析，由学生确认是否调整今天的安排。个人记录与学校授权分开保存。正式付款和收费模型未启用。
+小学、初中、高中、成人英语和西班牙语的起点小测共配有 120 段离线整句示范。答完后可以跟老米老师听一句，把词组拼给俊毅，再看解析。正式课练到一半离开，当天可在原设备接着选词或拼句。个人记录与学校授权分开保存。正式付款和收费模型未启用。
 
 使用 Node.js 24 或更高版本，在仓库根目录运行以下命令，按终端显示的本机地址试学。
 
@@ -20,6 +20,8 @@ npm ci --include=dev --ignore-scripts
 mkdir -p offline-tests/node_modules
 cp -R node_modules/playwright node_modules/playwright-core offline-tests/node_modules/
 npm run test:start
+npm run test:relay
+npm run test:resume
 ~~~
 
 Android 构建需要单独配置 SDK、JDK 和本机签名环境。版本升级回归还需保留对应旧版归档。完整步骤见[项目说明](LumingXueyu/README.md)。

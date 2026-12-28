@@ -1,4 +1,4 @@
-"""Build reading clips or --examples for the lesson comparison player using local models."""
+"""Build unit readings, --examples or --starts using the local speech models."""
 import hashlib, json, math, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 import numpy as np
@@ -8,9 +8,17 @@ from kokoro_onnx import Kokoro
 os.chdir(Path(__file__).resolve().parent)
 folder=Path('assets')
 examples='--examples' in sys.argv[3:]
-manifest=folder/('echo-clips.js' if examples else 'reader-clips.js')
-prefix='const EchoClips=' if examples else 'const ReaderClips='
-if examples:
+starts='--starts' in sys.argv[3:]
+if examples and starts:raise ValueError('Select one collection')
+manifest=folder/('start-clips.js' if starts else 'echo-clips.js' if examples else 'reader-clips.js')
+prefix='const StartClips=' if starts else 'const EchoClips=' if examples else 'const ReaderClips='
+if starts:
+    tasks=json.loads(subprocess.check_output(['node','-e',"""
+const voices=require('./assets/start-voices.js')
+console.log(JSON.stringify(voices.tasks(require('./assets/start-cards.js'))))
+"""]))
+    assert len(tasks)==120
+elif examples:
     tasks=json.loads(subprocess.check_output(['node','-e',"""
 const lib=require('./assets/echo-lines.js'),{lessonNotes}=require('./assets/lesson-notes.js')
 const notes={...lessonNotes,...Object.fromEntries(require('./assets/spanish-data.js').map(x=>[x.id,x.note]))}
@@ -43,6 +51,10 @@ def say(text,lang):
             if line in ("it's",'its'):line="it's"
         if not line.endswith(('.','!','?')):line+='.'
     if not lang.startswith('en'):return line
+    if starts:
+        line=(line.replace('Junyi','June Yee').replace('on 3 May','on the third of May')
+              .replace('2018','twenty eighteen').replace('50%','fifty percent')
+              .replace('8:30','eight thirty'))
     for a,b in [
         ('12 May 1998','the twelfth of May, nineteen ninety-eight'),
         ('9:00 in London, 17:00 in Shanghai','nine o’clock in London, seventeen hundred in Shanghai'),
@@ -81,7 +93,15 @@ def carrier_word(line,voice):
     y[:300]*=np.linspace(0,1,300)
     return np.pad(y,(0,max(0,8400-len(y)))),rate
 def create(tmp,name,line,voice,speed,lang):
-    if short_word(line,lang):samples,rate=carrier_word(line,voice)
+    if starts and line.startswith('"'):
+        # A spoken exchange needs a real turn boundary and two distinct voices.
+        first,reply=re.fullmatch(r'"([^"]+)"\s+"([^"]+)"',line).groups()
+        other='am_michael' if voice=='af_heart' else 'af_heart'
+        a,rate=tts.create(first,voice=voice,speed=speed,lang=lang)
+        b,rate2=tts.create(reply,voice=other,speed=speed,lang=lang)
+        assert rate==rate2 and min(len(a),len(b))>rate*.4
+        samples=np.concatenate((a,np.zeros(round(rate*.29)),b))
+    elif short_word(line,lang):samples,rate=carrier_word(line,voice)
     else:samples,rate=tts.create(line,voice=voice,speed=speed,lang=lang)
     peak=np.max(np.abs(samples))
     if len(samples)/rate>11.4:
@@ -113,6 +133,8 @@ with tempfile.TemporaryDirectory(dir='.') as directory:
     tmp=Path(directory)
     # Start with one sample for each age route so voice choices can be checked immediately.
     demo=['read-'+p+'01-0.m4a' for p in 'kjsae']
+    if starts:
+        demo=['start-'+p+'0-0-0.m4a' for p in 'kjsae']
     if examples:
         demo=['echo-0-0c0-0.m4a','echo-0-0c0-1.m4a','echo-100-0m0-0.m4a','echo-500-0c0-0.m4a','echo-500-0c0-1.m4a']
     order=demo+[name for name in tasks if name not in demo]

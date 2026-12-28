@@ -12,10 +12,18 @@ const version = JSON.parse(read('../package.json')).version.replace(/-preview$/,
 assert.match(version,/^1\.0\.\d+$/)
 const release=JSON.parse(read('release-' + version + '.json'))
 assert.equal(release.version,version+'-preview')
-assert.equal(release.deviceRuntime,'not run')
+assert.equal(release.deviceRuntime,'emulator')
 assert.equal(release.paidServices,'not called')
 assert.equal(release.chromiumAudio,'virtual output')
 const runId = '1' + version.split('.')[2]
+assert.equal(release.emulatorReport,'qa/android-emulator-'+runId+'.json')
+const device=JSON.parse(read(release.emulatorReport))
+assert.ok(device.passed&&device.kind==='emulator'&&device.api>=26&&device.width>0&&device.height>0)
+assert.equal(device.version,version)
+assert.equal(device.apk,'LumingXueyu-'+version+'-device-check.apk')
+assert.equal(device.sha256,release.sha256[device.apk])
+assert.match(device.webView,/^\d+(\.\d+){2,4}$/)
+const emulator='Android API '+device.api+' 模拟器，WebView '+device.webView+'，窗口 '+device.width+' × '+device.height
 const verify = read('verify'+runId+'.log')
 const clean = read('qa/clean-build-'+runId+'.log')
 const kit = 'LumingXueyu-' + version + '-local-private.zip'
@@ -33,8 +41,16 @@ assert.ok(verify.includes('PASS service and learner parity, staged checksums and
 assert.ok(verify.includes('PASS guest transfer '+release.guestTransferTestedFrom+' to '+apk))
 assert.ok(verify.includes('PASS all 133 contextual tasks') && verify.includes('PASS 66 reading units, 706'))
 assert.ok(verify.includes('PASS 281 route sentence checks'))
-assert.deepEqual(release.serviceUpgradesTestedFrom,['1.0.35','1.0.37','1.0.39','1.0.40','1.0.41','1.0.42','1.0.43'])
+assert.deepEqual(release.serviceUpgradesTestedFrom,['1.0.35','1.0.37','1.0.39','1.0.40','1.0.41','1.0.42','1.0.43','1.0.44'])
 for(const expected of [
+  'PASS 1.0.44 service database v17 opened without migration',
+  'PASS independent v17 restore invalidated prior sessions',
+  'PASS notification retry and delayed inbox response',
+  'PASS manual plan · the modal controls',
+  'PASS relay · 120 recordings',
+  'PASS relay · all 120 file URLs',
+  'PASS resume · first and second prompts',
+  'PASS resume · stale tab',
   'PASS 1.0.43 service database v16 upgraded with verified pre-upgrade backup',
   'PASS independent v16 restore invalidated prior sessions',
   'PASS v16 saved family and platform calendars survive upgrade',
@@ -127,7 +143,14 @@ assert.ok(evidence.includes('PASS APK HTTPS family quiet hours'))
 assert.ok(read('qa/class-test.log').includes('PASS family quiet hours remain independent'))
 assert.ok(evidence.includes('PASS APK offline route check, local resume, private answer review on another HTTPS session'))
 const journey=read('qa/start-upgrade-'+runId+'.log')
-assert.ok(journey.includes('PASS real 1.0.43 and 1.0.44 assets'))
+assert.ok(journey.includes('PASS real 1.0.43 and 1.0.45 assets'))
+assert.ok(journey.includes('PASS real 1.0.44 and 1.0.45 assets'))
+assert.ok(evidence.includes('PASS APK second HTTPS session replays placement speech'))
+for(const view of ['relay-play','relay-reveal','resume-home','resume-tiles']){
+  const file=fs.readFileSync(path.join(root,'qa/'+view+'.png'))
+  assert.equal(file.subarray(1,4).toString(),'PNG')
+  assert.deepEqual([file.readUInt32BE(16),file.readUInt32BE(20)],[390,844])
+}
 assert.ok(journey.includes('PASS tested learner SHA-256 '+release.sha256[apk]))
 const scale=read('qa/start-scale-'+runId+'.log')
 assert.ok(scale.includes('PASS 500 synthetic accounts, 500 concurrent revision conflicts'))
@@ -187,7 +210,7 @@ const checkEntries = clean.match(/PASS check payload matches all (\d+) entries/)
 const mediaLog=read('qa/media-'+runId+'.log')
 const filmLog=read('qa/film-apk-'+runId+'.log')
 assert.ok(mediaLog.includes('学员 APK SHA-256 '+release.sha256[apk]))
-assert.ok(mediaLog.includes('PASS 全部 2911 个音频与 72 个视频均可完整解码。'))
+assert.ok(mediaLog.includes('PASS 全部 3031 个音频与 72 个视频均可完整解码。'))
 assert.ok(mediaLog.includes('共 27613 帧'))
 assert.ok(mediaLog.includes('AAC 分段间隔不恒定的影片 0 支'))
 assert.ok(filmLog.includes('PASS signed payload read '+release.sha256[apk]))
@@ -285,6 +308,10 @@ const coverage=[
     '五条路线、120 道独立例题。检查 6,480 条分支、跨端合并和取消排课。另用 500 个虚构账号核对 7,500 份还原记录。',
     '需要教师审校，并用真实学习反馈验证选课建议。仍需在 Android 真机验证重启、跨日和弱网续答。',
     ['6480 complete course paths','first lesson, uncertain choice','offline attempts on independent clients converge','parent, teacher and admin summaries exclude personal placement attempts']],
+  ['听后拼句和本机续学','试答一站，盖住解析，按老米的示范拼回原句。在正式课里放好两个词，退出后从首页接着拼。',
+    '120 个示范与词块逐句对应。核对慢速、后台停止、同题顺序、跨日、档案切换和不重复计分。独立验收包也在 '+emulator+' 通过重载检查。',
+    '仍需由教师审听。用不同品牌手机检查扬声器、耳机切换、后台回收和大字号。',
+    ['relay · 120 recordings','relay · no early answers','relay · all 120 file URLs','resume · first and second prompts','resume · revealed questions','resume · route/age','resume · stale tab']],
   ['家庭休息时段','家长为小雨添加一段跨夜安排。到孩子端核对合并后的一周，再看看子木的安排。',
     '逐分钟核对三项功能。另用 500 个虚构孩子、1,000 份家庭设置和 8,000 条时段验证合并与恢复。试验只在本机进行。',
     '需用 Android 真机验证跨分钟时系统录音是否停止、离线识别能否及时取消，以及断网和切后台的行为。',
@@ -303,7 +330,7 @@ const coverage=[
 }))
 const data={
   coverage:JSON.stringify(coverage).replaceAll('<','\\u003c'),
-  ...art, seal:cast[4],fox:cast[1],id:runId,version, apk:share+apk, kit,
+  ...art, seal:cast[4],fox:cast[1],id:runId,version, apk:share+apk, kit,emulator,
   size:(fs.statSync(path.join(root,apk)).size/1048576).toFixed(1),
   code:release.androidVersionCode, app:release.package, sha:release.sha256[apk],
   previewEntries,checkEntries, count:release.learnerAssets.toLocaleString('en'),
@@ -312,7 +339,7 @@ const data={
   rounds:JSON.stringify(rounds).replaceAll('<','\\u003c'),
   demo:JSON.stringify(demo).replaceAll('<','\\u003c'),
   gallery:JSON.stringify(gallery).replaceAll('<','\\u003c'),
-  css:read('验收工具/hub.css'), js:[asset('time-slots'),asset('start-map'),asset('start-cards'),read('验收工具/hub.js'),read('验收工具/hub-quiet.js'),read('验收工具/hub-start.js')].join('\n;\n')
+  css:read('验收工具/hub.css'), js:[asset('time-slots'),asset('start-map'),asset('start-cards'),asset('start-voices'),asset('start-phrases'),read('验收工具/hub.js'),read('验收工具/hub-quiet.js'),read('验收工具/hub-start.js')].join('\n;\n')
 }
 // Inline SVG paint servers share the document's ID namespace, even in closed details.
 let sealCount=0
@@ -333,6 +360,7 @@ const report=[
   '',
   '本次打包输出共 '+results.length+' 条 PASS 记录。部分检查会在源码和解压后的目录各跑一次。',
   '这些记录含打包、升级、访客迁入、课堂、离线课程、账号和演示环境检查。请勿把记录条数当作独立用例数。',
+  '独立验收包通过 '+emulator+' 的内置检查和重载续学。模拟器检查不代表实体手机结果。',
   '未执行 Android 真机检查，音频使用虚拟输出。订单、退款和模型使用本地测试环境。',
   '下方为打包脚本输出中以 PASS 开头的行，原顺序保留。重建、媒体解码、章节跳转、家校演示和 APK 回环连接记录另附。',
   '',...results,''

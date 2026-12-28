@@ -228,21 +228,24 @@ async function run(){
   const result=await p.evaluate(async()=>{
     const all=Object.entries(EchoClips),errors=[]
     let duration=0
-    async function load([file,clip]){
-      const el=new Audio()
+    // Keep the number of media elements bounded across all 1,644 sources.
+    const players=Array.from({length:8},()=>new Audio())
+    async function load([file,clip],slot){
+      const el=players[slot],url=new URL(file,document.baseURI).href
       try{
         const loaded=await new Promise(resolve=>{
           const timer=setTimeout(()=>resolve(false),9000)
           const done=ok=>{clearTimeout(timer);resolve(ok)}
           el.oncanplay=()=>done(true)
           el.onerror=()=>done(false)
-          el.preload='auto';el.src=file;el.load()
+          el.preload='auto';el.src=url;el.load()
         })
-        if(!loaded||!(el.duration>0)||Math.abs(el.duration-clip.levels.length/25)>.12)errors.push(file)
+        if(!loaded||el.currentSrc!==url||!(el.duration>0)||Math.abs(el.duration-clip.levels.length/25)>.12)
+          errors.push({file,loaded,sameSource:el.currentSrc===url,ready:el.readyState,network:el.networkState,code:el.error?.code,duration:el.duration})
         else duration+=el.duration
       }finally{el.oncanplay=el.onerror=null;el.removeAttribute('src');el.load()}
     }
-    for(let n=0;n<all.length;n+=8)await Promise.all(all.slice(n,n+8).map(load))
+    for(let n=0;n<all.length;n+=players.length)await Promise.all(all.slice(n,n+players.length).map(load))
     return {seconds:Math.round(duration),errors}
   })
   assert.deepEqual(result.errors,[])

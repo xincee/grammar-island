@@ -4,7 +4,83 @@
   const select=document.getElementById('voy-path')
   const title=document.getElementById('voy-title')
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-  let path,group,form,picks,choice
+  let path,group,form,picks,choice,rehearsal,playing
+  const panel=document.getElementById('start-check')
+  stopStationAudio=(text='')=>{
+    const prior=playing
+    if(!prior)return
+    playing=null
+    clearTimeout(prior.timer)
+    prior.audio.onerror=prior.audio.onended=null
+    prior.audio.pause()
+    prior.audio.removeAttribute('src')
+    prior.audio.load()
+    prior.button.setAttribute('aria-pressed','false')
+    prior.button.textContent=prior.label
+    const note=root.querySelector('.voy-audio-note')
+    if(note)note.textContent=text
+  }
+  panel.addEventListener('toggle',()=>{if(!panel.open)stopStationAudio()})
+  function hear(button){
+    if(playing?.button===button)return stopStationAudio()
+    stopAll()
+    if(!rehearsal||!panel.open||document.hidden)return
+    const audio=new Audio('../assets/'+StartVoices.file(path,0,rehearsal.x.branch,form))
+    const state=playing={button,audio,label:button.textContent}
+    const error=()=>{if(playing===state)stopStationAudio('暂时无法播放，可以看原句继续。')}
+    audio.playbackRate=Number(button.dataset.speed)
+    audio.onerror=error
+    audio.onended=()=>{if(playing===state)stopStationAudio('听完了，自己说一遍吧。')}
+    button.setAttribute('aria-pressed','true')
+    button.textContent='停止'
+    root.querySelector('.voy-audio-note').textContent=''
+    state.timer=setTimeout(error,16000)
+    audio.play().catch(error)
+  }
+  function puzzle(x){
+    stopStationAudio()
+    const f=group.cards[x.branch].forms[form],parts=StartPhrases(path,x,form)
+    const order=parts.map((_,i)=>i)
+    for(let i=order.length-1;i>0;i--){
+      const k=Math.floor(Math.random()*(i+1))
+      ;[order[i],order[k]]=[order[k],order[i]]
+    }
+    if(order.every((n,i)=>i===n))order.reverse()
+    rehearsal={x,parts,f,done:0}
+    const lang=path==='spanish'?'es':'en'
+    root.innerHTML=`<h4 tabindex="-1">听后拼句 · 第 ${x.index+1} 题</h4>
+      <p>${esc(f.cue)}</p>
+      <div class="voy-audio"><button data-voy="listen" data-speed="1" aria-pressed="false">▶ 原速</button>
+      <button data-voy="listen" data-speed="0.78" aria-pressed="false">▶ 慢速</button></div>
+      <small class="voy-audio-note" role="status"></small>
+      <div class="voy-line" lang="${lang}" aria-label="拼出的句子">…</div>
+      <small id="voy-clue" role="status">请按示范顺序点词组。练习不需要麦克风。</small>
+      <div class="voy-pieces" lang="${lang}">${order.map(n=>`<button data-voy="piece" data-piece="${n}">${esc(parts[n])}</button>`).join('')}</div>
+      <button data-voy="show">看原句</button><button data-voy="back">返回解析</button>`
+    root.querySelector('h4').focus()
+  }
+  function reveal(){
+    const {f,parts,done}=rehearsal
+    const line=root.querySelector('.voy-line')
+    line.textContent=StartVoices.line(f)
+    root.querySelector('#voy-clue').textContent=(done===parts.length?'拼好了！':'再跟读一次。')+f.why
+    root.querySelector('.voy-pieces').remove()
+    const retry=root.querySelector('[data-voy=show]')
+    retry.dataset.voy='retry'
+    retry.textContent='盖住，再试一次'
+    line.tabIndex=-1
+    line.focus()
+  }
+  function piece(button){
+    const s=rehearsal,n=Number(button.dataset.piece),status=root.querySelector('#voy-clue')
+    if(n!==s.done){status.textContent='顺序不同。再听听第 '+(s.done+1)+' 个词组。';return}
+    button.disabled=true
+    s.done++
+    if(s.done===s.parts.length)return reveal()
+    root.querySelector('.voy-line').textContent=s.parts.slice(0,s.done).join(' ')+' …'
+    status.textContent='接上了 '+s.done+' / '+s.parts.length+' 个词组。'
+    root.querySelector('[data-voy=piece]:enabled').focus({preventScroll:true})
+  }
   for(const p of RouteStart.paths)select.add(new Option(RouteStart.label[p]+(p==='spanish'?'':'英语'),p))
   function reset(next=false){
     path=select.value
@@ -14,6 +90,8 @@
     paint(next)
   }
   function paint(focus){
+    stopStationAudio()
+    rehearsal=null
     const test=RouteStart.replay(path,picks)
     const lang=path==='spanish'?'es':'en'
     if(test.stations.length){
@@ -26,7 +104,8 @@
           const [a,b]=f.prompt.split('___')
           const answer=RouteStart.chosen(x.pick)
           return `<div class="voy-reason"><small>${answer===null?'跳过了':'选了 '+esc(f.choices[answer])+(RouteStart.unsure(x.pick)?' · 没把握':'')}</small>
-          <b lang="${lang}">${esc(a)}<mark>${esc(f.choices[0])}</mark>${esc(b)}</b><p>${esc(f.why)}</p></div>`
+          <b lang="${lang}">${esc(a)}<mark>${esc(f.choices[0])}</mark>${esc(b)}</b><p>${esc(f.why)}</p>
+          <button data-voy="rehearse" data-line="${x.index}">盖住原句，听后拼句</button></div>`
         }).join('')}
         <button data-voy="again">换一套，再试一站</button>`
     }else{
@@ -47,6 +126,16 @@
     const b=e.target.closest('button[data-voy]')
     if(!b||b.disabled||!root.contains(b))return
     const action=b.dataset.voy
+    if(action==='rehearse')return puzzle(RouteStart.replay(path,picks).list[Number(b.dataset.line)])
+    if(action==='back'){
+      const index=rehearsal.x.index
+      paint(false)
+      return root.querySelector('[data-line="'+index+'"]').focus()
+    }
+    if(action==='listen')return hear(b)
+    if(action==='piece')return piece(b)
+    if(action==='show')return reveal()
+    if(action==='retry')return puzzle(rehearsal.x)
     if(action==='again')return reset(true)
     if(action==='pick'){
       choice=Number(b.dataset.index)

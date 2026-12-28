@@ -12,7 +12,7 @@ offline-tests/node_modules/playwright offline-tests/node_modules/playwright-core
 Dockerfile .dockerignore .gitignore compose.yaml package.json package-lock.json
 server.mjs operations.mjs insights.mjs faculty.mjs assignments.mjs work-feedback.mjs database-write.mjs backup.mjs arena.mjs community.mjs teaching.mjs quiet-time.mjs schema-upgrade.mjs schema.sql snapshot.mjs
 payments.mjs billing.mjs refunds.mjs portfolio.mjs crew.mjs schools.mjs seed.json
-coach-test.cjs lesson-set-test.mjs lesson-set-ui.mjs
+coach-test.cjs lesson-set-test.mjs lesson-set-ui.mjs lesson-resume-test.cjs relay-test.cjs
 continuity-test.mjs billing-test.mjs billing-ui.mjs community-test.mjs community-ui.mjs teaching-test.mjs teaching-ui.mjs quiet-test.mjs quiet-ui.mjs start-test.mjs start-ui.mjs order-volume-test.mjs assignment-test.mjs assignment-ui.mjs feedback-test.mjs classwork-scale.mjs service-upgrade-test.mjs connect-test.mjs storage-test.mjs test-local.cjs verify-container.sh local-preview.mjs
 启动鹿鸣学语.command 本地体验.md 开发验收.md README.md
 """.split()
@@ -87,8 +87,8 @@ def check_image_inputs(folder):
             assert.equal(config.mode,'local')
             assert.equal(config.sales.enabled,false)
             assert.equal((await api('paymentBook')).count,0)
-            for(const name of ['billing.js','billing.css','community.js','community.css','teaching.js','teaching.css','time-slots.js','quiet-time.js','quiet-time.css','start-map.js','start-cards.js','start-view.js','start-view.css'])assert((await fetch(url+'/'+name)).ok)
-            for(const name of ['community.mjs','teaching.mjs','teaching-test.mjs','quiet-time.mjs','quiet-test.mjs','quiet-ui.mjs','start-test.mjs','start-ui.mjs','billing.mjs','server.mjs','data/island.db','schema.sql'])assert(!(await fetch(url+'/'+name)).ok)
+            for(const name of ['billing.js','billing.css','community.js','community.css','teaching.js','teaching.css','time-slots.js','quiet-time.js','quiet-time.css','start-map.js','start-cards.js','start-view.js','start-view.css','start-clips.js','start-voices.js','start-phrases.js','start-relay.js','start-relay.css','start-k0-0-1.m4a','lesson-resume.js','lesson-resume.css'])assert((await fetch(url+'/'+name)).ok)
+            for(const name of ['community.mjs','teaching.mjs','teaching-test.mjs','quiet-time.mjs','quiet-test.mjs','quiet-ui.mjs','start-test.mjs','start-ui.mjs','lesson-resume-test.cjs','relay-test.cjs','billing.mjs','server.mjs','data/island.db','schema.sql'])assert(!(await fetch(url+'/'+name)).ok)
             console.log('PASS local Dockerfile inputs alone booted under host Node, signed test mode, sales paused and private routes closed')
           }finally{
             if(client.exitCode===null&&!client.signalCode){
@@ -117,6 +117,8 @@ def check_extracted(folder):
     run('teaching-test.mjs','--browser')
     run('quiet-test.mjs','--browser')
     run('start-test.mjs','--browser')
+    run('relay-test.cjs')
+    run('lesson-resume-test.cjs')
     run('order-volume-test.mjs')
     run('continuity-test.mjs','--browser')
     run('--input-type=module','-e',"""
@@ -129,8 +131,8 @@ def check_extracted(folder):
         const url='http://'+address+':'+port
         assert.match(await (await fetch(url)).text(),/鹿鸣学语/)
         assert((await (await fetch(url+'/health')).json()).ok)
-        for(const name of ['teaching.js','teaching.css','time-slots.js','quiet-time.js','quiet-time.css','start-map.js','start-cards.js','start-view.js','start-view.css'])assert((await fetch(url+'/'+name)).ok)
-        for(const name of ['server.mjs','teaching.mjs','teaching-test.mjs','quiet-time.mjs','quiet-test.mjs','quiet-ui.mjs','start-test.mjs','start-ui.mjs','local-admin.txt','data/island.db','.private/password','android-qa/probe.js','package.json']){
+        for(const name of ['teaching.js','teaching.css','time-slots.js','quiet-time.js','quiet-time.css','start-map.js','start-cards.js','start-view.js','start-view.css','start-clips.js','start-voices.js','start-phrases.js','start-relay.js','start-relay.css','start-k0-0-1.m4a','lesson-resume.js','lesson-resume.css'])assert((await fetch(url+'/'+name)).ok)
+        for(const name of ['server.mjs','teaching.mjs','teaching-test.mjs','quiet-time.mjs','quiet-test.mjs','quiet-ui.mjs','start-test.mjs','start-ui.mjs','lesson-resume-test.cjs','relay-test.cjs','local-admin.txt','data/island.db','.private/password','android-qa/probe.js','package.json']){
           const res=await fetch(url+'/'+name)
           assert(!res.ok,'Private resource accessible '+name)
         }

@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process')
 ;(async()=>{
  const apk=process.argv[2]
  const root=apk?fs.mkdtempSync(path.join(require('os').tmpdir(),'luming-probe-')):path.resolve(__dirname,'..')
- const browser=await chromium.launch({channel:'chrome'})
+ const browser=await chromium.launch(require('../chrome-audio.cjs'))
  try{
    if(apk)execFileSync('unzip',['-q',path.resolve(apk),'assets/*','-d',root])
    const page=await browser.newPage({offline:true,viewport:{width:360,height:800}})
@@ -28,7 +28,7 @@ const {execFileSync}=require('node:child_process')
      await page.reload()
    }
    assert.deepEqual(errors,[])
-   console.log('PASS two offline QA script runs against '+(apk?path.basename(apk):'source')+' in Chromium, multimedia and reload, self-rating, teach-back, missed questions, slow film chapter and resume')
+   console.log('PASS two offline QA script runs against '+(apk?path.basename(apk):'source')+' in Chromium, multimedia and reload, self-rating, teach-back, missed questions, slow film chapter and resume, placement audio and lesson checkpoints')
  }finally{
    await browser.close()
    if(apk)fs.rmSync(root,{recursive:true,force:true})

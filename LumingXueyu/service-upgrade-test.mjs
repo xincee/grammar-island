@@ -17,7 +17,8 @@ const sources={
   '88128cb86905423b533f5382df131fa31c777abc27042a5c11d3353b1add6a52':[13,'1.0.40'],
   '2a1890229cc0de7ada598fd123d0d69ac48ccfcd28394dd40dd03993941e7c89':[14,'1.0.41'],
   'a843666478f6fd3e024822ae07764b82e9f95e25429427d8e0fa72582debc285':[15,'1.0.42'],
-  'c1ca055044c4b29559001412ac7c586693e55e27a817fd39a93c6b197a67296a':[16,'1.0.43']
+  'c1ca055044c4b29559001412ac7c586693e55e27a817fd39a93c6b197a67296a':[16,'1.0.43'],
+  'b3194eb8af27e7fc71fcdff9b137bb43023af2f20c509bbb4314104a1beedba3':[17,'1.0.44']
 }
 const source=sources[createHash('sha256').update(readFileSync(old)).digest('hex')]
 assert(source,'reference archive mismatch')
@@ -99,6 +100,7 @@ try{
   const gid=(await call(school,'createClass',{label:'原班级',target:teacher.user.id})).id
   const {space}=await call(kid,'me')
   const body={name:'旧档案',coins:70,adopt:true,food:6,home:[0],seals:[0],items:[],done:{},days:{},marks:{},errors:{},custom:[{id:1632000000000,level:'A1',v:single}],plan:[0],count:3,age:from>=11?1:0,mode:'顺序推荐',wins:0}
+  if(from>=17)body.starts={primary:[{day:new Date().toISOString().slice(0,10),at:Date.now(),key:'4-3-2-1',picks:'1300--11',v:1,form:1}]}
   await call(kid,'sync',{space,key:'old-test',version:0,body})
   const {code}=await call(kid,'code',{kind:'class'})
   await call(teacher,'bind',{code,gid})
@@ -144,8 +146,15 @@ try{
   await stop()
   assert.equal(checkSnapshot(live).version,from)
   const fingerprint=raw(live)
-  await start(process.cwd())
   const backups=join(data,'backups')
+  if(from===schemaVersion){
+    // No automatic migration is expected. Verify an ordinary offline backup
+    // of the last release and make sure neither server start rewrites it.
+    mkdirSync(backups,{recursive:true,mode:0o700})
+    await snapshot('backup',live,join(backups,'before-update.db'))
+    assert.deepEqual(summary.state.body.starts,body.starts)
+  }
+  await start(process.cwd())
   const files=readdirSync(backups)
   assert.equal(files.length,1)
   const saved=join(backups,files[0])
@@ -222,7 +231,7 @@ try{
   assert.deepEqual((await call(kid,'me')).lessons[0].questions,additional)
   assert.deepEqual(readdirSync(backups).filter(x=>!x.endsWith('-shm')&&!x.endsWith('-wal')),files)
   await stop()
-  console.log('PASS '+label+' service database v'+from+' upgraded with verified pre-upgrade backup, unchanged original records, route guard, retained submissions and feedback after restart')
+  console.log('PASS '+label+' service database v'+from+(from===schemaVersion?' opened without migration, verified backup and retained placement results':' upgraded with verified pre-upgrade backup')+', unchanged original records, route guard, retained submissions and feedback after restart')
   const report=await snapshot('restore',saved,join(restored,'island.db'))
   assert.equal(report.fromVersion,from)
   assert.equal(report.version,schemaVersion)
@@ -247,7 +256,7 @@ try{
   const homework=await call(recovered,'work')
   assert.deepEqual(homework.map(q=>q.topic).sort(),previousDrill?[0,1]:[1])
   assert.deepEqual((await call(recovered,'myQuietHours')).spans,windows)
-  if(from>=16)console.log('PASS v16 saved family and platform calendars survive upgrade and isolated restoration')
+  if(from>=16)console.log('PASS v'+from+' saved family and platform calendars survive upgrade and isolated restoration')
   if(previousDrill)assert.deepEqual(homework.find(q=>q.id===previousDrill.id),previousDrill)
   assert.equal((await call(recovered,'mySubmissions')).items.length,2)
   assert.equal((await call(recovered,'myClassFeedback')).unread,0)

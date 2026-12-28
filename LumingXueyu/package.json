@@ -1,7 +1,7 @@
 {
   "name": "luming-local",
   "private": true,
-  "version": "1.0.44-preview",
+  "version": "1.0.45-preview",
   "engines": {
     "node": ">=24.0.0"
   },
@@ -31,6 +31,8 @@
     "test:storage": "node storage-test.mjs",
     "test:connection": "node connect-test.mjs",
     "test:echo": "node echo-test.cjs",
+    "test:relay": "node relay-test.cjs",
+    "test:resume": "node lesson-resume-test.cjs",
     "test:trail": "node trail-test.cjs"
   },
   "devDependencies": {

@@ -56,6 +56,55 @@ export async function ui({root,password,gid,teacher,author,ops,teen,topic,own,ca
     await p.evaluate(()=>go(1))
     await p.locator('#order').selectOption({index:2})
   }
+  async function courseToggles(){
+    const p=await open()
+    try{
+      const checks=await p.evaluate(async()=>{
+        // Real HTMLDetailsElement events are queued even when search replaces
+        // the group synchronously. Wait for each stale event, not an arbitrary delay.
+        const toggled=node=>new Promise((resolve,reject)=>{
+          const timeout=setTimeout(()=>reject(Error('missing course toggle')),2500)
+          node.addEventListener('toggle',()=>{
+            clearTimeout(timeout)
+            resolve(node.isConnected)
+          },{once:true})
+        })
+        const summary=[]
+        for(const change of [()=>switchLang('es'),()=>switchLang('en'),
+            ()=>switchAge(0),()=>switchAge(1,'senior'),()=>switchAge(2),()=>switchAge(1,'middle')]){
+          go(1)
+          const old=document.querySelector('details.level-group[open]')
+          const detached=toggled(old)
+          old.open=false
+          document.querySelector('#order').selectedIndex=2
+          filterList()
+          await change()
+          const connected=await detached
+          summary.push([studyPath(),connected,openLevels===undefined])
+        }
+        go(1)
+        const group=document.querySelector('details.level-group:not([open])')
+        const visible=toggled(group)
+        group.open=true
+        const key=group.dataset.level
+        const active=await visible
+        filterList()
+        const present=()=>[...document.querySelectorAll('.level-group[open]')].some(n=>n.dataset.level===key)
+        const retained=present()
+        const live=[...document.querySelectorAll('.level-group')].find(n=>n.dataset.level===key)
+        const closed=toggled(live)
+        live.open=false
+        await closed
+        filterList()
+        return {summary,active,retained,closed:!present()}
+      })
+      assert.deepEqual(checks,{
+        summary:['spanish','middle','primary','senior','adult','middle'].map(route=>[route,false,true]),
+        active:true,retained:true,closed:true
+      })
+      console.log('PASS discarded course toggles across language and age switches, live expand and collapse retained after filtering')
+    }finally{await p.close()}
+  }
   async function guest(){
     const p=await open()
     await click(p,'＋ 自定义语法')
@@ -373,12 +422,15 @@ export async function ui({root,password,gid,teacher,author,ops,teen,topic,own,ca
     assert.equal((await visibleDialog(first))[0],false)
     assert.equal(await first.evaluate(()=>studyPath()),'primary')
     assert.deepEqual(await first.evaluate(()=>u.confidence),stored)
+    await first.evaluate(()=>go(1))
+    assert.deepEqual(await first.evaluate(()=>[...document.querySelectorAll('details.level-group[open]')].map(n=>n.dataset.level)),[await first.evaluate(()=>currentLevel())])
     console.log('PASS active set and quiz close on withdrawal without awarding points, unchanged sync keeps controls, edits and route switches dismiss outdated content')
     await first.close()
     await second.close()
     console.log('PASS two simultaneous learner sessions, independent conflict copy and cross-device answer-specific correction')
   }
   try {
+    await courseToggles()
     await guest()
     const newTopic=await books()
     await devices(newTopic)

@@ -139,6 +139,7 @@ function lessonPage(id) {
     '</h1><small lang="' + (/[\u4e00-\u9fff]/.test(v[1]) ? 'zh-CN' : 'en') + '">' +
     esc(v[1]) +
     '</small></header>' +
+    LessonResume.strip(id) +
     lensEntry(id) +
     '<div>' +
     sayBox('梦颖', lessonHint(id, unit)) +
@@ -224,9 +225,11 @@ function todayTask(home) {
   const work = workCount(),
     due = dueList(),
     next = nextLesson(),
+    bookmark = LessonResume.readPoint(),
     half = halfLesson()
   if (work) return ['先做这件事', '交老师的作业', '还有 ' + work + ' 题没交。', '去做作业', 'relations()', '先交作业，再学新的。']
-  if (half) return ['先做这件事', '接着学 · ' + half.v[0], '刚才学了一半，再对 1 道题今天就过关。', '接着学', 'learn(' + half.id + ",'unit');resumeLesson(" + half.id + ')', '还差 1 道题。']
+  if (bookmark&&!bookmark.parked) return LessonResume.task(bookmark)
+  if (half&&half.id!==bookmark?.id) return ['先做这件事', '接着学 · ' + half.v[0], '刚才学了一半，再对 1 道题今天就过关。', '接着学', 'learn(' + half.id + ",'unit');resumeLesson(" + half.id + ')', '还差 1 道题。']
   if (due.length > REVIEW_ROUND)
     return ['先做这件事', '复习 ' + due.length + ' 个知识点', '不用一次做完。先做 ' + REVIEW_ROUND + ' 个，约 ' + due.slice(0, REVIEW_ROUND).flatMap((x) => reviewSteps(x.id)).length + ' 道题。', '开始复习', 'reviewQueue()', '先做 ' + REVIEW_ROUND + ' 个就好。']
   if (due.length) return ['先做这件事', '复习 ' + due.length + ' 个知识点', '到日子了，看看还会不会。', '开始复习', 'reviewQueue()', '先复习，再学新的。']
@@ -261,7 +264,7 @@ const dutyCard = (name, title, note, action, run) =>
   '<section class="duty">' + artOf(name) + '<div><h2>' + title + '</h2><p>' + note + '</p></div>' + btn(action + icon('next'), run, 'link') + '</section>'
 function islandHome() {
   const home = unitHome(),
-    [kicker, title, note, action, run, words] = todayTask(home),
+    [kicker, title, note, action, run, words, park] = todayTask(home),
     work = workCount(),
     due = dueList(),
     list = desk().plan.map(get).filter(Boolean),
@@ -296,7 +299,7 @@ function islandHome() {
     esc(note) +
     '</p>' +
     btn(esc(action), run, 'primary go') +
-    (fresh ? btn(lensSymbol()+'第一次学？先看懂一句话', 'lensPrimer()', 'lens-first') : '') +
+    (park ? btn('先按原计划学',park,'lesson-park link') : fresh ? btn(lensSymbol()+'第一次学？先看懂一句话', 'lensPrimer()', 'lens-first') : '') +
     '</div></section>' +
     (work ? dutyCard('梦颖', '老师作业', '还有 ' + work + ' 题没交。', '去做', 'relations()') : '') +
     (feedbackCount()?dutyCard('梦颖','老师反馈','还有 '+feedbackCount()+' 条作业建议没读。','看反馈','myFeedback()'):'') +

@@ -228,21 +228,23 @@ async function exercise(){
   const results=await p.evaluate(async()=>{
     const all=Object.entries(ReaderClips),issues=[]
     let duration=0
-    async function listen([file,clip]){
-      const el=new Audio()
+    const players=Array.from({length:8},()=>new Audio())
+    async function listen([file,clip],slot){
+      const el=players[slot],url=new URL(file,document.baseURI).href
       try{
         const loaded=await new Promise(resolve=>{
           const token=setTimeout(()=>resolve(false),8000)
           const finish=ok=>{clearTimeout(token);resolve(ok)}
           el.oncanplay=()=>finish(true)
           el.onerror=()=>finish(false)
-          el.preload='auto';el.src=file;el.load()
+          el.preload='auto';el.src=url;el.load()
         })
-        if(!loaded||!Number.isFinite(el.duration)||Math.abs(el.duration-clip.levels.length/25)>.12)issues.push([file,el.duration,clip.levels.length/25])
+        if(!loaded||el.currentSrc!==url||!Number.isFinite(el.duration)||Math.abs(el.duration-clip.levels.length/25)>.12)
+          issues.push({file,loaded,sameSource:el.currentSrc===url,ready:el.readyState,network:el.networkState,code:el.error?.code,duration:el.duration,expected:clip.levels.length/25})
         else duration+=el.duration
-      }finally{el.removeAttribute('src');el.load()}
+      }finally{el.oncanplay=el.onerror=null;el.removeAttribute('src');el.load()}
     }
-    for(let n=0;n<all.length;n+=8)await Promise.all(all.slice(n,n+8).map(listen))
+    for(let n=0;n<all.length;n+=players.length)await Promise.all(all.slice(n,n+players.length).map(listen))
     return {duration:Math.round(duration),issues}
   })
   assert.deepEqual(results.issues,[])

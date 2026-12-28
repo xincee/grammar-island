@@ -96,8 +96,32 @@ export async function communityUI({root,api,create,ops,second,password,report,re
    await api(adult,'readSafety',{id:childAction})
    const user=await open('ocean_north')
    if(await user.locator('dialog[open]').count())await user.locator('dialog>.head>button').first().click()
+   // Hold the actual service reply while a separate sync repaints the page.
+   // A failed load should also have an explicit retry, without marking it read.
+   let intercept,deliver
+   const requested=new Promise(resolve=>{intercept=resolve})
+   const held=new Promise(resolve=>{deliver=resolve})
+   let attempts=0
+   const delayed=async route=>{
+     if(route.request().postDataJSON().op!=='mySafety')return route.continue()
+     if(++attempts===1)return route.fulfill({status:503,json:{error:'请稍后再试'}})
+     const response=await route.fetch()
+     intercept()
+     await held
+     await route.fulfill({response})
+   }
+   await user.route('**/api',delayed)
    await user.locator('main .safe-link').filter({hasText:'1 条未读'}).click()
+   await click(user,'重新加载')
+   await user.locator('dialog [role=status]').filter({hasText:'正在查看最新通知'}).waitFor()
+   const limit=AbortSignal.timeout(5500)
+   await Promise.race([requested,new Promise((_,reject)=>limit.addEventListener('abort',()=>reject(Error('missing inbox retry'))))])
+   await user.evaluate(()=>applySyncedProfile({...u,mute:!u.mute}))
+   deliver()
    await marker(user,'线上社交暂时停用')
+   await user.unroute('**/api',delayed)
+   assert.equal((await api(adult,'mySafety')).unseen,1)
+   console.log('PASS notification retry and delayed inbox response survive a concurrent home profile refresh without reading the notice')
    await layout(user,'inbox')
    await ticket(user,'对局公平')
    await marker(user,'暂停社交 24 小时')

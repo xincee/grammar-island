@@ -99,8 +99,24 @@ const IslandSafety=(()=>{
     if(!a&&at>=x.deadline)items.pop()
     return '<ol class="safe-timeline">'+items.map(([title,desc,done])=>`<li class="${done?'complete':''}"><b>${esc(title)}</b>${desc?'<small>'+esc(desc)+'</small>':''}</li>`).join('')+'</ol>'
   }
-  async function mine(before,message=''){
+  // Open a cancellable surface before the request. Without one, a background
+  // profile refresh repaints the home page and invalidates a legitimate tap.
+  async function openInbox(){
+    if(!signed()||account.role!=='student')return
+    box('社交通知','<p role="status" aria-live="polite">正在查看最新通知…</p>')
+    dlg.classList.add('safety-room')
     const current=owner()
+    try{
+      await mine(undefined,'',current)
+    }catch(e){
+      if(!current())return
+      view('社交通知','<p class="safe-note" role="alert">'+
+        esc(e.status?e.message:'暂时连不上服务。检查网络后再试，未读状态会保留。')+
+        '</p>'+btnFor('retry','重新加载','primary'),
+        job=>{if(job==='retry')return openInbox()})
+    }
+  }
+  async function mine(before,message='',current=owner()){
     const data=await call('mySafety',{before})
     if(!current())return
     update(data)
@@ -331,5 +347,5 @@ const IslandSafety=(()=>{
     }
     change()
   }
-  return {entry,mine,update,cases,queue,abandon}
+  return {entry,mine:openInbox,update,cases,queue,abandon}
 })()

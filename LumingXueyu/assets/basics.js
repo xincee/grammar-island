@@ -469,7 +469,7 @@ function inlineTerms(v, asking = false) {
   if (nowLang() === 'es') return ''
   return (
     '<details class="lookupHelp"' +
-    (asking ? ' ontoggle="if(this.open)peek()"' : '') +
+    (asking ? ' ontoggle="if(this.open)peek(this)"' : '') +
     '><summary>看不懂？原地查词</summary>' +
     (asking ? '<small>看了词典再答对，这道题不算过关。</small>' : '') +
     termCards([v[0], v[2], v[8]].join(' ')) +

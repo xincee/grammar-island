@@ -52,7 +52,7 @@
         <button class="tap next" id="next" hidden>下一题</button>
       </div>
       <p class="note">试听不计入学习进度。没声音也能点「看原文」。</p>
-      <div class="extra"><a id="try-start" href="#start-check">试试起点小测 · 任选一条路线 ↓</a></div>
+      <div class="extra"><a id="try-start" href="#start-check">试试起点小测和听后拼句 ↓</a></div>
       <details id="short-lesson">
         <summary>看一节微课 · 主语和主格</summary>
         <p>先想想谁在看谁。等俊毅拿起书，帮他补全句子。这节试听不计分。</p>
@@ -147,7 +147,7 @@
       <div class="facts">
         <h2>这次本机验收了什么？</h2>
         <div class="verdict">
-          <div><h3>已在本机验证</h3><p>学员 APK 签名和资源，闭源包解压重建，浏览器中的 @@prior@@ 升级和 1.0.0 游客迁移。已从安装包解出页面，在两个浏览器环境里通过本机 HTTPS 验证交卷、反馈、申诉、休息时段和同步。逐个解码了 2,911 段音频和 72 支影片，核对 288 个章节跳转。新旧题组、自评同步、401 道改句练习以及 1.0.35、1.0.37、1.0.39、1.0.40 服务端升级已做本地回归。音频测试使用虚拟输出。</p></div>
+          <div><h3>已在本机验证</h3><p>学员 APK 签名和资源，闭源包解压重建，浏览器中的 @@prior@@ 升级和 1.0.0 游客迁移。已从安装包解出页面，在两个浏览器环境里通过本机 HTTPS 验证交卷、反馈、申诉、休息时段和同步。逐个解码了 3,031 段音频和 72 支影片，核对 288 个章节跳转。新旧题组、自评同步、401 道改句练习以及 1.0.35、1.0.37、1.0.39、1.0.40、1.0.41、1.0.42、1.0.43 和 1.0.44 服务端升级已做本地回归。独立验收包已通过 @@emulator@@ 的听后拼句和重载续学检查。音频测试使用虚拟输出。</p></div>
           <div><h3>仍需另行验收</h3><p>安卓真机安装、扬声器、麦克风和提醒权限。付费模型、正式收款与退款均未调用。正式上线前还需内容和合规审核。</p></div>
         </div>
         <div class="extra">
@@ -178,7 +178,7 @@
           </div>
         </details>
         <details id="start-check">
-          <summary>俊毅的起点小测 · 先走一站</summary>
+          <summary>俊毅的起点小测 · 答完再听后拼句</summary>
           <div class="voy" id="voy" role="region" aria-label="分路线选课示例">
             <div class="voy-cover"><div><small>第 1 站 · 2 到 3 题</small><h3 id="voy-title"></h3></div><span aria-hidden="true">@@seal@@</span></div>
             <label class="voy-path" for="voy-path">想试哪条路线<select id="voy-path"></select></label>
@@ -186,7 +186,8 @@
             <small>这是一站的离线示例，不保存答案。正式小测在学员端「更多」里，共四站。切换路线会重新开始。</small>
           </div>
           <p>答对而且有把握，俊毅会带你试一个新用法。没把握、选错或跳过，先从更基础的一句看起。两次只有一次有把握答对，再多试一句。</p>
-          <p>正式小测后可以先看逐题解释。预览排课时保留今天已经完成的课，确认后才调整计划。每条路线可回看最近三次。</p>
+          <p>答完这一站，任选一题，点「盖住原句，听后拼句」。听老米老师读一遍，再把词组按顺序拼给俊毅。可以放慢，不用开麦克风。</p>
+          <p>正式小测可以回看最近三次成绩，确认后才调整计划。内置课练到一半离开，当天从这台设备的首页接着练。</p>
           <div class="extra">
             <a href="qa/start-intro.png" target="_blank" rel="noopener">出海前的说明 ↗</a>
             <a href="qa/start-question.png" target="_blank" rel="noopener">我没把握 ↗</a>
@@ -195,6 +196,10 @@
             <a href="qa/start-roles.png" target="_blank" rel="noopener">交换角色 ↗</a>
             <a href="qa/start-plan.png" target="_blank" rel="noopener">确认之前先看计划 ↗</a>
             <a href="qa/start-history.png" target="_blank" rel="noopener">最近三次 ↗</a>
+            <a href="qa/relay-play.png" target="_blank" rel="noopener">听后拼句 ↗</a>
+            <a href="qa/relay-reveal.png" target="_blank" rel="noopener">跟着老米读 ↗</a>
+            <a href="qa/resume-home.png" target="_blank" rel="noopener">从首页续学 ↗</a>
+            <a href="qa/resume-tiles.png" target="_blank" rel="noopener">保留拼到的词 ↗</a>
           </div>
         </details>
         <details id="quiet-check">

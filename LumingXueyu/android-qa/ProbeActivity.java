@@ -49,6 +49,10 @@ public final class ProbeActivity extends IslandActivity {
             handler.postDelayed(tick,250);return;
         }
         if (!verifying) {
+            // The scripted probe has no first touch. Give the WebView the same native
+            // focus a learner's first tap supplies before checking keyboard navigation.
+            if (!w.hasWindowFocus()) { handler.postDelayed(tick,100);return; }
+            if (!w.hasFocus() && !w.requestFocus()) { show(false,"验收页面无法获得输入焦点");return; }
             verifying=true;
             // Remove only this QA application's test flag, never access learning app storage.
             w.evaluateJavascript("localStorage.removeItem('qaStage')",ignored->handler.postDelayed(tick,100));
@@ -78,7 +82,7 @@ public final class ProbeActivity extends IslandActivity {
         String web=WebView.getCurrentWebViewPackage()==null?"未知":WebView.getCurrentWebViewPackage().versionName;
         String result="Android "+Build.VERSION.SDK_INT+" · WebView "+web+"\n"+detail;
         android.util.Log.i("LumingCheck",(ok?"PASS ":"FAIL ")+result.replace('\n',' '));
-        String summary=ok?"内置页面、会话听读与听辨、学习足迹、校对、自评讲题、题组订正、返回、视频慢放及重载续看均通过。":"请记下下面的信息并重新打开验收包。";
+        String summary=ok?"内置页面、听后拼句、重载续学、会话听读与听辨、学习足迹、校对、自评讲题、题组订正、返回和视频慢放续看均通过。":"请记下下面的信息并重新打开验收包。";
         new AlertDialog.Builder(this).setTitle(ok?"本机基础检查通过":"本机基础检查未通过")
             .setMessage(summary+"\n\n"+result+"\n\n此检查未使用真实账号、麦克风、网络或支付功能。")
             .setPositiveButton("关闭",(d,i)->finish()).setCancelable(false).show();

@@ -1,0 +1,28 @@
+/* Keep quick jumps close to the lesson title on a narrow screen. */
+.leaf .lesson-shortcuts{display:grid;gap:8px;min-width:0}
+.leaf .lesson-tools{
+  display:flex;align-items:center;justify-content:flex-end;gap:3px;
+  padding:3px;background:#e7f5f2;border-radius:16px
+}
+.leaf .lesson-tools .link{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;
+  min-height:44px;padding:8px 3px;border-radius:13px;
+  background:transparent;border:0;box-shadow:none;color:#095f59;font-size:14px;font-weight:680;line-height:1.4;
+}
+.leaf .lesson-tools .link:last-child{background:#fff;color:#115e57;box-shadow:0 1px 4px #19494315}
+.leaf .lesson-tools .link:only-child{background:#e7f5f2;box-shadow:none}
+.leaf .lesson-tools svg,.leaf .lesson-bookmark svg{width:18px;height:18px;flex:none}
+.leaf .lesson-bookmark{
+  display:grid;gap:5px;padding:14px 16px;border-radius:16px;background:#fff5d9;
+  border:1px solid #eed299;font-size:15px;color:#513e23
+}
+.leaf .lesson-bookmark b{font-size:13px;color:#78541c}
+.leaf .lesson-bookmark button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;margin-top:5px}
+.today-now .now-in .lesson-park{display:block;min-height:44px;margin:5px auto -9px;padding:8px 12px;color:#e1f8f5;background:transparent}
+.today-now .now-in .lesson-park:hover{background:#094e52}
+.leaf .lesson-shortcuts button:focus-visible,.today-now .now-in .lesson-park:focus-visible{outline:3px solid #a45109;outline-offset:2px}
+@media(max-width:355px){
+  .leaf .lesson-tools{gap:1px}
+  .leaf .lesson-tools .link{gap:2px;font-size:13px}
+  .leaf .lesson-tools svg{width:15px;height:15px}
+}
