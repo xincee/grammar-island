@@ -90,13 +90,37 @@ function langPicker() {
 }
 async function switchLang(lang) {
   if (lang === nowLang()) return
+  if (lang === 'es' && !langAllowed()) return
+  const prior = englishPath()
   u.lang = lang
   all = visibleLessons()
   openLevels = undefined
-  freshPlan()
+  clearWorkRoute()
+  restoreLanguagePlan(prior)
   await save()
   go(0)
   notice('现在学' + langNames[lang])
+}
+// The first launch can create a provisional primary plan before a route is
+// chosen. A Spanish age selection must not turn that into an adult English plan.
+// Remember the route of this exact English plan, leaving the profile unchanged.
+function restoreLanguagePlan(prior) {
+  const key = storageKey()+'|english-route'
+  if (nowLang()==='es') {
+    try { write(key,{path:prior,day:u.date,ids:u.plan}) } catch {}
+  } else {
+    let saved
+    try { saved = read(key) } catch {}
+    if (saved && saved.day === u.date && JSON.stringify(saved.ids)===JSON.stringify(u.plan) &&
+        ['primary','middle','senior','adult'].includes(saved.path)) prior = saved.path
+    if (prior !== englishPath() && u.date===today()) return replanEnglish()
+  }
+  freshPlan()
+}
+function replanEnglish() {
+  const kept = (u.plan || []).filter(id=>all.some(x=>x.id===id) && finished(get(id)))
+  plan()
+  u.plan = [...new Set([...kept, ...u.plan])].slice(0,u.count)
 }
 // 换语种、换设备或隔天回来时，当前语种的计划可能是空的或过期的。
 function freshPlan() {

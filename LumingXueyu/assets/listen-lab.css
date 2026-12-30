@@ -1,0 +1,46 @@
+.ll-plan,.ll-deck {
+  padding:18px; display:grid; gap:12px; border-radius:22px;
+  background:#e2f3fc; border:1px solid #b3d9ed
+}
+.ll-plan { grid-template-columns:minmax(0,1fr) auto; align-items:center }
+.ll .ll-plan h1 {margin:5px 0 7px;font-size:24px}
+.ll-plan .art {width:76px}
+.ll-plan button {grid-column:1/-1}
+.ll-deck { padding:15px; gap:9px }
+.ll-track { display:flex; gap:6px; justify-content:space-evenly }
+.ll-track .ll-speaker { display:grid; gap:5px; justify-items:center; min-width:0; flex:1 }
+.ll-speaker .face { height:44px; width:44px; display:block; border-radius:50%; border:3px solid transparent }
+.ll-speaker .face svg { width:100%; height:100% }
+.ll-speaker.sr-playing .face { background:white; box-shadow:0 0 0 3px #12688c }
+.ll-speaker.sr-playing small { color:#075278; font-weight:700 }
+.ll .ll-speaker small { font-size:13px; text-align:center; line-height:1.35 }
+.ll .ll-status { text-align:center; color:#2f566a }
+.ll-deck .sr-line-actions button { background:white }
+.ll-options,.ll-lines,.ll-proof { display:grid; gap:10px }
+.ll .ll-option {
+  display:grid; grid-template-columns:34px minmax(0,1fr); align-items:center; padding:11px 14px;
+  min-height:60px; background:white; border:1px solid #9cc8c0; text-align:left; opacity:1; gap:12px;
+  font-size:17px; font-weight:600; color:#163c4c
+}
+.ll .ll-option:hover:enabled { border-color:var(--jade); background:#f4fffa }
+.ll .ll-option span:first-child { display:grid; place-items:center; background:#e1f5ee; border-radius:11px; width:34px; height:34px; font-weight:700 }
+.ll .ll-option:disabled { cursor:default; border-color:#c4dedd; color:#445f6a }
+.ll .ll-option:disabled span:first-child { background:#eaf1f4 }
+.ll .ll-option.right { background:#ddf7e8; color:#09553d; border-color:#27835b }
+.ll .ll-option.wrong { background:#fff0e1; color:#804508; border-color:#b36516 }
+.ll .ll-option small { font-weight:650; color:inherit }
+.ll .ll-proof,.ll-lines>div { padding:18px; background:white; border:1px solid var(--line); border-radius:18px; outline:none }
+.ll .ll-proof>b { color:var(--jade) }
+.ll mark { color:#674007; background:#ffe0a1; border-radius:3px }
+.ll .ll-lines button { padding:6px; color:#10567b; font-size:15px }
+.ll .ll-lines button[aria-pressed=true] { background:#245572; color:white }
+.ll .ll-lines div.sr-playing { border-color:#187c76; box-shadow:0 0 0 2px #187c76 }
+@media(max-width:375px) {
+  .ll-plan .art {width:48px}
+  .ll-deck {padding:12px 9px}
+  .ll-track {gap:4px}
+  .ll-speaker .face {width:36px;height:36px}
+  .ll .ll-speaker small {font-size:12px}
+  .ll .ll-option {font-size:16px; gap:8px; padding:10px}
+  .ll .ll-proof,.ll-lines>div {padding:13px}
+}

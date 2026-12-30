@@ -1,0 +1,74 @@
+.sr-tools { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.sr-tools [data-sr=words]>svg { background:#e6e9ff; color:#4d4897 }
+@media(max-width:640px){
+  .sr-tools { gap:8px }
+  .sr-tools button { grid-template-columns:minmax(0,1fr); justify-items:center; text-align:center; gap:6px; padding:10px 4px; border-radius:17px }
+  .sr-tools b {font-size:15px}
+}
+.wd-plan { padding:18px; border-radius:22px; background:#135960; color:#fff; display:grid; gap:10px }
+.wd-plan-head { display:flex; justify-content:space-between; align-items:center; gap:12px }
+.wd-plan-head .art { width:78px; flex:none }
+.wd-plan h2 { color:white; font-size:22px }
+.wd-plan-head small { color:#b3f3e6; margin-bottom:4px; font-weight:650 }
+.wd-plan p { font-size:15px }
+.wd-plan .wd-leave { color:white; text-decoration:underline; text-underline-offset:4px }
+.wd-modes,.wd-filters { display:flex; gap:8px; flex-wrap:wrap }
+.wd-modes button:not(.sr-gold),.wd-plan .wd-leave:hover { background:#ffffff17; color:white }
+.wd-modes button:not(.sr-gold) { border:1px solid #a4cecb; flex:auto }
+.wd-modes button:not(.sr-gold):hover { background:#ffffff2e }
+.wd-plan button:focus-visible,.sr-hero button:focus-visible { outline-color:white }
+.wd-filters button { background:white; color:#3a5c63; flex:auto; border:1px solid #bfd8d4 }
+.wd-filters [aria-pressed=true] { background:#085e58; color:white; border-color:#085e58 }
+.wd-unit { display:flex; align-items:center; gap:12px; margin:0; font-weight:600 }
+.wd-unit select { font:inherit; min-height:48px; min-width:0; width:auto; flex:1; background:white; border:1px solid #9ec6bc; padding:9px; border-radius:14px }
+.wd .sr-search { border:1px solid #9ec6bc; background:#fff }
+.wd .wd-list { padding:0 14px; border:1px solid #cde4de; background:#fff; border-radius:20px }
+.wd .wd-item { text-align:left; padding:14px 0; gap:12px; border-radius:0; justify-content:flex-start; width:100% }
+.wd-item>span { min-width:0; flex:1 }
+.wd-item+.wd-item { border-top:1px solid #deece8 }
+.wd .wd-item svg:not(:last-child) { color:#815405; fill:#ffce63 }
+.wd .wd-item small { font-weight:500; font-size:14px }
+.wd .wd-none { padding:16px 0 }
+.wd .wd-example { font-size:21px; font-weight:550; line-height:1.7 }
+.wd-example mark { background:#ffedac; color:#533600; font-weight:750; padding:2px; border-radius:4px }
+.wd-gap { border-radius:5px; background:#d5f2e6; color:#056c5b; letter-spacing:2px; padding:1px 9px; font-weight:750 }
+.wd .wd-sense { font-size:18px; font-weight:650; color:#065d53 }
+.wd .wd-response { display:grid; gap:10px }
+.wd .wd-option { min-height:54px; font-size:17px; background:white; border:1px solid #a1c9be; justify-content:flex-start; padding:10px 16px; text-align:left }
+.wd .wd-option:hover { background:#e0f5ee }
+.wd-response label { margin:0; font-weight:600; font-size:16px }
+.wd-response input { border-radius:12px; background:white; border:1px solid #7dada5; min-height:50px; width:100%; min-width:0 }
+.wd-error { border-radius:13px; padding:10px; background:#fff1da; color:#74450c }
+.wd-result { outline:none }
+.wd .wd-result h2 { color:#075f57 }
+.wd .wd-result [lang],.wd h1[lang] { font-size:25px }
+.wd .wd-star, .wd-quick .wd-star { min-width:44px; min-height:44px; color:#006352; font-size:14px; gap:5px; padding:6px }
+.wd-star svg { width:20px; height:20px }
+.wd .wd-star[aria-pressed=true] svg,.wd-quick .wd-star[aria-pressed=true] svg { color:#885200; fill:#ffce63 }
+.wd-reader:empty {display:none}
+.wd-reader .wd-quick,.sr .wd-quick { background:white; padding:0; margin:0; border:0; border-top:1px solid #d8ebe9; border-radius:0; font-size:15px }
+.wd-reader .wd-quick { border:1px solid #cde4de; padding:2px 14px; border-radius:16px }
+.wd-quick summary { display:list-item; min-height:44px; cursor:pointer; color:#00675b; padding:10px 0; font-weight:650 }
+.wd-quick>div { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-top:1px solid #d8ebe9 }
+.wd-quick>div>span { min-width:0; overflow-wrap:anywhere; color:#466572 }
+.wd-quick button { flex-shrink:0 }
+.wd-quick b[lang] { font-size:16px; display:block; color:#153e49 }
+@media(max-width:390px){
+  .wd .wd-modes button,.wd .wd-filters button { font-size:15px; min-height:48px; padding-inline:10px }
+  .wd-plan { padding:14px }
+  .wd-plan-head .art { width:62px }
+  .wd-plan h2 { font-size:19px }
+}
+.sr .wd-quick.wd-take {
+  display:grid;
+  gap:5px;
+  padding:14px;
+  border:1px solid #b6dfda;
+  border-radius:18px;
+  background:#fafffe;
+}
+.wd-quick.wd-take > div { border:0; padding:0 0 6px }
+.wd-take small { color:#19645d; font-size:14px; font-weight:650 }
+.wd-take .wd-star { min-width:68px }
+.wd-take .sr-soft { width:100%; min-height:46px; margin:0; font-size:15px; line-height:1.4 }
+.wd-take .sr-soft svg { flex-shrink:0 }

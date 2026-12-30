@@ -348,7 +348,11 @@ async function sendForm(action, f) {
   relations()
 }
 async function signout() {
-  if (!account || !confirm('将同步当前记录并退出账号，是否继续？')) return
+  if (!account) return
+  const prompt=PracticeSession.hasLocal()
+    ? '退出会同步课程记录，并清除本账号在此设备上的实战进度、收藏和目标。想保留这些内容，请取消后选择“仅退出本机并保留进度”。确定退出账号吗？'
+    : '将同步当前记录并退出账号，是否继续？'
+  if (!confirm(prompt)) return
   if (!navigator.onLine) return notice('当前离线，可选择仅退出本机并保留进度')
   try {
     await sync()

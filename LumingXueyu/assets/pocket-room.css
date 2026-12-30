@@ -1,0 +1,71 @@
+/* Reference cards use the same controls as the conversation desk. */
+.sr .pk-shortcut {
+  padding:7px 13px; background:#fff6df; color:#754007;
+  font-weight:700; border:1px solid #ecc978; gap:6px
+}
+.sr .pk-shortcut svg { width:20px }
+.sr-heading .pk-heading { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap }
+.sr-heading .pk-heading small { font-weight:550 }
+.pk-hero { padding:14px 20px 10px; border-radius:22px; background:linear-gradient(115deg,#0c5058,#076d65) }
+.pk-hero>div:first-child { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px }
+.pk .pk-hero h1 { color:white; font-size:23px }
+.pk-hero .art { width:56px }
+.pk .pk-hero label { margin:0; border-color:#d4efe9 }
+.pk .sr-search:focus-within { outline-color:#ffd06a }
+.pk-fast,.pk-lang { display:flex; flex-wrap:wrap; gap:4px; align-items:center }
+.pk .pk-fast { margin:6px -4px -3px }
+.pk .pk-fast button { font-size:15px; color:#f1fffb; font-weight:600; padding-inline:10px }
+.pk .pk-fast button:hover { background:#ffffff22 }
+.pk-lang { padding:4px; background:#d8efe9; border-radius:17px }
+.pk .pk-lang button,.pk .pk-saved { padding:6px 14px; color:#135c57; font-weight:650 }
+.pk .pk-lang button[aria-pressed=true] { background:white; color:#006058; box-shadow:0 1px 4px #004c5530 }
+.pk .pk-saved { background:white; border:1px solid #b4d7d0 }
+.pk .pk-saved[aria-pressed=true] { color:#74470d; background:#fff1cb; border-color:#dba948 }
+.pk .pk-saved[aria-pressed=true] svg { fill:#ffd160 }
+.pk select {
+  width:auto; flex:none; max-width:65%; margin:0; border:1px solid #9ec7bd; background:white;
+  min-height:46px; padding:7px 12px; color:#154044; font-size:16px; border-radius:14px; font-weight:600
+}
+.pk .sr-heading:not(:first-child) { margin:0 }
+.pk-list,.pk-dialogue { display:grid; gap:13px; grid-template-columns:minmax(0,1fr) }
+.pk .pk-item { gap:6px; padding:9px 16px 16px; align-content:start }
+.pk .pk-item .sr-heading { border-bottom:1px solid #dfede9; padding-bottom:3px }
+.pk .pk-link { color:#00655b; font-size:17px; font-weight:700; text-align:left; padding:0; gap:2px }
+.pk .pk-link svg { width:17px; height:17px }
+.pk .pk-star { background:#eef8f6; color:#32625d; border-radius:50%; width:46px }
+.pk .pk-star[aria-pressed=true] { background:#fff4db }
+.pk .sr-line-actions { margin-top:6px }
+.pk .sr-line-actions .pk-show { color:#07675d; background:#e1f5ec }
+.pk .pk-chain { color:var(--jade); padding:8px; font-weight:650 }
+.pk [data-turn] { margin-left:6%; border-top-right-radius:5px; gap:7px }
+.pk [data-turn="1"] {
+  background:#dbedf9; border-color:#b2d5e7; margin-right:6%; margin-left:0; border-radius:5px 21px 21px 21px
+}
+.pk [data-turn="1"] small { color:#13507e }
+.pk [data-turn] small { color:var(--jade); font-weight:700 }
+.pk .pk-large {
+  display:flex; flex-direction:column; justify-content:center;
+  gap:22px; min-height:60vh; min-height:60svh; padding:clamp(18px,4vw,38px);
+  background:white; text-align:center; border-radius:25px; border:1px solid #bbd7d1
+}
+.pk .pk-large h1 { font-weight:700; line-height:1.25; font-size:clamp(28px,7.9vw,49px); color:#0b3542; text-wrap:balance }
+.pk .pk-large p { font-size:17px; color:#40626c }
+.pk .pk-large .sr-line-actions { justify-content:center }
+.pk .pk-large button { max-width:180px; min-height:55px; font-size:18px }
+@media(max-width:560px) {
+  .sr-heading .pk-heading { display:block }
+  .sr-heading .pk-heading small { margin-top:1px; font-size:13px }
+  .pk-hero { padding:12px 14px 9px }
+  .pk-hero .art { width:47px }
+  .pk .pk-hero h1 { font-size:21px }
+  .pk .pk-fast button { padding:6px 7px; font-size:14px }
+  .pk .pk-lang button,.pk .pk-saved,.pk .pk-chain { padding-inline:9px; font-size:15px }
+  .pk .pk-item { padding:7px 13px 13px }
+}
+@media(max-width:375px) {
+  .pk .pk-lang button,.pk .pk-saved,.pk .pk-chain { padding-inline:6px; gap:4px; font-size:14px }
+  .pk .sr-line-actions { gap:6px }
+  .pk .sr-line-actions button { gap:4px; padding-inline:6px; font-size:15px }
+  .pk .sr-line-actions svg { width:19px }
+  .pk [data-turn] { margin-left:0; margin-right:0 }
+}

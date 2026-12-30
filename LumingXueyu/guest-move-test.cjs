@@ -62,9 +62,10 @@ async function open(browser,source){
   await p.waitForFunction(()=>typeof u!=='undefined'&&!!u)
   return p
 }
-async function exported(p){
+async function exported(p,include=true){
   await p.evaluate(()=>studyPortfolio())
   await p.getByRole('button',{name:'导出本机游客档案',exact:true}).click()
+  if(!include)await p.uncheck('#portfolio-save [name=practice]')
   await p.check('#portfolio-save [name=safe]')
   const [file]=await Promise.all([p.waitForEvent('download'),p.click('#portfolio-save button')])
   assert.match(file.suggestedFilename(),/\.json$/)
@@ -78,6 +79,104 @@ async function select(p,raw){
 async function reloadAfter(p,button){
   await Promise.all([p.waitForEvent('load'),p.click(button)])
   await p.waitForFunction(()=>typeof u!=='undefined'&&!!u&&document.querySelector('.now-in'))
+}
+async function practiceTransfer(browser) {
+  const page=await open(browser,pageURL())
+  await page.locator('.mode-choice').last().click()
+  const initial=await page.evaluate(async()=>{
+    u.mute=true
+    await save()
+    const day=today()
+    const w=WordDesk.state().list[0].key, card={day,stage:1}
+    const put=(slot,x)=>ls.setItem('progress|'+slot,JSON.stringify({v:1,...x,raw:'qaPrivateDraft'}))
+    put('words-adult-2',{stars:[w],cards:{[w]:card},round:{day,keys:[w],marks:[],mode:'mix',helped:true}})
+    put('scenes-adult-2',{stars:['a02-0'],cards:{'a02-0':{...card,mark:'self'}},complete:{'a02-0':day},
+      runs:{'a01-1':{day,marks:[],helped:true}}})
+    put('goals-adult-2',{id:'travel'})
+    put('pocket-adult-2',{stars:['trade1','talk2','food3','unknown','talk2'],query:'qaPrivateQuery'})
+    put('missions-adult-2',{complete:{'a06-1':{day,first:2}},cards:{'a06-1-0':{day,stage:0,mark:'retry'}},runs:{a07:{path:1,step:1,order:[1,1],errors:[false,false]}}})
+    put('listen-adult-2',{cards:{'a02-1':{...card,mark:'slow'}}})
+    put('transfer-spanish-1',{cards:{'e01-0':{...card,mark:'typed'}}})
+    put('words-spanish-0',{stars:[w]})
+    put('goals-adult-9',{id:'travel'})
+    put('audio',{recording:'qaPrivateVoice'})
+    ls.setItem('visitor-4-3-2-1|goals-adult-2',JSON.stringify({v:1,id:'business'}))
+    return PracticeArchive.capture(ls,'progress')
+  })
+  const raw=await exported(page)
+  const file=parse(raw)
+  assert.deepEqual(file.practice,initial)
+  assert.equal(Object.keys(initial.records).length,7)
+  assert.deepEqual(initial.records['pocket-adult-2'],{v:1,stars:['trade1','talk2','food3']})
+  assert.doesNotMatch(raw,/qaPrivate|raw"|recording|warmups|"round"|business|runs"|words-spanish-0|goals-adult-9/)
+  const invalid=patch=>{
+    const data=JSON.parse(raw)
+    patch(data.profile.practice)
+    assert.throws(()=>parse(JSON.stringify(data)))
+  }
+  invalid(x=>x.v=2)
+  invalid(x=>x.records['scenes-adult-2'].stars.push('e01-0'))
+  invalid(x=>x.records['transfer-spanish-1'].cards['e01-0'].mark='automatic')
+  invalid(x=>x.records['listen-adult-2'].cards['a02-1'].stage=-1)
+  invalid(x=>x.records['goals-adult-2'].id='friends')
+  invalid(x=>x.records['pocket-adult-2'].stars.push('not-a-phrase'))
+  invalid(x=>x.records['pocket-adult-2'].query='private')
+  invalid(x=>x.records['missions-adult-2'].complete['a06-1'].first=3)
+  assert.equal(initial.records['missions-adult-2'].cards['a06-1-0'].mark,'retry')
+  invalid(x=>x.records['missions-adult-2'].cards['a06-1-0'].draft='private')
+  invalid(x=>x.records['words-adult-2'].draft='private')
+  invalid(x=>x.records['visitor-1-2-3-4|claimed']={v:1})
+  invalid(x=>x.records=JSON.parse('{"__proto__":{"v":1}}'))
+  assert.ok(!parse(await exported(page,false)).practice)
+  await page.close()
+  const dest=await open(browser,pageURL())
+  await dest.locator('.mode-choice').last().click()
+  const failures=await dest.evaluate(input=>{
+    const failures=[]
+    const key='visitor-1-2-3-4'
+    for(let failure=0;failure<Object.keys(input.practice.records).length+3;failure++){
+      const fake=Object.assign(Object.create({
+        getItem(k){return this[k]??null},
+        removeItem(k){delete this[k]}
+      }),{progress:'original',claimed:'8','progress|units':'private'})
+      let left=failure
+      Object.defineProperty(fake,'setItem',{value:function(k,v){if(left--===0)throw Error('quota');this[k]=v}})
+      const before=JSON.stringify(fake)
+      try{GuestShelf.install(fake,input,key);failures.push('unexpected success')}catch{}
+      if(before!==JSON.stringify(fake))failures.push('partial write')
+    }
+    return failures
+  },file)
+  assert.deepEqual(failures,[])
+  const prior=await dest.evaluate(async body=>{
+    // Same course profile, different practice collection: this must be offered
+    // as a new copy instead of being silently treated as an existing visitor.
+    ls.setItem('progress',JSON.stringify(body))
+    guestLibrary()
+    return ls.progress
+  },file.body)
+  await select(dest,raw)
+  await dest.waitForSelector('#visitor-review')
+  assert.match(await dest.innerText('#visitor-review'),/实战收藏/)
+  assert.match(await dest.innerText('#visitor-install'),/另存副本/)
+  await dest.check('#visitor-ack')
+  await reloadAfter(dest,'#visitor-install')
+  const actual=await dest.evaluate(()=>({
+    archive:PracticeArchive.capture(ls,storageKey()),original:ls.progress,
+    target:PracticeGoals.read(PracticeSession.start('goals').raw,studyPath()).id,
+    scene:SceneRoom.readState().data,words:WordDesk.state().data
+  }))
+  assert.deepEqual(actual.archive,initial)
+  assert.equal(actual.target,'travel')
+  assert.equal(actual.original,prior)
+  assert.deepEqual(actual.scene.runs,{})
+  assert.equal(actual.words.round,null)
+  await dest.evaluate(()=>guestLibrary())
+  await select(dest,raw)
+  await dest.waitForSelector('#visitor-review')
+  assert.match(await dest.innerText('#visitor-review'),/无需重复/)
+  await dest.close()
+  console.log('PASS optional practice export, independent guest copy and duplicate checks, cross-language restore, 10 failed writes rolled back, unknown keys and private data excluded')
 }
 async function scenario(){
  const browser=await chromium.launch({channel:'chrome'})
@@ -236,6 +335,7 @@ async function scenario(){
   assert.ok(await p.evaluate(()=>mockArchive.reads>1&&mockArchive.finished.at(-1)===mockArchive.requests.at(-1)))
   assert.ok(await fits())
   assert.equal(await p.evaluate(()=>localStorage.progress),original)
+  if(!process.argv[2]&&!process.argv[3])await practiceTransfer(browser)
   assert.deepEqual(errors,[])
   console.log('PASS three failed storage writes, stale tab, simulated Android document callback, cancelled and stale actions, multi-chunk preview, no network')
  }finally{await browser.close()}

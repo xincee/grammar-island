@@ -1,0 +1,49 @@
+.sr .rd-shortcut { min-height:44px; color:#095f55; font-size:15px; line-height:1.5; gap:6px; padding:8px 6px; margin-top:-9px }
+.sr .rd-shortcut:hover { background:#def3ec }
+.sr.rd { gap:13px }
+.rd>div,.rd .rd-title>div { min-width:0 }
+.rd .rd-title {
+  display:grid; grid-template-columns:minmax(0,1fr) 92px; padding:18px;
+  background:#0f555a; color:white; border-radius:22px; align-items:center; gap:12px
+}
+.rd .rd-title h1 { color:white; margin:3px 0 8px; font-size:25px }
+.rd .rd-title p { font-size:15px; line-height:1.55; color:#f1fffc }
+.rd .rd-title small { color:#baf4df; font-weight:650 }
+.rd .rd-title>svg { display:block; width:100%; height:auto; max-height:110px }
+.rd .rd-resume { grid-column:1/-1; background:#ffdc8b; color:#4b2c04; gap:7px; min-height:48px; font-size:16px }
+.rd .rd-kind { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:4px; border-radius:17px; background:#d6eee7 }
+.rd .rd-kind button { color:#245560; font-weight:650; font-size:15px; padding:8px 5px }
+.rd .rd-kind button[aria-pressed=true] { color:#00584f; background:white; box-shadow:0 3px 6px #164e4214 }
+.rd .rd-filters,.rd .rd-plan,.rd .rd-list,.rd-cta { display:flex; gap:8px; flex-wrap:wrap }
+.rd .rd-filters button { background:white; border:1px solid #bfded4; padding:9px 13px; font-size:15px; color:#245560 }
+.rd .rd-filters button[aria-pressed=true] { background:#115960; color:white; font-weight:650; border-color:#115960 }
+.rd .rd-plan[hidden] { display:none }
+.rd .rd-plan button,.rd-cta button,.rd .rd-list>.sr-soft { flex:auto; min-height:48px; gap:6px; padding:10px 14px }
+.rd .rd-plan button:only-child { width:100% }
+.rd .sr-soft-note>button { width:100% }
+.rd .rd-list { gap:10px }
+.rd .rd-list .sr-empty { width:100% }
+.rd .rd-one { gap:10px; padding:14px; overflow-wrap:anywhere }
+.rd-one i { width:44px; height:44px; background:#e7f7ef; border-radius:15px; color:#08695e; display:grid; place-items:center }
+.rd-one i svg { width:24px; height:24px }
+.rd-one em { font-style:normal; font-weight:650; color:#03655d }
+.rd-one.rd-help em { color:#905107 }
+.rd-one.rd-help i { color:#8a5003; background:#fff0cd }
+.rd button:focus-visible,.rd-cta button:focus-visible { outline:3px solid #165e9a; outline-offset:2px }
+.rd .rd-resume:focus-visible { outline-color:white }
+.sr .rd-cta .sr-soft { gap:6px }
+@media(max-width:410px) {
+  .rd .rd-title { grid-template-columns:minmax(0,1fr) 74px; padding:16px; gap:10px }
+  .rd .rd-title h1 { font-size:23px }
+  .rd .rd-filters { gap:6px }
+  .rd .rd-filters button { padding-inline:10px; font-size:14px }
+  .rd .rd-one { gap:10px; padding:12px }
+  .rd .rd-plan button,.rd-cta button { padding:9px 7px; font-size:15px }
+}
+@media(max-width:350px) {
+  .rd .rd-title { grid-template-columns:minmax(0,1fr) 62px; padding:14px }
+  .rd .rd-title h1 { font-size:21px }
+  .rd .rd-plan button { gap:2px; padding-inline:4px }
+  .rd .rd-one { gap:8px }
+  .rd .rd-one small { font-size:13px }
+}

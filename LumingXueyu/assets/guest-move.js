@@ -21,14 +21,18 @@ const GuestShelf=(()=>{
   function install(store,file,key){
     if(!guestSlotPattern.test(key)||Object.keys(store).some(k=>k===key||k.startsWith(key+'|')))throw Error('请重新选择文件。')
     const body=JSON.stringify(file.body)
+    const extra=file.practice ? Object.entries(PracticeArchive.parse(file.practice).records)
+      .map(([suffix,value])=>[key+'|'+suffix,JSON.stringify(value)]) : []
     // Last write is the active pointer. If storage is full we only discard the
     // freshly staged keys, never the visitor's original data or lesson drafts.
     try{
       store.setItem(key,body)
       store.setItem(key+'|source',JSON.stringify({exportedAt:file.exportedAt,importedAt:new Date().toISOString()}))
-      if(store.getItem(key)!==body)throw Error()
+      for(const [name,raw] of extra)store.setItem(name,raw)
+      if(store.getItem(key)!==body || extra.some(([name,raw])=>store.getItem(name)!==raw))throw Error()
       activate(store,key)
     }catch{
+      for(const [name] of extra)store.removeItem(name)
       store.removeItem(key+'|source')
       store.removeItem(key)
       throw Error('副本没有写入。请检查本机可用空间，原档案仍然保留。')
@@ -121,7 +125,9 @@ function guestLibrary(){
 function guestPreview(file){
   if(!guestReady())return
   const b=file.body, owner=guestSlot, initial=ls.getItem(owner)
-  const sameKey=GuestShelf.cards(ls).find(x=>ls.getItem(x.key)===JSON.stringify(b))?.key
+  const sameCopy=key=>ls.getItem(key)===JSON.stringify(b) &&
+    (!file.practice || PracticeArchive.equal(PracticeArchive.capture(ls,key),file.practice))
+  const sameKey=GuestShelf.cards(ls).find(x=>sameCopy(x.key))?.key
   const stats=[
     [Object.keys(b.done).length,'已学语法点'],[Object.keys(b.days).length,'学习天数'],
     [b.seals?.length||0,'海岛勋章'],[b.custom.length,'自建课程'],
@@ -131,6 +137,7 @@ function guestPreview(file){
     [Object.values(b.confidence||{}).reduce((n,x)=>n+Confidence.num(x[2]),0),'讲过的例句'],
     [Object.values(b.confidence||{}).reduce((n,x)=>n+Confidence.num(x[3]),0),'独立讲清']
   ]
+  if(file.practice)stats.push(...PracticeArchive.summary(file.practice))
   box('先核对，再迁入','<div id="visitor-review"><div class="visitor-hero">'+artOf('俊毅')+
     '<div><small>文件导出时间 · 北京时间</small><p>'+esc(guestDay(file.exportedAt))+'</p><b>'+esc(b.name)+'</b></div></div>'+
     '<div class="archive-metrics">'+stats.map(([n,k])=>'<div><b>'+n+'</b><small>'+k+'</small></div>').join('')+'</div>'+
@@ -149,7 +156,7 @@ function guestPreview(file){
     try{
       if(initial!==ls.getItem(owner))throw Error('本机档案已变更，请重新核对。')
       if(sameKey){
-        if(ls.getItem(sameKey)!==JSON.stringify(b))throw Error('副本已变更，请重新选择。')
+        if(!sameCopy(sameKey))throw Error('副本已变更，请重新选择。')
         GuestShelf.activate(ls,sameKey)
       }else GuestShelf.install(ls,file,'visitor-'+keygen())
       location.reload()

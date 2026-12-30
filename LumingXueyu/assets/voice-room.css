@@ -1,0 +1,111 @@
+/* The sender's recording stays separate from the learner's note and reply. */
+.sr.vb,.vb-entry { --vb-sea:#104e55; --vb-ink:#143e48; --vb-teal:#00695d; --vb-muted:#3a5e67 }
+.sr.vb { gap:14px }
+.vb [hidden] { display:none!important }
+.sr .vb-entry,.vb .vb-sender { display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center; gap:12px; text-align:left }
+.sr .vb-entry {
+  border:1px solid #abd5d7; border-radius:18px; padding:13px; color:var(--vb-ink); background:#effbfd;
+  width:100%; white-space:normal; overflow-wrap:anywhere
+}
+.sr .vb-entry>svg:first-child,.vb-sender i {
+  color:#176086; border-radius:15px; background:#cfeefa; padding:10px; width:46px; height:46px
+}
+.sr .vb-entry small { font-size:14px; line-height:1.5; color:#325d6d }
+.sr .vb-entry b { font-size:17px; line-height:1.5; margin:0 0 2px }
+.vb-entry:hover { box-shadow:0 2px 8px #14465610 }
+.vb .vb-feature {
+  display:grid; grid-template-columns:minmax(0,1fr) 98px; gap:14px; padding:19px;
+  border-radius:22px; background:var(--vb-sea); color:white; align-items:center
+}
+.vb .vb-feature h1 { font-size:24px; color:white; margin:5px 0 9px }
+.vb .vb-feature p { font-size:16px; line-height:1.55; color:#f5fffc }
+.vb .vb-feature small { color:#b8f5df; font-weight:650 }
+.vb-feature>svg { width:100%; height:auto }
+.vb-feature .sr-gold { grid-column:1/-1; gap:6px }
+.vb-tab { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px }
+.vb .vb-tab button { font-size:15px; color:var(--vb-sea); min-height:46px; padding:9px 2px; border:1px solid #b9dcd4; background:white }
+.vb .vb-tab [aria-pressed=true] { background:var(--vb-sea); color:white; border-color:var(--vb-sea) }
+.vb .vb-task h1,.vb .vb-task h1.sr-cue { font-size:22px; line-height:1.45; color:var(--vb-ink); padding:0; margin:4px 0 0 }
+.vb .vb-task small { font-size:15px; font-weight:650; color:var(--vb-teal) }
+.vb .vb-player { border-radius:21px; background:var(--vb-sea); color:white; padding:16px; display:grid; gap:12px }
+.vb .vb-sender { gap:10px }
+.vb .vb-sender>span { color:#dfebef; font-size:14px; font-weight:650; align-self:start; margin-top:3px }
+.vb .vb-sender b { font-size:18px; font-weight:700; color:white; line-height:1.5 }
+.vb .vb-sender small { color:#b8f4df; font-size:14px; font-weight:550 }
+.vb-sender i { background:#267178; color:#ffdb85; display:grid; place-items:center }
+.vb-sender i svg { width:26px; height:26px }
+.vb .vb-listen { display:grid; align-items:center; grid-template-columns:auto minmax(0,1fr) auto; gap:13px }
+.vb .vb-listen .vb-go { padding:10px 12px; color:#3c2700; background:#ffcf62; gap:6px; min-height:48px; font-size:16px; min-width:106px }
+.vb .vb-go svg { width:24px; height:24px }
+.vb .vb-slow { color:white; background:#145c61; border:1px solid #89c8c1; font-size:15px; min-width:57px; padding:8px 10px }
+.vb .vb-bars { display:flex; height:36px; overflow:hidden; align-items:center; gap:2px; min-width:0 }
+.vb-bars i { display:block; flex:1; border-radius:2px; background:#79b9b4 }
+.vb-bars i.played { background:#ffda77 }
+.vb .vb-tools { display:flex; gap:10px; padding-top:7px; margin-bottom:-8px; border-top:1px solid #428080 }
+.vb .vb-tools button { flex:1; color:white; font-size:15px; padding:8px 5px; gap:6px }
+.vb .vb-tools button[aria-expanded=true] { background:#25696e }
+.vb .vb-script { padding:13px; border-radius:14px; color:var(--vb-ink); background:#f1fbf7 }
+.vb .vb-script p,.vb .vb-lines p { line-height:1.55; font-size:16px; color:var(--vb-muted); margin:6px 0 0 }
+.vb .vb-script p[lang],.vb .vb-lines p[lang] { font-size:19px; font-weight:600; line-height:1.47; color:var(--vb-ink) }
+.vb .vb-script p[lang] { margin:0 }
+.vb .vb-wait { font-size:16px; color:var(--vb-muted); line-height:1.6; margin:0 2px }
+.vb .vb-work,.vb .vb-record,.vb .vb-answer,.vb .vb-choices,.vb .vb-lines { display:grid; gap:10px; grid-template-columns:minmax(0,1fr) }
+.vb .vb-answer { border:1px solid #c3ded5; background:white; border-radius:20px; padding:16px }
+.vb .vb-answer label { font-weight:600; color:var(--vb-ink); font-size:16px; line-height:1.5 }
+.vb .vb-input { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px }
+.vb .vb-input input {
+  font-size:18px; font-weight:500; line-height:1.5; color:var(--vb-ink); margin:0; min-width:0; width:100%;
+  padding:7px 12px; border:1px solid #7fa4a4; border-radius:13px; min-height:50px
+}
+.vb .vb-input input::placeholder { font-size:15px; font-weight:450; color:#536c75 }
+.vb .vb-keys { display:flex; gap:5px; flex-wrap:wrap }
+.vb .vb-keys button { min-width:44px; padding:6px 7px; color:#255873; font-size:18px; background:#ecf7fe }
+.vb .vb-open { background:#f3f7f9; color:#1c5779; padding:8px 12px; font-size:15px; gap:5px }
+.vb .vb-choices button {
+  background:#f3fbf8; color:#123e43; font-size:17px; border:1px solid #b8d9d1;
+  justify-content:flex-start; text-align:left; padding:11px 13px; gap:11px; min-height:50px
+}
+.vb .vb-choices i { flex:none; font-size:14px; font-style:normal; display:grid; place-items:center; color:var(--vb-teal);
+  border-radius:8px; border:1px solid #bbd9d5; width:26px; height:26px; background:white }
+.vb .vb-tip,.vb .vb-choices button.vb-wrong { border-color:#d39450; color:#703f0b; background:#fff3d7 }
+.vb .vb-tip { padding:11px; border-radius:12px; font-size:16px }
+.vb .vb-feedback { background:#fff; padding:16px; border-radius:19px; border:1px solid #afdad1 }
+.vb .vb-feedback small { font-size:15px; color:var(--vb-teal); font-weight:700 }
+.vb .vb-feedback b { font-size:22px; line-height:1.45; margin:3px 0 }
+.vb .vb-feedback p { font-size:16px; line-height:1.55; color:#294f59 }
+.vb .vb-note { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-start;
+  background:#fff3d2; border:1px solid #eaca93; border-radius:13px; color:#633e03; padding:10px 14px }
+.vb .vb-note>span { font-size:15px; font-weight:550 }
+.vb .vb-note>b { font-size:18px }
+.vb .sr-turn { margin-top:0 }
+.vb .vb-lines>div { background:white; border:1px solid #bfded5; padding:14px; border-radius:18px }
+.vb .vb-lines>div.sr-playing { box-shadow:inset 5px 0 #216d92 }
+.vb .vb-lines small { font-size:15px; background:#eaf6f6; border-radius:12px; padding:10px 12px; margin-top:12px; color:#285461 }
+.vb .vb-lines mark { color:#653700; background:#ffe294; border-radius:5px; padding:0 2px }
+.vb .vb-lines button { color:#195a83; background:#e7f4fd; gap:6px; padding:8px 12px; font-size:15px }
+.vb .vb-lesson { display:flex; justify-content:center; text-align:center; gap:9px; min-height:52px; color:var(--vb-teal) }
+.vb .vb-lesson svg { flex:none }
+.vb :is(button,input):focus-visible,.vb-entry:focus-visible { outline:3px solid #165d9b; outline-offset:2px }
+.vb :is(.vb-player,.vb-feature) button:focus-visible { outline-color:#fff }
+@media (max-width:410px) {
+  .vb .vb-task h1,.vb .vb-task h1.sr-cue { font-size:21px }
+  .vb .vb-feature { padding:16px; grid-template-columns:minmax(0,1fr) 73px; gap:12px }
+  .vb .vb-feature h1 { font-size:22px }
+  .vb .vb-player,.vb .vb-answer { padding:13px }
+  .vb .vb-keys { gap:3px }
+  .vb .vb-listen { gap:10px }
+  .vb .vb-bars { gap:1px }
+  .vb .vb-tools { padding-top:6px }
+  .vb .vb-player { gap:10px }
+  .vb .vb-tab { gap:5px }
+}
+@media (max-width:350px) {
+  .sr.vb { gap:11px }
+  .vb .vb-sender { grid-template-columns:40px minmax(0,1fr) auto; gap:8px }
+  .vb .vb-sender b { font-size:17px }
+  .vb-sender i { height:40px; width:40px; padding:8px }
+  .vb .vb-tab button { font-size:14px; padding:8px 1px }
+  .vb .vb-listen .vb-go { padding:9px 7px; font-size:15px; min-width:96px }
+  .vb .vb-input input { padding:7px 10px }
+  .vb .vb-bars { gap:.75px }
+}

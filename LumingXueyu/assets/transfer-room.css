@@ -1,0 +1,27 @@
+/* A compact 2 by 2 grid on narrow screens keeps the actions thumb-sized. */
+.sr-tools { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.sr-tools button[data-sr=transfer]>svg { color:#9b4f34; background:#ffe5d9 }
+.tr-plan,.tr-target {
+  padding:22px; border-radius:22px; display:grid; gap:12px;
+  background:#edf8f4; border:1px solid #bedfd5
+}
+.tr-plan-top { display:flex; align-items:center; gap:8px; color:#00695f; font-weight:700 }
+.tr-plan-top svg { width:28px; height:28px }
+.tr .sr-turn { margin:0; border-radius:20px; border-color:#cde4de }
+.tr strong { color:#773e13; background:#ffdf9c; padding-inline:4px; border-radius:5px; box-decoration-break:clone }
+.tr .sr-hint,.tr .tr-alt { display:grid; gap:8px }
+.tr .sr-hint [lang],.tr .tr-alt [lang] { font-size:17px }
+.tr .sr-hint .sr-line-actions button { background:#fff }
+.tr .sr-hint .sr-line-actions button[aria-pressed=true] { background:#245572 }
+@media(max-width:790px){
+  .sr-tools { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .sr-tools button { grid-template-columns:auto minmax(0,1fr); justify-items:start; text-align:left; padding:10px; border-radius:16px }
+  .sr-tools button>svg { width:34px; height:34px; padding:7px }
+  .tr-plan,.tr-target { padding:16px }
+}
+@media(max-width:374px){
+  .sr-tools button { padding:10px 6px; gap:5px }
+  .sr-tools button>svg { width:27px; height:27px; padding:5px; border-radius:9px }
+  .sr-tools b { font-size:14px }
+  .sr-tools small { font-size:12px }
+}

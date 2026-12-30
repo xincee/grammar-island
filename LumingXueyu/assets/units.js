@@ -167,7 +167,7 @@ const unitTip = (who, title, text, c) =>
   '<div class="tip ' + c + '">' + artOf(who) + '<p>' + (title ? '<b>' + esc(title) + '</b>' : '') + text + '</p></div>'
 const unitWords = (x, words) =>
   words.length
-    ? '<section class="card words"><h2>生词</h2><dl>' + words.map(([w, zh]) => '<div><dt lang="' + unitTongue(x) + '">' + esc(w) + '</dt><dd>' + esc(zh) + '</dd></div>').join('') + '</dl></section>'
+    ? '<section class="card words"><h2>生词</h2><dl>' + words.map(([w, zh]) => '<div><dt lang="' + unitTongue(x) + '">' + esc(w) + '</dt><dd>' + esc(zh) + '</dd></div>').join('') + '</dl>' + WordDesk.unitLink(x,words===x.read.words?'read':'talk') + '</section>'
     : ''
 // 撇号只在要写整句、或答案里用得到时给。
 const unitKeys = (x, need = true) =>
@@ -207,7 +207,8 @@ const unitViews = { '': unitMain, read: unitRead, talk: unitTalk, write: unitWri
 const unitHtml = () => '<div class="un" data-part="' + unitAt.part + '">' + unitViews[unitAt.part](unitById[unitAt.id]) + '</div>'
 const unitShown = () => !!unitAt && !!main.querySelector('.un')
 function unitOpen(id, part = '') {
-  unitAt = { id, part }
+  const entry=page===1&&$('#search')?{back:CourseFinder.remember(),part}:unitAt?.id===id?unitAt.entry:undefined
+  unitAt = { id, part, entry }
   showPage(unitHtml(), unitBack)
   unitBind()
 }
@@ -216,6 +217,7 @@ function unitBack(lesson) {
   const x = lesson !== undefined && unitOfLesson(lesson)
   if (x) return unitOpen(x.id)
   if (!unitAt) return go(0)
+  if (unitShown() && unitAt.entry && (!unitAt.part || unitAt.entry.part===unitAt.part)) return unitAt.entry.back()
   if (unitShown() && !unitAt.part) return unitHomeward()
   unitOpen(unitAt.id)
 }
@@ -311,6 +313,8 @@ function unitMain(x) {
     '</div></div><div class="use"><h2>学完用起来</h2>' +
     duty('read', '梦颖', 0, '带你读', '短文：' + x.read.title, '读完做 3 道题', unitDid(x, 'read')) +
     duty('talk', '丹妮', 1, '带你说', '对话：' + x.talk.title, '补 ' + x.talk.blanks.length + ' 处', unitDid(x, 'talk')) +
+    SceneRoom.entry(x,'unit') +
+    FieldRoom.entry('unit',x.id) +
     duty('write', '梦颖', 0, '带你写', '写几句：' + x.write.title, '先写 3 句，再写自己的', unitDid(x, 'write')) +
     duty('quiz', '成斌', 3, '出题', '单元小测', q ? '对了 ' + q.right + ' 道' + (unitPassed(x) ? '，过了' : '') : x.quiz.length + ' 道新题，对 ' + UNIT_PASS + ' 道就过', unitPassed(x)) +
     (todo.length

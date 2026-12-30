@@ -1,0 +1,32 @@
+.sr .rx-fix {
+  border:1px solid #b6d8d7; border-radius:16px; background:#f5fbfc; font-size:16px;
+  min-width:0; width:100%; color:#133e4b; margin:0; overflow-wrap:anywhere; padding:0 12px
+}
+.sr .rx-fix summary { font-size:16px; font-weight:650; color:#165973; cursor:pointer; padding:11px 0; min-height:46px; line-height:1.5 }
+.rx-fix .rx-body,.rx-fix .rx-picks,.rx-fix .rx-lines { display:grid; gap:10px; grid-template-columns:minmax(0,1fr) }
+.rx-fix .rx-body { padding:0 0 12px }
+.rx-fix .rx-lines { gap:5px }
+.sr .rx-fix p[lang] { line-height:1.65; font-size:18px; color:#133e4b; font-weight:550; white-space:pre-wrap }
+.sr .rx-fix small { color:#3a5966; font-size:14px }
+.sr .rx-lines small { font-weight:650; color:#124e61 }
+.rx-fix p+small { margin-top:4px }
+.rx-fix :is(del,ins,.rx-gap) {
+  box-decoration-break:clone; -webkit-box-decoration-break:clone; padding:1px 3px; border-radius:6px
+}
+.rx-fix :is(del,.rx-gap) { color:#773f06; background:#ffe4aa }
+.rx-fix .rx-gap { font-weight:800; margin-right:3px; font-size:14px }
+.rx-fix ins { color:#005748; background:#ccf2df; text-underline-offset:3px }
+.sr .rx-fix button {
+  background:white; border:1px solid #bedadb; color:#174e65; min-width:44px; min-height:46px;
+  line-height:1.45; border-radius:12px; padding:9px 10px; gap:8px; font-size:15px; white-space:normal
+}
+.sr .rx-picks button { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; text-align:left }
+.sr .rx-picks b { font-size:14px; font-weight:550; color:#385665 }
+.rx-picks button span { font-size:16px; line-height:1.55; font-weight:650 }
+.rx-picks button svg { width:18px; height:18px; vertical-align:middle; margin-top:-3px }
+.rx-actions { display:flex; flex-wrap:wrap; gap:8px }
+.sr .rx-actions button { flex:auto; padding-inline:7px }
+.rx-fix button:focus-visible,.rx-fix summary:focus-visible { outline:3px solid #13689a; outline-offset:2px }
+@media (hover:hover) {
+  .sr .rx-fix button:hover { border-color:#23756d; box-shadow:0 2px 6px #15504015 }
+}

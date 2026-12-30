@@ -131,7 +131,7 @@ function readerOpen(id,at=null,back=()=>readerShelf()){
     '<div class="read-tabs" role="group" aria-label="字幕显示">'+
     [['hear','只听声音'],['original','原文'],['both','双语']].map(([value,label])=>'<button data-text="'+value+'" aria-pressed="'+(prefs.mode===value)+'">'+label+'</button>').join('')+'</div></div>'+
     '<div class="read-train"><button data-read="spell">'+artOf('章意')+'<span>听写单词</span></button><button data-read="shadow">'+artOf('老米')+'<span>跟读这句</span></button></div>'+
-    '<div class="read-finish"></div><div class="read-index-head"><h2>分句听</h2><span></span></div><div class="read-index"></div>'+
+    '<div class="wd-reader"></div><div class="read-finish"></div><div class="read-index-head"><h2>分句听</h2><span></span></div><div class="read-index"></div>'+
     '<button class="go read-paper" data-read="paper">读短文，做理解题</button>'+
     '<button class="link" data-read="books">查看全部听读</button><small class="read-description">朗读由本机模型合成。完整听完一句才会记录，听写只记不看提示一次写对的句子。</small></div>',back)
   const r=activeReader={...book,root:$('.reader'),i,owner:storageKey(),session:sessionKey,prefs,attempt:0,running:false,clip:null}
@@ -178,6 +178,7 @@ function readerCaption(r){
   const {root,prefs,i,lines,lang}=r,line=lines[i]
   const counter=root.querySelector('.read-counter span')
   counter.textContent='第 '+(i+1)+' / '+lines.length+' 句'
+  root.querySelector('.wd-reader').innerHTML=prefs.mode==='hear'?'':WordDesk.related(r.x,line.file)
   root.querySelector('.read-caption').innerHTML=prefs.mode==='hear'?
     '<div class="read-blind">'+readerHeadphones()+'<p>先听一听，再打开原文。</p></div>':
     '<p lang="'+lang+'">'+esc(line.raw).replace(/\*([^*]+)\*/g,'<b>$1</b>')+'</p>'+

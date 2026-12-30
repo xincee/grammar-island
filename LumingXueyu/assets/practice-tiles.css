@@ -1,0 +1,25 @@
+.sr .sr-mode:has([data-mode="blocks"]) {grid-template-columns:repeat(3,minmax(0,1fr))}
+.sr .sr-mode button {padding-inline:6px; font-size:16px}
+.pt {display:grid; gap:10px; min-width:0}
+.pt-bank,.pt-picked,.pt-tools {display:flex; flex-wrap:wrap; align-content:flex-start; gap:7px; min-width:0}
+.pt-picked {padding:7px; border:1px dashed #76ad9e; border-radius:16px; background:#f2faf6}
+.pt-picked small {width:100%; text-align:center; padding:11px}
+.pt-tools button {flex:auto; padding-inline:6px; font-size:14px; color:#07675d}
+.pt-tools button:disabled,.pt button.sr-primary:disabled {opacity:.6}
+.sr .pt-chip {
+  font:600 17px/1.35 'Segoe UI',Arial,sans-serif; min-height:44px; padding:8px 12px;
+  color:#153f53; border:1px solid #a7c7d2; border-radius:13px; background:#f6fbff;
+  box-shadow:0 2px #b0cdd5; overflow-wrap:anywhere; max-width:100%;
+}
+.sr .pt-chip:enabled:hover {background:#e1f4fd;border-color:#538a9e}
+.sr .pt-chip:disabled {color:transparent; background:#eef4f6; border-color:#e5eff2; box-shadow:none; opacity:1; cursor:default}
+.pt-picked .pt-chip {background:white; border-color:#76baac; box-shadow:0 2px #a8d7c4}
+.sr .pt-chip.pt-wrong,.sr .pt-chip.pt-clue {background:#fff0ca; border-color:#b96b0a; color:#6a3902}
+.pt .pt-message {color:#3b5c68; font-size:15px}
+@media(max-width:375px) {
+  .sr .sr-mode button {padding-inline:3px;font-size:15px}
+  .pt-tools {gap:2px}
+  .pt-tools button {padding-inline:3px;font-size:14px}
+  .pt-tools svg {display:none}
+  .sr .pt-chip {font-size:16px;padding:7px 9px}
+}

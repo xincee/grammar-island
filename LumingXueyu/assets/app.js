@@ -13,6 +13,7 @@ const $ = (s) => document.querySelector(s),
   nav = [
     [0, '学习', 'home'],
     [1, '全部课程', 'book'],
+    [7, '实战', 'chat'],
     [3, '我的进度', 'chart'],
     [6, '更多', 'star'],
   ],
@@ -296,16 +297,9 @@ const childRoute = () => !u.age && nowLang() === 'en'
 // 五条路线，名字和 unit-data.js 的 path 一致。青少年分初中、高中，存在 exams.path；
 // 旧用户没有这一项：选过「优先 B2」的到高中，其余到初中。学过的课不受影响。
 const routeNames = { primary: '小学', middle: '初中', senior: '高中', adult: '成人', spanish: '西班牙语' }
-const studyPath = () =>
-  nowLang() === 'es'
-    ? 'spanish'
-    : u.age === 2
-      ? 'adult'
-      : !u.age
-        ? 'primary'
-        : (u.exams?.path || (u.focusLevel === 'B2' ? 'senior' : 'middle')) === 'senior'
-          ? 'senior'
-          : 'middle'
+const englishPath = () => u.age === 2 ? 'adult' : !u.age ? 'primary' :
+  (u.exams?.path || (u.focusLevel === 'B2' ? 'senior' : 'middle')) === 'senior' ? 'senior' : 'middle'
+const studyPath = () => nowLang() === 'es' ? 'spanish' : englishPath()
 const routeUnits = () => unitData.filter((x) => x.path === studyPath())
 // 课的先后。初中照 learnOrder；高中、成人先走自己单元里的课，不在单元里的接在后面。
 const routeOrder = () => {
@@ -380,8 +374,10 @@ function go(n) {
     if ([2, 4, 5].includes(n)) n = page = 0
   }
   $('#bar').innerHTML =
-    `<div class="logo">${compassLogo()}${brand.zh}</div><nav>${nav.map(([to, name, symbol]) => btn(icon(symbol) + name, 'go(' + to + ')', to === n || (to === 6 && [2, 4, 5].includes(n)) ? 'on' : '')).join('')}</nav><div class="flex">${n && nowLang() === 'en' ? btn(gold + u.coins, 'go(4)', 'coin') : ''}${btn('<img class="avatar" src="seal.svg" alt="我的账号">' + icon('down'), 'profile()')}</div>`
-  main.innerHTML = [home, library, arena, stats, shop, atlas, more][n]()
+    `<div class="logo">${compassLogo()}${brand.zh}</div><nav aria-label="主导航">${nav.filter(([to]) => to !== 7 || !staffAccount()).map(([to, name, symbol]) => btn(icon(symbol) + name, 'go(' + to + ')', to === n || (to === 6 && [2, 4, 5].includes(n)) ? 'on' : '')).join('')}</nav><div class="flex">${(!n || n === 7) && !staffAccount() ? routeButton() : ''}${n && n !== 7 && nowLang() === 'en' ? btn(gold + u.coins, 'go(4)', 'coin') : ''}${btn('<img class="avatar" src="seal.svg" alt="我的账号">' + icon('down'), 'profile()')}</div>`
+  $('#bar nav .on')?.setAttribute('aria-current','page')
+  main.innerHTML = [home, library, arena, stats, shop, atlas, more, SceneRoom.hub][n]()
+  if (n === 7) SceneRoom.bindHub()
   if (n === 1) filterList()
 }
 function week() {
@@ -460,10 +456,12 @@ function setPlan() { return DayEditor.savePlan() }
 // { label, back } 是从练习里来，返回时接着练；都没有就回到打开它的那一页。同一课重新打开，来处不变。
 let lesson = {}
 function learn(id, from) {
+  if (from===undefined && page===1 && $('#search') && !insideBack) from={back:CourseFinder.remember()}
   if (from === undefined && insideBack && lesson.id === id) from = lesson.from
   if(id>=1000 && !all.some(x=>x.id===id))return SetPractice.stale()
   lesson = { id, from, valid:SetPractice.capture([id]) }
   showPage(lessonPage(id), lessonBack)
+  PairRoom.bindInline()
   FilmPlayer.bind(id)
   offerSentence(id)
 }
@@ -553,11 +551,12 @@ function goBehind() {
 }
 function library() {
   const en = nowLang() === 'en'
-  return `<div class="library"><section><div class="row head"><h1>全部课程</h1>${btn('＋ 自定义语法', 'edit()', 'soft')}</div>${en && account ? btn('刷新扩展课程','refreshCloud(this)','link') : ''}<div class="finder"><input placeholder="搜索语法、例句或题目" aria-label="搜索语法、例句或题目" id="search" oninput="filterList()"><select id="grade" aria-label="筛选级别" onchange="filterList()"><option value="">所有级别</option>${options(levelsHere())}</select><select id="order" aria-label="排序" onchange="filterList()">${options(['默认排序', '掌握程度', '自定义题库', '我的自评'])}</select></div><div id="rating" data-rank=""></div></section><div id="results"></div><section id="extra"><div class="with-art">${artOf('成斌')}<div><h2>加练</h2><small>想多练，从这里挑。</small></div></div><div class="more-tools">${btn('分级专项练习', 'examMenu()', 'soft')}${u.age && en ? btn('混着练', 'mixMenu()', 'soft') + btn('改错', 'fixStart()', 'soft') + btn('短文填空', 'clozeMenu()', 'soft') : ''}${btn('教俊毅改句子','Coach.shelf()','soft')}${btn('学习起点小测', 'placementIntro()', 'soft')}${en ? btn('零基础入门', 'resumeIntro()', 'soft') + btn('语法词典', 'glossary()', 'soft') : ''}</div></section><div id="others"></div></div>`
+  return `<div class="library"><section><div class="row head"><h1>全部课程</h1>${btn('＋ 自定义语法', 'edit()', 'soft')}</div>${en && account ? btn('刷新扩展课程','refreshCloud(this)','link') : ''}<div class="finder"><div class="cf-input">${icon('find')}<input placeholder="搜语法、场景、例句或题目" aria-label="搜索语法、场景、例句或题目" id="search" enterkeyhint="search" autocomplete="off" maxlength="100" spellcheck="false" oninput="filterList()"><button class="cf-clear" hidden onclick="CourseFinder.clear()" aria-label="清空搜索">${icon('close')}</button></div><select id="grade" aria-label="筛选级别" onchange="filterList()"><option value="">所有级别</option>${options(levelsHere())}</select><select id="order" aria-label="排序" onchange="filterList()">${options(['默认排序', '掌握程度', '自定义题库', '我的自评'])}</select></div><div id="rating" data-rank=""></div></section><div id="finder-extra"></div><div id="results"></div><section id="extra"><div class="with-art">${artOf('成斌')}<div><h2>加练</h2><small>想多练，从这里挑。</small></div></div><div class="more-tools">${btn('分级专项练习', 'examMenu()', 'soft')}${u.age && en ? btn('混着练', 'mixMenu()', 'soft') + btn('改错', 'fixStart()', 'soft') + btn('短文填空', 'clozeMenu()', 'soft') : ''}${btn('教俊毅改句子','Coach.shelf()','soft')}${btn('学习起点小测', 'placementIntro()', 'soft')}${en ? btn('零基础入门', 'resumeIntro()', 'soft') + btn('语法词典', 'glossary()', 'soft') : ''}</div></section><div id="others"></div></div>`
 }
 function filterList() {
   const query=LessonBank.normalized($('#search').value)
-  let list = all.filter(x=>!query || LessonBank.normalized([...x.v,...(x.questions||[]).flat()].join(' ')).includes(query))
+  const examples=query?CourseFinder.lessonMatches(query):null
+  let list = all.filter(x=>!query || examples.has(x.id) || LessonBank.normalized([...x.v,...(x.questions||[]).flat()].join(' ')).includes(query))
   if ($('#grade').value) list = list.filter((x) => x.level === $('#grade').value)
   if ($('#order').selectedIndex === 1) list.sort((a, b) => [2, 1, 3, 0][statusOf(a.id)] - [2, 1, 3, 0][statusOf(b.id)])
   if ($('#order').selectedIndex === 2) list = list.filter((x) => u.custom.includes(x))
@@ -565,17 +564,19 @@ function filterList() {
   const filter=$('#rating'),choice=filter.dataset.rank
   filter.innerHTML=Coach.filters(list,choice)
   if(choice)list=list.filter(x=>Coach.rank(x.id)===+choice)
-  const rows = items=>items.map(Coach.row).join('')
+  const rows = items=>items.map(x=>Coach.row(x,examples?.get(x.id))).join('')
   // 不搜索不筛选时按单元折叠，和首页同一个顺序。不在单元里的课放最下面，英语按级别分，西语按阶段分。
   const grouped = !choice && !$('#search').value && !$('#grade').value && !$('#order').selectedIndex,
     es = nowLang() === 'es',
     units = unitHome()?.list || [],
     placed = new Set(units.flatMap((x) => x.lessons)),
     shelf = (x) => (es ? (x.id < 1000 ? x.v[1] : '自定义') : x.level)
+  const restrict=!!(choice||$('#grade').value||$('#order').selectedIndex)
+  const hideLesson=CourseFinder.render(query,list.length,restrict)
   $('#extra').hidden = $('#others').hidden = !grouped
   if (!grouped) {
     $('#others').innerHTML = ''
-    $('#results').innerHTML = '<section>' + (rows(list) || (choice?'这里还没有匹配的自评。点「全部」后，可以在课名旁点「自评」做标记。':'暂无匹配的语法点')) + '</section>'
+    $('#results').innerHTML = hideLesson ? '' : '<section><h2>语法课程</h2>' + (rows(list) || (choice?'这里还没有匹配的自评。点「全部」后，可以在课名旁点「自评」做标记。':'暂无匹配的语法点')) + '</section>'
     return
   }
   const scope = libraryScope()
@@ -624,7 +625,7 @@ function edit(id) {
   SetDesk.open(old)
 }
 function stats() {
-  return trailMini()+Coach.summary()+`<section class="state-panel"><h2>知识点掌握情况</h2>${statusStrip(statusCounts())}<small>在三个不同的日子都过关，才算已掌握。之后抽查答错，会变成要复习。</small></section>${nowLang()==='en'?'<div id="lab-summary">'+labSummary()+'</div>':''}${readerLink('stats')}${weakButton()}${account?.role === 'student' ? btn('班级进步榜', 'classBoardView()', 'soft weak-first') : ''}${learningReport(inLang(u.history), '课程答题周报',false,statusName,IslandTrail.weekly(u,today()))}${nowLang() === 'en' ? lensLink(true) + editingLink() + inkPanel() + mailboxPanel() + filmSummary() : ''}<div class="grid"><section>${nowLang() === 'en' ? btn('探险勋章 · ' + seals().length + ' / 4', 'collection()', 'soft') : ''}<h2 class="head">分级进度</h2>${levelsHere()
+  return trailMini()+PracticePath.panel()+Coach.summary()+`<section class="state-panel"><h2>知识点掌握情况</h2>${statusStrip(statusCounts())}<small>在三个不同的日子都过关，才算已掌握。之后抽查答错，会变成要复习。</small></section>${nowLang()==='en'?'<div id="lab-summary">'+labSummary()+'</div>':''}${readerLink('stats')}${weakButton()}${account?.role === 'student' ? btn('班级进步榜', 'classBoardView()', 'soft weak-first') : ''}${learningReport(inLang(u.history), '课程答题周报',false,statusName,IslandTrail.weekly(u,today()))}${nowLang() === 'en' ? lensLink(true) + editingLink() + inkPanel() + mailboxPanel() + filmSummary() : ''}<div class="grid"><section>${nowLang() === 'en' ? btn('探险勋章 · ' + seals().length + ' / 4', 'collection()', 'soft') : ''}<h2 class="head">分级进度</h2>${levelsHere()
     .map((l) => {
       let a = all.filter((x) => x.level === l),
         n = a.filter((x) => u.done[x.id]).length
@@ -848,25 +849,23 @@ function choose() {
   islandWelcome()
 }
 // path 只有青少年用：'middle' 初中，'senior' 高中。
-function switchAge(i, path) {
-  const route = studyPath(),
-    lang = nowLang()
+function switchAge(i, path, language) {
+  const route = studyPath(), previousEnglish = englishPath(), lang = nowLang()
   u.age = i
   if (path) (u.exams ??= {}).path = path
-  // 换语种只在进出「儿童探索」时发生，那边只有英语。
-  if (lang !== nowLang()) openLevels = undefined
+  if (language === 'en' && u.lang === 'es') u.lang = 'en'
+  if (language === 'es' && langAllowed()) u.lang = 'es'
+  // 切换语种时保留另一门语言今天的选课和学习记录。
   all = visibleLessons()
-  // 换了路线就重排今天的新课，今天学过的留着。
   if (route !== studyPath()) {
-    clearWorkRoute()
     openLevels = undefined
-    const kept = (desk().plan || []).filter((id) => all.some(x => x.id === id) && finished(get(id)))
-    plan()
-    desk().plan = [...new Set([...kept, ...desk().plan])].slice(0, u.count)
+    clearWorkRoute()
+    if (lang !== nowLang()) restoreLanguagePlan(previousEnglish)
+    else replanEnglish()
   }
   save()
   go(0)
-  notice('已切换到' + profileName())
+  notice(nowLang() === 'es' ? '现在学西班牙语' : '已切换到' + profileName())
 }
 // 键盘的 Esc 和手机返回键一样：先关弹窗，再退出整页。
 document.addEventListener('keydown', (e) => {

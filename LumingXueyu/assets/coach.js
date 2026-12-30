@@ -40,9 +40,10 @@ const Coach=(()=>{
     $('#rating').dataset.rank=String(value)
     filterList()
   }
-  function row(x,i){
+  function row(x,example){
+    const match=example?'<span class="cf-example"><span lang="'+example.lang+'">'+esc(example.text)+'</span> '+esc(example.zh)+'</span>':''
     return '<div class="task coach-row"><div class="grow"><h3>'+esc(x.v[0])+'</h3>'+
-      '<small>'+esc(x.level)+' · '+esc(x.v[1])+(x.id>=1000?' · '+LessonBank.total(x)+' 题':'')+'</small></div>'+
+      '<small>'+esc(x.level)+' · '+esc(x.v[1])+(x.id>=1000?' · '+LessonBank.total(x)+' 题':'')+'</small>'+match+'</div>'+
       '<div class="coach-tools">'+stateTag(statusOf(x.id))+control(x.id)+
       (u.custom.includes(x)?btn('编辑','edit('+x.id+')'):'')+btn('学习','learn('+x.id+')','soft')+'</div></div>'
   }

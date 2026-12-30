@@ -1,4 +1,4 @@
-"""Build unit readings, --examples or --starts using the local speech models."""
+"""Build unit readings, --examples, --scenes, --transfer, --missions, --pocket, --field, --pairs, --voicebox or --starts using the local speech models."""
 import hashlib, json, math, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 import numpy as np
@@ -6,13 +6,63 @@ import onnxruntime as ort
 from kokoro_onnx import Kokoro
 
 os.chdir(Path(__file__).resolve().parent)
-folder=Path('assets')
-examples='--examples' in sys.argv[3:]
-starts='--starts' in sys.argv[3:]
-if examples and starts:raise ValueError('Select one collection')
-manifest=folder/('start-clips.js' if starts else 'echo-clips.js' if examples else 'reader-clips.js')
-prefix='const StartClips=' if starts else 'const EchoClips=' if examples else 'const ReaderClips='
-if starts:
+folder=Path(os.environ.get('LUMING_VOICE_OUT', 'assets'))
+folder.mkdir(exist_ok=True)
+collections={
+    '--readings':('reader','Reader'), '--examples':('echo','Echo'),
+    '--scenes':('scene','Scene'), '--transfer':('transfer','Transfer'),
+    '--missions':('mission','Mission'), '--pocket':('pocket','Pocket'),
+    '--voicebox':('voicebox','VoiceBox'),
+    '--field':('field','Field'), '--starts':('start','Start'), '--pairs':('pair','Pair')
+}
+flags=sys.argv[3:] or ['--readings']
+if len(flags)!=1 or flags[0] not in collections:
+    raise ValueError('Select one collection from '+', '.join(collections))
+group,symbol=collections[flags[0]]
+manifest=folder/(group+'-clips.js')
+prefix='const '+symbol+'Clips='
+field=group=='field'
+pocket=group=='pocket'
+missions=group=='mission'
+transfer=group=='transfer'
+scenes=group=='scene'
+examples=group=='echo'
+starts=group=='start'
+pairs=group=='pair'
+if group=='voicebox':
+    tasks=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require('./assets/voice-book.js').tasks()))"]))
+    assert len(tasks)==132
+elif pairs:
+    tasks=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require('./assets/pair-book.js').tasks()))"]))
+    assert len(tasks)==444
+elif field:
+    tasks=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require('./assets/field-book.js').tasks()))"]))
+    assert len(tasks)==330 and all(len(row)==5 for row in tasks.values())
+elif pocket:
+    tasks=json.loads(subprocess.check_output(['node','-e',"""
+const lib=require('./assets/pocket-book.js')
+console.log(JSON.stringify(lib.tasks()))
+"""]))
+    assert len(tasks)==360
+elif missions:
+    tasks=json.loads(subprocess.check_output(['node','-e',"""
+const lib=require('./assets/mission-book.js')
+console.log(JSON.stringify(lib.tasks(require('./assets/unit-data.js'))))
+"""]))
+    assert len(tasks)==420
+elif transfer:
+    tasks=json.loads(subprocess.check_output(['node','-e',"""
+const lib=require('./assets/transfer-book.js')
+console.log(JSON.stringify(lib.tasks(require('./assets/unit-data.js'))))
+"""]))
+    assert len(tasks)==132
+elif scenes:
+    tasks=json.loads(subprocess.check_output(['node','-e',"""
+const voices=require('./assets/scene-book.js')
+console.log(JSON.stringify(voices.tasks(require('./assets/unit-data.js'))))
+"""]))
+    assert len(tasks)==723
+elif starts:
     tasks=json.loads(subprocess.check_output(['node','-e',"""
 const voices=require('./assets/start-voices.js')
 console.log(JSON.stringify(voices.tasks(require('./assets/start-cards.js'))))
@@ -31,7 +81,7 @@ const lib=require('./assets/reader-data.js'), book=require('./assets/unit-data.j
 console.log(JSON.stringify(lib.tasks(book.unitData||book)))
 """]))
     assert len(tasks)==706
-prior=json.loads(manifest.read_text().removeprefix(prefix)) if manifest.exists() else {}
+prior=json.loads(manifest.read_text(encoding='utf-8').removeprefix(prefix)) if manifest.exists() else {}
 options=ort.SessionOptions()
 options.intra_op_num_threads=4
 options.inter_op_num_threads=1
@@ -50,6 +100,10 @@ def say(text,lang):
             line=re.sub(r'\bread\b','red',line)
             if line in ("it's",'its'):line="it's"
         if not line.endswith(('.','!','?')):line+='.'
+    if scenes:
+        line=(line.replace('305','three oh five').replace('2009','two thousand nine')
+              .replace('1208','twelve oh eight').replace('300 yuan','three hundred yuan')
+              .replace('506','five oh six').replace('Shenzhen','Shen Jen'))
     if not lang.startswith('en'):return line
     if starts:
         line=(line.replace('Junyi','June Yee').replace('on 3 May','on the third of May')
@@ -127,23 +181,37 @@ def create(tmp,name,line,voice,speed,lang):
     return dict(digest=digest,levels=levels)
 def save(tmp):
     filename=tmp/'manifest'
-    filename.write_text(prefix+json.dumps({k:prior[k] for k in tasks if k in prior},ensure_ascii=False,separators=(',',':'))+'\n')
+    filename.write_text(prefix+json.dumps({k:prior[k] for k in tasks if k in prior},ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
     filename.replace(manifest)
-with tempfile.TemporaryDirectory(dir='.') as directory:
+with tempfile.TemporaryDirectory(dir=folder.parent) as directory:
     tmp=Path(directory)
     # Start with one sample for each age route so voice choices can be checked immediately.
     demo=['read-'+p+'01-0.m4a' for p in 'kjsae']
+    if group=='voicebox':
+        demo=['voicebox-'+p+'01-0.m4a' for p in 'kjsae']
+    if pairs:
+        demo=['pair-'+key+'-0.m4a' for key in ['k01-100','j01-100','s01-4','a01-100','e01-500']]
+    if field:
+        demo=['field-'+code+'-3.m4a' for code in ['k01','j11','s01','a06','e04']]
+    if pocket:
+        demo=['pocket-'+lang+'-talk1-'+str(i)+'.m4a' for lang in ['en','es'] for i in [0,1]]
+    if missions:
+        demo=['mission-'+code+'-start.m4a' for code in ['k01','j11','s01','a06','e04']]
+    if transfer:
+        demo=['transfer-'+p+'01-0.m4a' for p in 'kjsae']
+    if scenes:
+        demo=['scene-'+p+'01-0.m4a' for p in 'kjsae']
     if starts:
         demo=['start-'+p+'0-0-0.m4a' for p in 'kjsae']
     if examples:
         demo=['echo-0-0c0-0.m4a','echo-0-0c0-1.m4a','echo-100-0m0-0.m4a','echo-500-0c0-0.m4a','echo-500-0c0-1.m4a']
     order=demo+[name for name in tasks if name not in demo]
-    lines={name:say(row[0],row[3]) for name,row in tasks.items()}
+    lines={name:say(row[4] if field else row[0],row[3]) for name,row in tasks.items()}
     if examples:
         order=demo+sorted(order[len(demo):],key=lambda name:len(lines[name]))
     start=time.monotonic()
     for i,name in enumerate(order):
-        text,voice,speed,lang=tasks[name]
+        text,voice,speed,lang=tasks[name][:4]
         key=sha((json.dumps(tasks[name],ensure_ascii=False,separators=(',',':'))+'|'+lines[name]+('|es-carrier-2' if text=='setenta' else '|es-carrier-1' if short_word(lines[name],lang) else '')).encode())
         old=prior.get(name,{})
         if old.get('key')==key and (folder/name).exists() and old['digest']==sha((folder/name).read_bytes()):continue

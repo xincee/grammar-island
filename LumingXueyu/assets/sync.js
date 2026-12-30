@@ -201,7 +201,7 @@ function refreshReadingRoute(previous){
   const calendar=main.querySelector('.trail-board')
   const echoBoard=main.querySelector('.echo-library')
   const listening=shadowTake || dlg.querySelector('.mi-desk,.listen-tools')
-  if(!calendar&&!echoBoard&&!echoActive&&!listening&&!main.querySelector('.reader,.read-library,.lens-view,.lens-shelf'))return false
+  if(!calendar&&!echoBoard&&!echoActive&&!listening&&!main.querySelector('.reader,.read-library,.lens-view,.lens-shelf,.sr-sheet,.sr-hub'))return false
   if(previous!==studyPath()){
     pauseIslandMedia()
     go(0)

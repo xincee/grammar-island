@@ -1,4 +1,5 @@
 const {chromium}=require(require.resolve('playwright',{paths:[__dirname+'/offline-tests',__dirname]})),assert=require('node:assert/strict')
+const shot = name => require('node:path').join(process.env.LUMING_TEST_SHOTS || '.',name)
 ;(async()=>{
 const b=await chromium.launch(require('./chrome-audio.cjs'))
 try{
@@ -28,7 +29,7 @@ await p.click('#typedForm button.primary')
 await p.locator('.word-repair').waitFor()
 console.log(await p.innerText('.word-repair'))
 for(const width of [320,390]){await p.setViewportSize({width,height:844});assert(await p.evaluate(()=>dlg.scrollWidth<=dlg.clientWidth+2))}
-await p.screenshot({path:'feedback.png'})
+await p.screenshot({path:shot('feedback.png')})
 const initial=await p.evaluate(()=>JSON.stringify([u,writing.i,writing.right]))
 await p.click('#repair-open')
 assert(!await p.locator('#repair-solution').isVisible())
@@ -38,7 +39,7 @@ for(const value of ['','studys','study']){
  await field.press('Enter')
  assert(await p.innerText('.retry-card [role=status]'))
 }
-await p.screenshot({path:'retry.png'})
+await p.screenshot({path:shot('retry.png')})
 await p.click('.see-answer')
 await p.click('#repair-open')
 assert.equal(await field.inputValue(),'')

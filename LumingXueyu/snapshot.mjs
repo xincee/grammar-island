@@ -33,8 +33,8 @@ function vacant(file) {
     if (present(file + extra)) throw Error('目标或关联日志已存在，请使用空目录或新文件名')
   }
 }
-function syncFile(file) {
-  const fd = openSync(file, 'r')
+function syncFile(file, flags = 'r') {
+  const fd = openSync(file, flags)
   try {
     fsyncSync(fd)
   } finally {
@@ -285,7 +285,8 @@ export async function snapshot(op, sourceName, destinationName) {
       ...(changes ? { removed: changes, verifiedTables:Object.keys(baseline).length } : {}),
     }
     if (!drill) {
-      syncFile(staging)
+      // Windows FlushFileBuffers needs write access to the freshly staged file.
+      syncFile(staging, process.platform === 'win32' ? 'r+' : 'r')
       vacant(destination)
       linkSync(staging, destination)
       // Some filesystems do not support syncing a directory descriptor.

@@ -19,6 +19,7 @@ const nextLesson = () => DayVoyage.readDay().next
 // 返回时做什么；null 表示现在是导航里的页面，不是整页。
 let insideBack = null
 function hushPage(release=false) {
+  SceneRoom.stop()
   FilmPlayer.suspend()
   stopReader(release)
   stopBayStory()
@@ -122,6 +123,7 @@ function lessonPage(id) {
   const { v } = get(id),
     { from } = lesson,
     unit = routeUnits().find((x) => x.lessons.includes(id)),
+    context = PairRoom.inline(unit,id),
     lang = tongue(id),
     { pairs, rule } = splitRule(v[2]),
     marked = markApart(pairs.map((x) => x.text)),
@@ -140,7 +142,9 @@ function lessonPage(id) {
     esc(v[1]) +
     '</small></header>' +
     LessonResume.strip(id) +
+    context +
     lensEntry(id) +
+    (context ? '<details class="pg-hints"><summary>课本例句和规则</summary>' : '') +
     '<div>' +
     sayBox('梦颖', lessonHint(id, unit)) +
     '<div class="card show"><div>' +
@@ -149,6 +153,7 @@ function lessonPage(id) {
     artOf('俊毅') +
     '</div></div>' +
     (rule.length ? '<div class="rules' + (tiles.length > 1 ? ' two' : '') + '">' + tiles.map((s) => '<p>' + esc(s) + '</p>').join('') + '</div>' : '') +
+    (context ? '</details>' : '') +
     // 老米只在有录音的课出现。
     (hasVoice(id)
       ? '<div class="read-along">' +
@@ -179,6 +184,7 @@ function lessonPage(id) {
     (hasVideo(id) ? lessonMovie(id,v[0]) : '') +
     btn('学会了，去练习', 'quiz(' + id + ')', 'go') +
     (id>=1000 ? SetPractice.entry(id) : '') +
+    SceneRoom.entry(unit,'lesson') +
     Coach.entry(id) +
     '<div class="small-ways">' +
     writeButton(id, 'link') +
@@ -186,6 +192,7 @@ function lessonPage(id) {
   )
 }
 async function playLine(button) {
+  PracticeSession.stop()
   const audio = button.parentElement.querySelector('audio'),
     show = () => {
       button.classList.toggle('on', !audio.paused)
@@ -285,7 +292,8 @@ function islandHome() {
     onUnit = !!home?.next && title === home.title,
     at = home ? home.list.findIndex((x) => x.id === home.id) + (onUnit ? 1 : 0) : 0,
     ahead = home ? home.list.slice(at, at + 4) : []
-  const idle = [!work && account && '没有要交的作业', !due.length && '没有到期的复习'].filter(Boolean).join('，'),
+  const practical=PracticePath.home(), placement=StartView.shouldShow()
+  const idle = [!work && account && '没有要交的作业', !due.length && '没有到期的课程复习'].filter(Boolean).join('，'),
     // 学过课、今天又没有复习的，可以混着练。
     mix = !due.length && u.age && !es && done().length
   return (
@@ -316,11 +324,13 @@ function islandHome() {
       ? dutyCard('章意', '今天要复习', due.length + ' 个：' + esc(due.slice(0, 3).map((x) => x.v[0]).join('、')) + (due.length > 3 ? ' 等' : ''), '复习', 'reviewQueue()')
       : '') +
     (es?'':'<div id="lab-reminder">'+labReminder()+'</div>') +
+    (practical || (placement?PracticePath.first():'')) +
+    FieldRoom.entry('home') +
     crewRow(home) +
     readerLink('home') +
     (es ? '' : bayLink()) +
     (idle || !account
-      ? '<div class="card idle"><span>' + (account ? idle + '。' : (due.length ? '' : '没有到期的复习，') + '登录可收作业。') + '</span>' + (mix ? btn('混着练', 'mixMenu()', 'link') : '') + (account ? '' : btn('登录同步', 'cloud()', 'link')) + '</div>'
+      ? '<div class="card idle"><span>' + (account ? idle + '。' : (due.length ? '' : '没有到期的课程复习，') + '登录可收作业。') + '</span>' + (mix ? btn('混着练', 'mixMenu()', 'link') : '') + (account ? '' : btn('登录同步', 'cloud()', 'link')) + '</div>'
       : '') +
     (home
       ? '<div class="between"><h2>' + (!home.next ? '学过的单元' : !ahead.length ? '最后一个单元' : onUnit ? '接下来' : '学到这里') + '</h2>' + btn('全部 ' + home.count + ' 个单元', 'go(1)', 'link') + '</div>' +
@@ -333,7 +343,7 @@ function islandHome() {
           .join('') +
         '</div>'
       : '') +
-    (StartView.shouldShow() ? StartView.home() : '') +
+    (placement && practical ? StartView.home() : '') +
     '<div class="card mine"><div class="between"><h2>我的进度</h2>' +
     btn('详情' + icon('next'), 'go(3)', 'link') +
     '</div><p class="tally">' +

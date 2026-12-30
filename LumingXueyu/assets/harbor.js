@@ -193,13 +193,24 @@ function routeAtlas() {
     '</section>'
   )
 }
-function islandWelcome() {
+function routeButton() {
+  const label = nowLang() === 'es' ? '西班牙语' : routeNames[studyPath()] + '英语'
+  return '<button class="route-pick" aria-label="切换语种和路线，当前' + label +
+    '" onclick="choose()">' + label + icon('down') + '</button>'
+}
+function islandWelcome(language = nowLang(), refocus = false) {
+  const es = language === 'es'
   box(
     '选择学习模式',
     '<div class="welcome harbor-welcome"><div>' +
       HarborArt.banner(0) +
       skiffCast() +
-      '<b>欢迎来到' + brand.zh + '</b><small>我是俊毅，陪你一起学' + langNames[nowLang()] + '</small></div></div>' +
+      '<b>欢迎来到' + brand.zh + '</b><small>我是俊毅，陪你练对话</small></div></div>' +
+      '<div class="welcome-language" role="group" aria-label="选择语种">' +
+      Object.entries(langNames).map(([key, name]) =>
+        '<button aria-pressed="' + (key === language) + '" onclick="islandWelcome(\'' + key + '\',true)">' + name + '</button>'
+      ).join('') + '</div>' +
+      (es ? '<small class="welcome-trial">试学版 · 初中及以上可选，共 20 个单元。内容尚未经教师审核。</small>' : '') +
       // 青少年分初中、高中两个入口，档案里的年龄仍是同一个。
       [
         ['儿童探索', '小学 · 动物与日常', '0'],
@@ -207,23 +218,24 @@ function islandWelcome() {
         ['高中', '时态、长句和写作', "1,'senior'"],
         ['成人实用', '旅行与工作', '2'],
       ]
-        .map(([n, note, run], i) =>
+        .map(([n, note, run], i) => es && i === 0 ? '' :
           btn(
             '<span class="mode-n">' +
-              ['01', '02', '03', '04'][i] +
+              ['01', '02', '03', '04'][i - Number(es)] +
               '</span><span><b>' +
               n +
               '</b><small>' +
-              note +
+              (es ? '西语 · 从问候到日常交流' : note) +
               '</small></span>' +
               icon('next'),
-            'switchAge(' + run + ')',
+            'switchAge(' + run + (i === 1 || i === 2 ? '' : ',undefined') + ",'" + language + "')",
             'option mode-choice',
           ),
         )
         .join('') +
-      '<small>随时可从头像切换模式，学习记录会保留。</small>' +
+      '<small>随时可从首页切换，学习记录会保留。</small>' +
       (!account && u.age==null ? '<div class="visitor-start">'+btn('已有账号，登录','cloud()','link')+
         btn('迁入游客档案','guestLibrary()','link start-import')+'</div>' : ''),
   )
+  if (refocus) dlg.querySelector('.welcome-language [aria-pressed=true]').focus({preventScroll:true})
 }

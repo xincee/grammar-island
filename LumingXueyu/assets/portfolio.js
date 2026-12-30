@@ -159,6 +159,7 @@ async function profileViews(page = 0) {
 }
 function exportForm() {
   const cloud = !!account
+  const hasPractice = !cloud && guestReady() && !!PracticeArchive.capture(ls,storageKey())
   box(
     cloud ? '导出个人学习档案' : '导出本机游客档案',
     info(
@@ -167,11 +168,13 @@ function exportForm() {
         : '仅导出当前设备上的游客学习数据。',
     ) +
       '<p>文件格式为 JSON，包含昵称、自建题目和学习记录。不会导出登录密码、恢复码或跟读录音。' +
-      (cloud?'个人账号档案只供查看，不能用于恢复账号。':'可在另一台设备上作为独立游客副本导入，不含草稿或设备提醒。')+'</p>' +
+      (cloud?'个人账号档案只供查看，不能用于恢复账号，不含本机实战记录。':'可在另一台设备上作为独立游客副本导入，不含草稿或设备提醒。')+'</p>' +
       '<form id="portfolio-save">' +
       (cloud
         ? '<label>验证当前密码<input required autocomplete="current-password" name="password" type="password" maxlength="128"></label>'
         : '') +
+      (hasPractice ? '<label class="flex"><input type="checkbox" checked name="practice">包含各路线实战进度、收藏和实用目标</label>'+
+        '<small>导入到不支持实战记录的旧版时，请取消勾选后再导出。不包含练到一半的题目。</small>' : '') +
       '<label class="flex"><input type="checkbox" required name="safe">我知道文件没有加密，会保存到自己的位置</label>' +
       '<button class="primary">选择保存位置或下载</button></form><div id="archive-export-status" role="status"></div>' +
       btn('返回我的档案', 'studyPortfolio()', 'link'),
@@ -222,9 +225,15 @@ async function exportData(e) {
         account: null,
         profile: { body: u },
       }
+      if (!guestReady()) throw Error('游客档案已变化，请重新打开。')
+      if (form.elements.practice?.checked) data.profile.practice = PracticeArchive.capture(ls,owner)
     }
     if (!form.isConnected || owner !== storageKey() || !sessionCurrent()) return
-    const json = JSON.stringify(data, null, 2)
+    let json = JSON.stringify(data, null, 2)
+    if (!user && new Blob([json]).size>GuestArchive.limit) {
+      json = JSON.stringify(data)
+      if (new Blob([json]).size>GuestArchive.limit) throw Error('档案超过 8 MiB，请减少自建内容或取消包含实战记录。')
+    }
     status.textContent = '请检查保存位置。'
     if (window.IslandPortfolio) {
       IslandPortfolio.save(json)

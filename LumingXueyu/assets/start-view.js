@@ -28,10 +28,12 @@ const StartView=(()=>{
     const path=studyPath(),last=rows(path).at(-1)
     return !!storedAnswer(path)||last?.day===today()||!last&&!routeUnits().some(x=>x.lessons.some(id=>u.done[id]))
   }
-  function home(){
+  function home(compact=false){
     const path=studyPath(),draft=storedAnswer(path),last=rows(path).at(-1)
-    const label=draft?'接着做起点小测':last?'看看我的起点':'已经学过一些？'
-    const note=draft?`做到第 ${draft.picks.length+1} 题 · 今天可续答`:last?'看解析，自己选今天的课':'用 8–12 题找学习起点'
+    const label=compact ? (draft?'继续小测':last?'我的起点':'起点小测') :
+      draft?'接着做起点小测':last?'看看我的起点':'已经学过一些？'
+    const note=compact ? (draft?'第 '+(draft.picks.length+1)+' 题':last?'解析与选课':'8–12 题选课') :
+      draft?`做到第 ${draft.picks.length+1} 题 · 今天可续答`:last?'看解析，自己选今天的课':'用 8–12 题找学习起点'
     return `<button class="card find" data-start-home onclick="placementIntro()"><svg viewBox="0 0 100 100" aria-hidden="true">${FilmArt.prop('map',50,50,.94)}</svg><span><b>${label}</b><small>${note}</small></span>${icon('next')}</button>`
   }
   function abandon(){

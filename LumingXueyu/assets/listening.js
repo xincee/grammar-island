@@ -52,6 +52,7 @@ function stopTutorSpeech(){
   else window.speechSynthesis?.cancel()
 }
 function pauseIslandMedia(){
+  if(typeof SceneRoom!=='undefined')SceneRoom.stop()
   if(typeof StartRelay!=='undefined')StartRelay.stop()
   FilmPlayer.suspend()
   // The native onPause bridge can run before the browser becomes hidden.

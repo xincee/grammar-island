@@ -1,0 +1,134 @@
+.sr .pp-entry {
+  display:grid; align-items:center; grid-template-columns:auto minmax(0,1fr) auto;
+  text-align:left; gap:12px; padding:12px 16px; color:#26434b; background:#fff7e5;
+  border:1px solid #f1d9a1; border-radius:18px
+}
+.pp-entry b { font-size:17px }
+/* Put practice and placement beside the lesson plan, never change that plan. */
+.pp-first { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.pp-first .card.find { margin:0; display:grid; grid-template-columns:42px minmax(0,1fr) 18px; gap:9px; align-items:center; padding:13px }
+.pp-first .pp-first-goal .pp-flag { color:#854907; background:#ffecbc }
+.pp-first .find b { font-size:16px }
+.pp-first .find small { font-size:14px; color:#40616b; font-weight:500 }
+.pp-home { background:white; border:1px solid #c4dfd9; border-radius:18px }
+.pp-home>div { display:flex; gap:5px; align-items:center; padding-right:12px }
+.pp-home .sr-entry { flex:1; border:0; padding:12px; width:auto; min-width:0; grid-template-columns:auto minmax(0,1fr) }
+.pp-home .sr-entry small { margin-top:3px }
+.pp-home .pp-resume { min-height:48px; padding:11px; flex-shrink:0; gap:5px; border-radius:13px; font-weight:700; background:#006b60; color:white }
+.pp-home .pp-resume:hover { background:#005449 }
+.pp-home .pp-resume svg, .pp-home-due svg { width:19px }
+.pp-home .pp-home-due { min-height:46px; width:100%; color:#0b665c; border-top:1px solid #d7e9e4; font-size:15px }
+@media(max-width:520px) {
+  .pp-first .card.find { padding:10px; gap:8px; grid-template-columns:32px minmax(0,1fr); border-radius:17px }
+  .pp-first .find>svg:last-child {display:none}
+  .pp-first .find>svg:first-child,.pp-first .pp-flag { width:32px; height:32px; border-radius:11px }
+  .pp-first .pp-flag svg { width:20px; height:20px }
+  .pp-first .find b { font-size:15px }
+  .pp-first .find small { font-size:13px }
+  .pp-home .sr-entry { padding:12px 6px 12px 10px; gap:9px }
+  .pp-home .sr-entry>svg:first-child { width:34px; height:34px; padding:6px }
+}
+@media(max-width:370px) {
+  .pp-first { gap:7px }
+  .pp-first .card.find { gap:5px; padding:10px 6px; grid-template-columns:26px minmax(0,1fr) }
+  .pp-first .find>svg:first-child,.pp-first .pp-flag { width:26px; height:26px; border-radius:9px }
+  .pp-first .find small { font-size:12px }
+  .pp-home .pp-resume svg { display:none }
+}
+
+.pp-entry small { font-weight:500 }
+.pp-flag,.pp-marker {
+  width:40px; height:40px; border-radius:14px; display:grid; place-items:center; flex-shrink:0;
+  font-size:18px; font-weight:750; background:#e2f5ef; color:#00695e
+}
+.pp-flag svg,.pp-marker svg { width:23px; height:23px }
+.pp-entry .pp-flag { background:#ffe59f; color:#7e4706 }
+.sr .pp-entry:hover { background:#ffefc8; border-color:#d8b465 }
+.pp-intro { display:flex; align-items:center; gap:10px }
+.pp-intro p { color:var(--muted); margin-top:7px }
+.pp-intro .art { width:78px; flex-shrink:0 }
+.pp-choices,.pp-steps { display:grid; grid-template-columns:minmax(0,1fr); gap:10px }
+.pp-pick span span { font-size:15px; color:#415d68; font-weight:500 }
+.pp-cover { padding:12px 20px 20px; color:white; background:#0d555c; border-radius:22px }
+.pp .pp-cover small,.pp .pp-cover p { color:#ddfff7 }
+.pp-cover .sr-meter { margin-top:13px }
+.pp-cover .sr-meter i { background:#ffffff45; height:8px }
+.pp-cover .sr-meter .done { background:#79efd4 }
+.pp-cover .sr-meter .now { background:#ffce63 }
+.pp-cover p { margin-top:12px }
+.pp .pp-switch { padding:5px 12px; color:white; border:1px solid #95c4c0 }
+.pp .pp-switch:hover { background:#276f72 }
+.pp .sr-intro { padding:0 }
+.pp .sr-intro p { margin:4px 0 0; font-size:15px }
+.pp .sr-row:is([aria-pressed=true],[aria-current=step]) {
+  background:#edfcf7; border-color:#168373; box-shadow:inset 0 0 0 1px #168373
+}
+.pp [aria-current=step] .pp-marker { color:white; background:var(--jade) }
+.pp [data-done=true] .pp-marker { color:#116645; background:#cdf4dc }
+.pp .pp-marker { border-radius:50% }
+.pp-panel .sr-heading { margin:0 0 12px }
+.pp-panel h2 { margin:0 }
+.pp-panel button.soft { margin-top:12px; width:100%; min-height:46px }
+.pp-counts {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; text-align:center;
+  padding:16px 4px; border-radius:18px; background:#e1f4ee; color:#355960; font-size:14px
+}
+.pp-counts div+div { border-left:1px solid #afd8cc }
+.pp-counts b { display:block; font-size:24px; line-height:1.35; font-weight:750; color:#005e55 }
+@media(max-width:400px) {
+  .pp .sr-row { gap:10px; padding:12px }
+  .pp .sr-pic { width:52px; height:52px; padding:4px }
+  .pp-intro .art { width:54px }
+  .pp-cover { padding:12px 16px 16px }
+  .pp .pp-pick span span { font-size:14px }
+  .pp-counts { gap:0; font-size:13px }
+  .sr .pp-entry { padding:12px; gap:9px }
+  .pp-entry b { font-size:16px }
+}
+
+/* Short mixed review uses the original notebooks and their controls. */
+.sr .mx-link {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; text-align:left;
+  background:#e4f5f1; border:1px solid #aedcd3; padding:12px 15px; color:var(--deep-sea); border-radius:18px
+}
+.sr .mx-link:hover { background:#d4f2ea }
+.mx-link>svg { width:23px }
+.mx-link small { font-weight:500 }
+.mx-link span:last-child { display:flex; align-items:center; white-space:nowrap; color:var(--jade); font-weight:700 }
+.mx-link span:last-child svg { width:17px }
+.sr .mx-step { color:var(--jade); font-weight:700; margin-bottom:-6px }
+.mx-item { display:flex; gap:10px; align-items:center; justify-content:space-between; font-size:15px }
+.mx-item+.mx-item { border-top:1px solid var(--line); padding-top:12px }
+.mx-item b { flex-shrink:0; color:var(--jade) }
+.mx-item[data-mark=retry] b { color:#94520c }
+@media(max-width:500px) {
+  .sr .mx-link { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:12px }
+  .mx-link>svg { display:none }
+  .mx-link span:last-child { font-size:14px }
+}
+
+/* Forecast can be inspected without opening a task or seeing its answer. */
+.pp .pc {
+  display:grid; gap:12px; margin:8px 0; grid-template-columns:minmax(0,1fr);
+  padding:0; border:0; background:transparent; box-shadow:none; container-type:inline-size
+}
+.pc-week { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px }
+.sr .pc-week button {
+  display:grid; grid-template-rows:auto auto 30px; justify-items:center; min-width:0; gap:2px;
+  background:white; border:1px solid #bbd7d0; color:#375863; padding:8px 1px; font-size:14px
+}
+.pc-week b { font-size:17px; font-weight:750 }
+.pc-week i { height:var(--bar); width:15px; border-radius:5px 5px 2px 2px; align-self:end; background:#298974 }
+.sr .pc-week button[aria-pressed=true] { background:var(--deep-sea); color:white; border-color:var(--deep-sea) }
+.pc-week [aria-pressed=true] i { background:var(--gold) }
+#pc-summary { background:white; border:1px solid var(--line); border-radius:17px; padding:14px; display:grid; gap:7px }
+.pc #pc-summary p { font-size:15px; font-weight:500; color:#3e5e68 }
+.pc-types { display:flex; flex-wrap:wrap; gap:6px }
+.pc-types span { color:#07594e; background:#e3f4ed; border-radius:8px; padding:3px 8px; font-weight:600; font-size:14px }
+@media(max-width:365px) {
+  .pc-week { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+@container (max-width:332px) {
+  .pc-week { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .sr .pc-week button { grid-template-rows:auto auto 20px }
+}

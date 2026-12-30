@@ -4,7 +4,7 @@ import json, os, re, subprocess, tempfile, zipfile
 
 ROOT=Path(__file__).resolve().parent
 FILES="""
-assets android android-qa chrome-audio.cjs build-preview.sh pack-local.py release-local.py
+assets android android-qa chrome-audio.cjs build-preview.sh build-classroom.py pack-local.py pack-web.py release-local.py
 bay-test.cjs bay-ui.cjs draft-test.cjs draft-ui.cjs tutor-ui.cjs insights-test.mjs insights-ui.cjs faculty-tests.mjs lens-test.cjs mi-test.cjs reader-test.cjs echo-test.cjs trail-test.cjs guest-move-test.cjs full-profile.cjs upgrade-test.cjs
 film-cut.py film-voices.py film-narration.py film-board.css film-test.cjs
 render-bay.py render-readings.py render-rescue.py render-lessons.cjs video-index.cjs voice-track.cjs render-lessons.py
@@ -12,7 +12,7 @@ offline-tests/node_modules/playwright offline-tests/node_modules/playwright-core
 Dockerfile .dockerignore .gitignore compose.yaml package.json package-lock.json
 server.mjs operations.mjs insights.mjs faculty.mjs assignments.mjs work-feedback.mjs database-write.mjs backup.mjs arena.mjs community.mjs teaching.mjs quiet-time.mjs schema-upgrade.mjs schema.sql snapshot.mjs
 payments.mjs billing.mjs refunds.mjs portfolio.mjs crew.mjs schools.mjs seed.json
-coach-test.cjs lesson-set-test.mjs lesson-set-ui.mjs lesson-resume-test.cjs day-voyage-test.cjs relay-test.cjs
+coach-test.cjs lesson-set-test.mjs lesson-set-ui.mjs lesson-resume-test.cjs day-voyage-test.cjs scene-test.cjs word-test.cjs transfer-test.cjs goals-test.cjs listen-test.cjs blocks-test.cjs mix-test.cjs mission-test.cjs recall-test.cjs pocket-test.cjs field-test.cjs review-desk-test.cjs repair-test.cjs voice-test.cjs pair-test.cjs finder-test.cjs replies-test.cjs practice-online-test.cjs practice-check.cjs relay-test.cjs
 continuity-test.mjs billing-test.mjs billing-ui.mjs community-test.mjs community-ui.mjs teaching-test.mjs teaching-ui.mjs quiet-test.mjs quiet-ui.mjs start-test.mjs start-ui.mjs order-volume-test.mjs assignment-test.mjs assignment-ui.mjs feedback-test.mjs classwork-scale.mjs service-upgrade-test.mjs connect-test.mjs storage-test.mjs test-local.cjs verify-container.sh local-preview.mjs
 启动鹿鸣学语.command 本地体验.md 开发验收.md README.md
 """.split()
@@ -120,6 +120,9 @@ def check_extracted(folder):
     run('relay-test.cjs')
     run('lesson-resume-test.cjs')
     run('day-voyage-test.cjs')
+    for area in ['scene','word','transfer','blocks','listen','goals','mix','mission','replies','recall','pocket','field','review-desk','repair','voice','pair','finder']:
+        run(area+'-test.cjs','--browser')
+    run('practice-online-test.cjs')
     run('order-volume-test.mjs')
     run('continuity-test.mjs','--browser')
     run('--input-type=module','-e',"""

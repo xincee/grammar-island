@@ -121,6 +121,7 @@ const DayVoyage=(()=>{
          <span>${day.list.length?'已学 '+counter(day):'按自己的节奏复习'}</span>${progress(day)}</div>
        </div>
        ${sentenceCount?`<button class="dv-recall" data-dv-recall>${artOf('老米')}<span><b>回想今天的 ${sentenceCount} 句</b><small>先自己说，再翻面核对</small></span>${icon('next')}</button>`:''}
+       ${day.done.length?SceneRoom.entry(routeUnits().find(unit=>day.done.some(x=>unit.lessons.includes(x.id))),'day'):''}
        <div class="dv-top"><h3>我的计划</h3><button class="link" onclick="settings()">${icon('tune')}调整计划</button></div>
        ${day.list.length?`<ol class="dv-stops">${day.list.map(x=>step(x,point)).join('')}</ol>
        <p class="dv-footnote">课后答对一题就记为已学。内置课要在不同的日子过关三次，最后一次还要独立拼对，才算掌握。</p>`:

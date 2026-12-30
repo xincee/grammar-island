@@ -1,0 +1,143 @@
+// Picking one due topic must preserve the regular review and any in-progress
+// course. Completion in either queue is visible to the other.
+const assert=require('node:assert/strict')
+const {join}=require('node:path')
+const {pathToFileURL}=require('node:url')
+const Mix=require('./assets/practice-mix.js')
+const {layout}=require('./practice-check.cjs')
+const day='2026-12-29'
+const names=Object.keys(Mix.labels)
+const cards={'a01-1':{day,stage:0},'a02-1':{day:'2026-12-26',stage:1},'a03-1':{day,stage:1}}
+const entries=Mix.pool(Object.fromEntries(names.map(name=>[name,{data:{cards}}])),day)
+assert.equal(entries.length,names.length*2)
+assert.deepEqual(entries.slice(0,names.length).map(t=>t.due),names.map(()=>'2026-12-27'))
+for(const size of [1,2,3,4,5,9]) {
+  const picked=Mix.balance(entries,size)
+  assert.equal(picked.length,Math.min(size,5))
+  assert.equal(new Set(picked.map(x=>x.name)).size,picked.length)
+  assert.equal(entries.length,names.length*2)
+}
+console.log('PASS filtered due dates and balanced group lengths')
+async function run() {
+  const {chromium}=require(require.resolve('playwright',{paths:[join(__dirname,'offline-tests'),__dirname]}))
+  const browser=await chromium.launch(require('./chrome-audio.cjs'))
+  try {
+    const p=await browser.newPage({offline:true,locale:'zh-CN',viewport:{width:390,height:844},reducedMotion:'reduce'})
+    const errors=[]
+    p.on('pageerror',e=>errors.push(e.message))
+    p.on('request',r=>{if(/^https?:/.test(r.url())) errors.push(r.url())})
+    const loc=q=>p.locator(q),click=q=>loc(q).first().click()
+    const rd=(a,extra='')=>click('[data-rd="'+a+'"]'+extra)
+    const fr=(a,extra='')=>click('[data-fr="'+a+'"]'+extra)
+    const group=()=>p.evaluate(()=>PracticeMix.plan(PracticePath.view()).items)
+    const regular=()=>p.evaluate(()=>PracticeSession.start('mix').raw)
+    const total=()=>p.evaluate(()=>PracticePath.view().totalDue)
+    p.setDefaultTimeout(5500)
+    await p.goto(pathToFileURL(join(__dirname,'assets','index.html')).href,{timeout:30000})
+    await loc('.mode-choice').last().click()
+    const before=await p.evaluate(()=>JSON.stringify(u))
+    await p.evaluate(()=>{
+      const {words,scene,change,listen,mission,field,pairs,day}=PracticePath.view()
+      words.data.cards[words.list[0].key]={stage:0,day}
+      scene.data.cards['a02-1']={stage:1,day:date(-2),mark:'typed'}
+      change.data.cards['a03-0']={stage:0,mark:'retry',day}
+      listen.data.cards['a04-0']={stage:0,mark:'shown',day}
+      listen.data.cards['a08-1']={stage:0,mark:'miss',day:date(-3)}
+      mission.data.complete['a06-0']={day,first:1}
+      mission.data.cards['a06-0-1']={day,stage:0,mark:'retry'}
+      for(let i=0;i<3;i++)field.data.cards['a08-'+i]={day:date(-1),stage:i===1?0:1,mark:['found','retry','typed'][i]}
+      pairs.data.cards['a07.142']={day,stage:0,mark:'retry',side:1}
+      pairs.data.cards['a08.3']={day:date(-1),stage:1,mark:'picked',side:0}
+      for(const s of [scene,words,pairs,field,mission,change,listen])ls.setItem(s.key,JSON.stringify(s.data))
+      go(7)
+    })
+    await click('.rd-shortcut')
+    assert.equal(await total(),11)
+    assert.equal(await loc('.rd-one').count(),9)
+    assert.equal(await loc('[data-skill]').count(),8)
+    await layout(p,'all due')
+    await rd('more')
+    assert.equal(await loc('.rd-one').count(),11)
+    await rd('retry')
+    assert.equal(await loc('.rd-one').count(),7)
+    await rd('skill','[data-skill="listen"]')
+    assert.equal(await loc('.rd-one').count(),2)
+    await loc('.rd input').fill('unpublished private search')
+    assert.ok(!await p.evaluate(()=>JSON.stringify(localStorage).includes('unpublished private search')))
+    await layout(p,'empty results')
+    await rd('reset')
+    await loc('.rd input').fill('车票')
+    await rd('skill','[data-skill="field"]')
+    assert.equal(await loc('.rd-one').count(),3)
+    await rd('start','[data-size="3"]')
+    assert.deepEqual((await group()).map(x=>x.key),['a08-1','a08-0','a08-2'])
+    await fr('script')
+    const initial=await regular()
+    assert.ok(JSON.parse(initial).text)
+    await click('.leaf-top button')
+    await layout(p,'paused group')
+    assert.equal(await loc('.rd input').inputValue(),'车票')
+    await rd('one','[data-row="2"]')
+    assert.equal(await regular(),initial)
+    assert.deepEqual(await group(),[{name:'field',key:'a08-2'}])
+    await fr('type')
+    await loc('.fr textarea').fill('The train will leave from Platform 8 at 9:50.')
+    await fr('check')
+    await fr('pass')
+    await click('[data-mx=end]')
+    assert.equal(await total(),10)
+    assert.equal(await regular(),initial)
+    await rd('resume')
+    await fr('script')
+    await fr('pick','[data-idx="0"]')
+    await fr('next')
+    await fr('pick','[data-idx="0"]')
+    await fr('next')
+    assert.deepEqual(await loc('.mx-item').evaluateAll(items=>items.map(x=>x.dataset.mark)),['read','found','covered'])
+    await click('[data-mx=end]')
+    assert.equal(await total(),8)
+    await rd('reset')
+    await rd('skill','[data-skill="pairs"]')
+    await rd('start','[data-size="2"]')
+    const picked=await group()
+    assert.ok(picked.every(x=>x.name==='pairs'))
+    await click('[data-pg=choices]')
+    await p.reload({timeout:30000})
+    await click('.today-home [onclick^="PracticeMix.open"]')
+    assert.deepEqual(await group(),picked)
+    await click('[data-pg=type]')
+    const answer=await p.evaluate(()=>{
+      const s=PairRoom.state(),m=s.byKey.get(main.querySelector('.pg-solo').dataset.pair)
+      return m.lines[PairStudy.side(s.data.cards[m.id])].word
+    })
+    await loc('.pg input').fill(answer)
+    await click('[data-pg=check]')
+    await click('[data-pg=next]')
+    assert.equal(JSON.parse(await regular()).marks[0],'assisted')
+    await p.evaluate(()=>PracticePath.journal('home'))
+    await click('[data-pp=choose]')
+    await rd('start','[data-size="5"]')
+    assert.equal((await group()).length,5)
+    assert.equal(new Set((await group()).map(x=>x.name)).size,5)
+    await p.reload({timeout:30000})
+    await click('.today-home [onclick^="PracticeMix.open"]')
+    assert.equal(await loc('.sr-meter i').count(),5)
+    await p.evaluate(()=>ReviewDesk.open())
+    const old=await p.evaluate(()=>{
+      const k=PracticeSession.start('scenes').key
+      ls.setItem(k,ls.getItem(k)+' ')
+      return PracticeSession.start('mix-choice').raw
+    })
+    await rd('one')
+    await loc('.today-home').waitFor()
+    assert.equal(await p.evaluate(()=>PracticeSession.start('mix-choice').raw),old)
+    assert.equal(await p.evaluate(()=>JSON.stringify(u)),before)
+    await p.evaluate(()=>{switchAge(1,'middle','es');ReviewDesk.open()})
+    assert.equal(await total(),0)
+    assert.equal(await loc('.rd-one').count(),0)
+    await layout(p,'finished')
+    assert.deepEqual(errors,[])
+    console.log('PASS 7 active skills, filters, single task, resume, partial help, skip covered, no drafts, stale tab, no grade changes')
+  } finally {await browser.close()}
+}
+if(process.argv.includes('--browser')) run().catch(e=>{console.error(e);process.exitCode=1})

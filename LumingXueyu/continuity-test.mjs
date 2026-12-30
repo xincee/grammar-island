@@ -2,7 +2,7 @@ import {facultyChecks} from './faculty-tests.mjs'
 import {execFileSync} from 'node:child_process'
 import {createServer} from 'node:http'
 import expansion from './assets/curriculum.js'
-import {readdirSync,symlinkSync,writeFileSync,readFileSync,copyFileSync,existsSync} from 'node:fs'
+import {readdirSync,cpSync,symlinkSync,writeFileSync,readFileSync,copyFileSync,existsSync} from 'node:fs'
 import {DatabaseSync} from 'node:sqlite'
 import {fork} from 'node:child_process'
 import {once} from 'node:events'
@@ -1189,7 +1189,13 @@ try{
  originalSeed[1]=['新版标题',...v.slice(1,4),'Look! The birds ___ now.','are singing','sing','sings','新版解析']
  writeFileSync(folder+'/seed.json',JSON.stringify(originalSeed))
  copyFileSync('server.mjs',folder+'/server.mjs')
- for(const file of readdirSync('.').filter(n=>n==='assets'||(n.endsWith('.mjs')&&n!=='server.mjs')))symlinkSync(process.cwd()+'/'+file,folder+'/'+file)
+ for(const file of readdirSync('.').filter(n=>n==='assets'||n==='schema.sql'||(n.endsWith('.mjs')&&n!=='server.mjs'))){
+   // The isolated replacement server must also run on Windows accounts that
+   // cannot create symbolic links. Copy the same inputs into the test folder.
+   const from=process.cwd()+'/'+file,to=folder+'/'+file
+   if(process.platform==='win32')cpSync(from,to,{recursive:true,force:false,errorOnExist:true})
+   else symlinkSync(from,to)
+ }
  await start({},restored,folder)
  assert.deepEqual(await workAt(wid),initialWork)
  await call(remaining,'submit',{wid,answer:'are singing'},400)

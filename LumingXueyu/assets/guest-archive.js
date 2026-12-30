@@ -95,14 +95,20 @@ const GuestArchive=(()=>{
     try{x=JSON.parse(raw.replace(/^\ufeff/,''))}catch{problem('文件没有读完整，或不是有效的 JSON。请重新导出。')}
     ensure(record(x)&&x.format==='grammar-island.learning.v1','文件格式不适用，请选本应用导出的游客 JSON。')
     ensure(x.account===null,'只支持游客档案。已有个人账号请直接登录同步。')
-    ensure(only(x,['format','exportedAt','account','profile'])&&only(x.profile,['body'])&&record(x.profile.body))
+    ensure(only(x,['format','exportedAt','account','profile'])&&only(x.profile,['body','practice'])&&record(x.profile.body))
     ensure(typeof x.exportedAt==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x.exportedAt)&&
       Number.isFinite(Date.parse(x.exportedAt))&&new Date(x.exportedAt).toISOString()===x.exportedAt,'文件导出日期无效。')
     const body=x.profile.body
     safeTree(body)
     try{validate(body);details(body)}
     catch(e){if(e instanceof TypeError||e instanceof RangeError)problem('档案内容不完整，请从原设备重新导出。');throw e}
-    return {body,exportedAt:x.exportedAt}
+    const result={body,exportedAt:x.exportedAt}
+    if(Object.hasOwn(x.profile,'practice')){
+      safeTree(x.profile.practice)
+      const lib=typeof PracticeArchive==='undefined'?require('./practice-archive.js'):PracticeArchive
+      result.practice=lib.parse(x.profile.practice)
+    }
+    return result
   }
   return {parse,limit}
 })()
