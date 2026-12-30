@@ -1,24 +1,81 @@
 # 语法岛 · Grammar Island
 
-## 鹿鸣学语 1.0.46 · 闭源体验版
+语法岛的新版应用 **鹿鸣学语** 帮中文学习者练英语和西班牙语。读一张车票，听一段改点广播，再用自己的话把新时间和站台告诉朋友。无需注册，下载后可以离线练习。
 
-[新版项目](LumingXueyu/) · [试学步骤](LumingXueyu/本地体验.md) · [开发和测试说明](LumingXueyu/开发验收.md) · [家校演示](LumingXueyu/releases/家校演示/说明.md)
+## 下载情境课堂体验版 1.0.46
 
-打开「今日航线」可以搜索和排序今天的课。学完一课后，在学习卡里先回想再翻面。点 *They*，从 *They are my cats.* 换到 *I can see them.*，学会区分主语和主格。英语和西语拼句可慢放、撤回和保留拼对的开头。72 堂微课在播放前显示梦颖老师、课名和片长。
+- [**安卓安装包（APK）**](https://github.com/xincee/grammar-island/releases/download/lumingxueyu-v1.0.46-preview/LumingXueyu-1.0.46-classroom.apk) · 161.3 MiB<br>安装后打开「鹿鸣学语·情境课堂」，可与旧体验版并存。
+- [**电脑离线体验包（ZIP）**](https://github.com/xincee/grammar-island/releases/download/lumingxueyu-v1.0.46-preview/LumingXueyu-1.0.46-classroom-offline.zip) · 160.8 MiB<br>完整解压，用 Chrome 或 Edge 打开「打开鹿鸣学语.html」。
 
-小学、初中、高中、成人英语和西班牙语的起点小测共配有 120 段离线整句示范。答完后可以跟老米老师听一句，把词组拼给俊毅，再看解析。正式课练到一半离开，当天可在原设备接着选词或拼句。个人记录与学校授权分开保存。正式付款和收费模型未启用。
+[发布说明与校验值](https://github.com/xincee/grammar-island/releases/tag/lumingxueyu-v1.0.46-preview) · [试学与迁移](LumingXueyu/本地体验.md) · [源码](LumingXueyu/)
 
-使用 Node.js 24 或更高版本，在仓库根目录运行以下命令，按终端显示的本机地址试学。
+## 界面预览
+
+从左到右是今日航线、生活阅读和西语重音课。点击截图可放大查看。
+
+<p align="center">
+  <a href="docs/screens/luming-1.0.46/today.png"><img src="docs/screens/luming-1.0.46/today.png" width="32%" alt="今日航线与成人英语第一课，首页可选择学习目标或做起点小测"></a>
+  <a href="docs/screens/luming-1.0.46/reading.png"><img src="docs/screens/luming-1.0.46/reading.png" width="32%" alt="生活阅读中的火车改点通知、车站留言和分单元材料"></a>
+  <a href="docs/screens/luming-1.0.46/spanish.png"><img src="docs/screens/luming-1.0.46/spanish.png" width="32%" alt="对照 Yo hablo español 和 Ella habló ayer，听重音如何改变人称和时态"></a>
+</p>
+
+## 先试一课 · 火车改点通知
+
+选择 **英语 → 成人实用 → 生活阅读 → 火车改点通知**。
+
+1. **读车票**　点出原定发车时间，听听时刻表里的 *leaves* 怎么读。
+2. **听广播**　先听第一次改点通知。做完后，点「再听一条 · 火车又换站台了」，记下最新信息，转告来送站的朋友。
+3. **改一句**　试着自己写，再点「核对表达」。下图故意写错了时间和站台，可以逐处修改，也可以收起示范重新说一遍。
+
+<p align="center">
+  <a href="docs/screens/luming-1.0.46/ticket.png"><img src="docs/screens/luming-1.0.46/ticket.png" width="32%" alt="在车票上点出原定发车时间，查看 leaves 的用法"></a>
+  <a href="docs/screens/luming-1.0.46/message.png"><img src="docs/screens/luming-1.0.46/message.png" width="32%" alt="听完改点广播，练习把新时间和站台转告朋友，输入框中是待订正的示例"></a>
+  <a href="docs/screens/luming-1.0.46/correction.png"><img src="docs/screens/luming-1.0.46/correction.png" width="32%" alt="对照修改中标出时间和站台两处差异，可以逐处订正或自己改写"></a>
+</p>
+
+## 按自己的目标练
+
+- **选起点**　英语有小学、初中、高中和成人四条路线，另有西班牙语路线。可以先做起点小测，也可以从出国旅行、职场沟通等 20 个实用目标中挑一个。
+- **听完再拼句**　做完小测，听一句，试着把词组排回原位。120 段整句示范可以慢放，拼错时能保留开头拼对的部分。想弄懂句子结构，还可以看 72 堂英语互动微课。
+- **练听说**　66 个单元各有一份生活阅读和一条转述留言。在「实战」里可以换角色对话，在「查一句」里可以搜「买单」「运费」等随身用语。
+- **换个场景用语法**　222 组对比例句支持原速、慢速和反向练习。先说 *Can we book a meeting room?*，订好后再问 *Is the meeting room we booked upstairs?* 学西语时，也可以听听 *hablo* 和 *habló* 的重音有什么不同。
+- **复习薄弱项**　词汇本有 1,156 张语境词卡，可收藏想记住的表达。有到期项目时，打开「自选复习」，按主题或题型挑选，一次最多练 5 项。[查看复习界面](docs/screens/luming-1.0.46/review.png)
+
+## 试用说明
+
+**保留进度**　换设备或从旧版迁移时，先在原版「我的学习档案」导出游客档案，按需勾选实战记录。再到新版选择「迁入或切换游客档案」，核对后另存副本。请保留原来的备份。
+
+**练习反馈**　示范语音由模型合成。口语练习由学习者自评，打字只核对已收录的表达。
+
+**安卓体验版**　安装包使用独立测试签名，尚未完成真机验收。
+
+## 项目与开发
+
+当前应用位于 [`LumingXueyu/`](LumingXueyu/README.md)。[开发验收](LumingXueyu/开发验收.md) · [家校演示](LumingXueyu/releases/家校演示/说明.md)
+
+<details>
+<summary>从源码启动新版、运行测试与构建安卓包</summary>
+
+在仓库根目录使用 Node.js 24 或更高版本运行以下命令，按终端显示的本机地址试学。
 
 ~~~sh
 cd LumingXueyu
 node local-preview.mjs
 ~~~
 
-Git 仓库不包含依赖缓存、签名私钥、数据库和安装包。本机闭源开发压缩包另附离线测试运行库。用 Git 新检出的副本跑浏览器验收时，请先安装 Google Chrome，在 `LumingXueyu` 目录按锁文件准备依赖。
+浏览器验收需要 Google Chrome。在 `LumingXueyu` 目录安装锁文件指定的依赖，再运行课程测试。
 
 ~~~sh
 npm ci --include=dev --ignore-scripts
+npm run test:field
+npm run test:voicebox
+npm run test:pairs
+npm run test:repair
+~~~
+
+部分旧测试从 `offline-tests/node_modules` 加载 Playwright。在 macOS 或 Linux 上可继续执行以下命令。
+
+~~~sh
 mkdir -p offline-tests/node_modules
 cp -R node_modules/playwright node_modules/playwright-core offline-tests/node_modules/
 npm run test:start
@@ -27,7 +84,12 @@ npm run test:resume
 npm run test:voyage
 ~~~
 
-Android 构建需要单独配置 SDK、JDK 和本机签名环境。版本升级回归还需保留对应旧版归档。完整步骤见[项目说明](LumingXueyu/README.md)。
+Android 构建需要 SDK、JDK 和本机签名环境。源码中不包含签名私钥或学习数据库。更多命令见[项目说明](LumingXueyu/README.md)。
+
+</details>
+
+<details>
+<summary>语法岛 0.37.0 及更早版本的下载、截图和开发记录</summary>
 
 ## 语法岛 0.37.0 · 历史版本
 
@@ -57,7 +119,7 @@ Android 构建需要单独配置 SDK、JDK 和本机签名环境。版本升级�
 - **一起学习**　家庭可互发画面，老师可以把同一幕布置给全班，查看首次选择的分布。个人账号保留学习成果，离校后终止原学校访问。
 - **运营与维护**　管理用户、课程审核、学校席位、赛季和模拟收支。系统管理员可在[恢复演练](docs/screens/restore.png)查看临时副本核对结果。
 
-仓库保存源码、课程和原创插画。安装包、完整压缩包与校验文件位于私有仓库的 Releases。运行与测试产生的数据库、签名文件和本机管理员口令均不随仓库分发。
+仓库保存源码、课程和原创插画。旧版安装包、完整压缩包与校验文件位于本仓库的 Releases。运行与测试产生的数据库、签名文件和本机管理员口令均不随仓库分发。
 
 本次交付面向中国大陆 Android 用户。运行环境为 Node.js 24、SQLite、原生 Android Activity 和 WebView。网页与安装包使用同一套课程界面。本版本用于封闭测试，不应直接放到公网收集真实学生信息。
 
@@ -349,3 +411,5 @@ Android 端打开「调整计划」，勾选「每天提醒我学习」，选择
 - 点「用英语布置」用词卡或自己输入指令。移动贝壳、皮球和建筑附赠的四件摆设，听懂的指令会改变场景。位置被占用时先确认交换或收纳，支持撤销上一次移动，已完成的委托会保留。展开讲解可比较指令与描述中同一个名词的角色。识别在本机运行，仅支持指定物品、红蓝两桌与示例中的位置关系及部分同义词。
 - 家园只同步摆放编号、委托标记和光线，不保存输入原文。两台设备移动时保留服务端已改变的位置，再加入本机其他摆设。冲突的摆件进入收纳。余额不足导致领养取消时，会同步取消关联的喂食和购买。请先升级服务端再更新客户端，数据库仍为版本 8。
 - 点「制作英文明信片」可选一句场景说明。图片为 1080 × 1440 的 PNG，包含家园、俊毅的外观和预设说明，无用户昵称、账号或自由输入。网页请求浏览器下载，Android 通过系统文件选择器保存，不申请存储权限。保存位置可能由云盘应用提供，请自行选择。
+
+</details>
